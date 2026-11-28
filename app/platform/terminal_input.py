@@ -44,7 +44,7 @@ def _run(argv: list[str]) -> tuple[int, str, str]:
 
 
 def insert_text(text: str) -> dict:
-    """Programmatic insert seam — calendar dispatch types prompts in directly."""
+    """Programmatic insert seam — API clients type prompts in directly."""
     # Reject ALL control chars (not just \n\r): with `-l` tmux types bytes
     # literally, so \x03 would deliver Ctrl-C and \x1b starts escape sequences.
     if any(ord(c) < 32 or ord(c) == 127 for c in text):

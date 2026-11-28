@@ -17,7 +17,6 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.platform.catalog import router as catalog_router
-from app.platform.calendar_tasks import router as calendar_router
 from app.media.comfyui import router as comfyui_router
 from app.platform.config import CONFIG, Module, reload_config
 from app.platform.health import router as health_router
@@ -44,7 +43,6 @@ app.include_router(session_router)
 app.include_router(jev_router)
 app.include_router(terminal_router)
 app.include_router(thailandnow_router)
-app.include_router(calendar_router)
 
 DASHBOARD_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 _DSH_TOKEN_RE = re.compile(r"\?token=([A-Za-z0-9_-]+)")

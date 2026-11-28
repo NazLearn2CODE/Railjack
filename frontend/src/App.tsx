@@ -7,14 +7,12 @@ import FramePanel from "./components/FramePanel";
 import ComfyPanel from "./components/ComfyPanel";
 import NewsroomPanel from "./components/NewsroomPanel";
 import ThailandNowPanel from "./components/ThailandNowPanel";
-import CalendarPanel from "./components/CalendarPanel";
 
 // kind:"panel" modules render their panel component from this map.
 const PANELS: Record<string, FC<{ module: ModuleConfig }>> = {
   comfyui: ComfyPanel,
   newsroom: NewsroomPanel,
   thailandnow: ThailandNowPanel,
-  calendar: CalendarPanel,
 };
 
 // Phase F: always-visible bottom terminal dock. Memoized so the frequent health
