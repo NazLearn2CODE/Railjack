@@ -17,7 +17,6 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.platform.catalog import router as catalog_router
-from app.platform.codeatlas import router as codeatlas_router
 from app.platform.calendar_tasks import router as calendar_router
 from app.media.comfyui import router as comfyui_router
 from app.platform.config import CONFIG, Module, reload_config
@@ -41,7 +40,6 @@ app.include_router(radio_news_router)
 app.include_router(radio_convert_router)
 app.include_router(radio_loop_router)
 app.include_router(catalog_router)
-app.include_router(codeatlas_router)
 app.include_router(session_router)
 app.include_router(jev_router)
 app.include_router(terminal_router)
