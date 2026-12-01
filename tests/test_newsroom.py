@@ -2625,36 +2625,36 @@ def test_period_date_range():
     import pytest
     from app.thailand_now import reports as nl_rep
 
-    # 4 verify cases for FY 2569
-    # P1 (Oct 2568): 2025-10-01 .. 2025-10-20, cal_be=2568
+    # 4 verify cases for FY 2569 (full calendar month, 2026-07-08 rule)
+    # P1 (Oct): 2026-10-01 .. 2026-10-31, cal_be=2569
     s1, e1, be1 = nl_rep.period_date_range(1, 2569)
-    assert s1 == datetime.date(2025, 10, 1)
-    assert e1 == datetime.date(2025, 10, 20)
-    assert be1 == 2568
+    assert s1 == datetime.date(2026, 10, 1)
+    assert e1 == datetime.date(2026, 10, 31)
+    assert be1 == 2569
 
-    # P2 (Nov 2568): 2025-10-21 .. 2025-11-20, cal_be=2568
+    # P2 (Nov): 2026-11-01 .. 2026-11-30, cal_be=2569
     s2, e2, be2 = nl_rep.period_date_range(2, 2569)
-    assert s2 == datetime.date(2025, 10, 21)
-    assert e2 == datetime.date(2025, 11, 20)
-    assert be2 == 2568
+    assert s2 == datetime.date(2026, 11, 1)
+    assert e2 == datetime.date(2026, 11, 30)
+    assert be2 == 2569
 
-    # P11 (Aug 2569): 2026-07-21 .. 2026-08-20, cal_be=2569
+    # P11 (Aug): 2027-08-01 .. 2027-08-31, ACTUAL cal_be=2570 (fiscal stays 2569)
     s11, e11, be11 = nl_rep.period_date_range(11, 2569)
-    assert s11 == datetime.date(2026, 7, 21)
-    assert e11 == datetime.date(2026, 8, 20)
-    assert be11 == 2569
+    assert s11 == datetime.date(2027, 8, 1)
+    assert e11 == datetime.date(2027, 8, 31)
+    assert be11 == 2570
 
-    # P12 (Sep 2569): 2026-08-21 .. 2026-09-30, cal_be=2569
+    # P12 (Sep): 2027-09-01 .. 2027-09-30, cal_be=2570
     s12, e12, be12 = nl_rep.period_date_range(12, 2569)
-    assert s12 == datetime.date(2026, 8, 21)
-    assert e12 == datetime.date(2026, 9, 30)
-    assert be12 == 2569
+    assert s12 == datetime.date(2027, 9, 1)
+    assert e12 == datetime.date(2027, 9, 30)
+    assert be12 == 2570
 
-    # Jan-period prev-year wrap: P4 (Jan 2569): 2025-12-21 .. 2026-01-20, cal_be=2569
+    # Jan-period: P4 (Jan): 2027-01-01 .. 2027-01-31, cal_be=2570
     s4, e4, be4 = nl_rep.period_date_range(4, 2569)
-    assert s4 == datetime.date(2025, 12, 21)
-    assert e4 == datetime.date(2026, 1, 20)
-    assert be4 == 2569
+    assert s4 == datetime.date(2027, 1, 1)
+    assert e4 == datetime.date(2027, 1, 31)
+    assert be4 == 2570
 
     # Invalid periods
     with pytest.raises(ValueError):
@@ -2669,31 +2669,31 @@ def test_period_11_weekdays_enumeration():
 
     s11, e11, _ = nl_rep.period_date_range(11, 2569)
     weekdays = nl_rep.weekdays_in_range(s11, e11)
-    assert len(weekdays) == 23
-    assert weekdays[0] == datetime.date(2026, 7, 21)
-    assert weekdays[-1] == datetime.date(2026, 8, 20)
+    assert len(weekdays) == 22
+    assert weekdays[0] == datetime.date(2027, 8, 2)   # first Mon of Aug 2027
+    assert weekdays[-1] == datetime.date(2027, 8, 31)  # last Tue of Aug 2027
 
 
 def test_qr_fill_requests():
     from app.thailand_now import reports as nl_rep
 
-    # Period 11 FY 2569
+    # Period 11 FY 2569 = Aug 2027 (BE 2570)
     reqs_11 = nl_rep.build_qr_fill_requests(11, 2569)
     assert len(reqs_11) == 2
     assert reqs_11[0]["replaceAllText"]["containsText"]["text"] == "....5......"
     assert reqs_11[0]["replaceAllText"]["replaceText"] == "....11......"
     assert reqs_11[1]["replaceAllText"]["containsText"]["text"] == "21 กุมภาพันธ์ 2569 \u2013 20 มีนาคม 2569"
-    assert reqs_11[1]["replaceAllText"]["replaceText"] == "21 กรกฎาคม 2569 \u2013 20 สิงหาคม 2569"
+    assert reqs_11[1]["replaceAllText"]["replaceText"] == "1 สิงหาคม 2570 \u2013 31 สิงหาคม 2570"
 
-    # Period 1 FY 2569
+    # Period 1 FY 2569 = Oct 2026 (BE 2569)
     reqs_1 = nl_rep.build_qr_fill_requests(1, 2569)
     assert reqs_1[0]["replaceAllText"]["replaceText"] == "....1......"
-    assert reqs_1[1]["replaceAllText"]["replaceText"] == "1 ตุลาคม 2568 \u2013 20 ตุลาคม 2568"
+    assert reqs_1[1]["replaceAllText"]["replaceText"] == "1 ตุลาคม 2569 \u2013 31 ตุลาคม 2569"
 
-    # Period 4 FY 2569 (cross-year range)
+    # Period 4 FY 2569 (full Jan 2027, same-month range)
     reqs_4 = nl_rep.build_qr_fill_requests(4, 2569)
     assert reqs_4[0]["replaceAllText"]["replaceText"] == "....4......"
-    assert reqs_4[1]["replaceAllText"]["replaceText"] == "21 ธันวาคม 2568 \u2013 20 มกราคม 2569"
+    assert reqs_4[1]["replaceAllText"]["replaceText"] == "1 มกราคม 2570 \u2013 31 มกราคม 2570"
 
 
 def test_main_report_fill_requests():
@@ -2701,14 +2701,14 @@ def test_main_report_fill_requests():
 
     reqs_11 = nl_rep.build_main_report_fill_requests(11, 2569)
 
-    # 1. deleteContentRange at 208..417
+    # 1. deleteContentRange at 208..417 (legacy fresh-template layout, no doc_json)
     assert reqs_11[0]["deleteContentRange"]["range"] == {"startIndex": 208, "endIndex": 417}
 
     # 2. insertText at 208
     assert reqs_11[1]["insertText"]["location"]["index"] == 208
     inserted = reqs_11[1]["insertText"]["text"]
-    assert "วันที่ ๒๑ กรกฎาคม ๒๕๖๙\nรายการ NEWSLINE\nรายการ NBT WORLD BRIEF (ภาคค่ำ)\n\n" in inserted
-    assert "วันที่ ๒๐ สิงหาคม ๒๕๖๙\nรายการ NEWSLINE\nรายการ NBT WORLD BRIEF (ภาคค่ำ)\n\n" in inserted
+    assert "วันที่ ๒ สิงหาคม ๒๕๗๐\nรายการ NEWSLINE\nรายการ NBT WORLD BRIEF (ภาคค่ำ)\n\n" in inserted
+    assert "วันที่ ๓๑ สิงหาคม ๒๕๗๐\nรายการ NEWSLINE\nรายการ NBT WORLD BRIEF (ภาคค่ำ)\n\n" in inserted
 
     # 3. Find/replace header items
     find_replaces = {
@@ -2717,19 +2717,36 @@ def test_main_report_fill_requests():
     }
     assert find_replaces.get("งวดที่ X") == "งวดที่ ๑๑"
     assert find_replaces.get("ปีงบประมาณ XXXX") == "ปีงบประมาณ ๒๕๖๙"
-    assert find_replaces.get("ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘") == "ตั้งแต่วันที่ ๒๑ กรกฎาคม - ๒๐ สิงหาคม ๒๕๖๙"
+    assert find_replaces.get("ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘") == "ตั้งแต่วันที่ ๑ - ๓๑ สิงหาคม ๒๕๗๐"
 
     # Style requests present
     style_reqs = [r for r in reqs_11 if "updateTextStyle" in r]
-    assert len(style_reqs) == 23 * 3  # date + show1 + show2 per weekday
+    assert len(style_reqs) == 22 * 3  # date + show1 + show2 per weekday (Aug 2027)
 
 
 def test_fill_docs_mocked(monkeypatch):
     from app.thailand_now import reports as nl_rep
 
+    sample_doc = {
+        "title": "11 รายงานผลการปฏิบัติงาน สิงหาคม 2570",
+        "body": {
+            "content": [
+                {"startIndex": 1, "endIndex": 46, "paragraph": {"elements": [
+                    {"startIndex": 1, "endIndex": 46,
+                     "textRun": {"content": "รายงานผลการปฏิบัติงานงวดที่ X ปีงบประมาณ XXXX\n"}}]}},
+                {"startIndex": 46, "endIndex": 90, "paragraph": {"elements": [
+                    {"startIndex": 46, "endIndex": 90,
+                     "textRun": {"content": "ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘\n"}}]}},
+                {"startIndex": 90, "endIndex": 91, "sectionBreak": {}},
+            ]
+        },
+    }
+
     api_calls = []
     def mock_api(method, url, body=None, params=None, headers=None, raw_response=False):
         api_calls.append({"method": method, "url": url, "body": body})
+        if method == "GET":
+            return sample_doc
         return {"replies": []}
 
     monkeypatch.setattr(nl_rep, "_api", mock_api)
@@ -2740,10 +2757,19 @@ def test_fill_docs_mocked(monkeypatch):
     assert "documents/doc_qr_123:batchUpdate" in api_calls[0]["url"]
     assert len(api_calls[0]["body"]["requests"]) == 2
 
+    # main report: read (GET) first, then ONE batchUpdate with dynamic indices
     nl_rep.fill_main_report_doc("https://docs.google.com/document/d/doc_log_456/edit", 11, 2569)
-    assert len(api_calls) == 2
-    assert api_calls[1]["method"] == "POST"
-    assert "documents/doc_log_456:batchUpdate" in api_calls[1]["url"]
+    assert len(api_calls) == 3
+    assert api_calls[1]["method"] == "GET"
+    assert "documents/doc_log_456" in api_calls[1]["url"]
+    assert api_calls[2]["method"] == "POST"
+    assert "documents/doc_log_456:batchUpdate" in api_calls[2]["url"]
+    reqs = api_calls[2]["body"]["requests"]
+    # nothing follows the range line in this minimal sample -> no delete request,
+    # insert goes at the anchor (endIndex of the range-line paragraph = 90)
+    assert not any("deleteContentRange" in r for r in reqs)
+    assert reqs[0]["insertText"]["location"]["index"] == 90
+    assert any("replaceAllText" in r for r in reqs)
 
 
 def test_build_docgen_plan():
@@ -2752,24 +2778,24 @@ def test_build_docgen_plan():
     plan = nl_rep.build_docgen_plan(2569)
     assert len(plan) == 12
 
-    # Period 01: Oct 2568
+    # Period 01: Oct 2026 = BE 2569 (FY 2569 starts Oct 2026)
     p1 = plan[0]
     assert p1["period"] == "01"
     assert p1["month_thai"] == "ตุลาคม"
-    assert p1["cal_be_year"] == 2568
+    assert p1["cal_be_year"] == 2569
     assert len(p1["docs"]) == 3
-    assert p1["docs"][0]["name"] == "01 ใบรายงานผลการปฏิบัติงาน แบบ QR Code ตุลาคม 2568 ณอรรฆย์ โรจนสุวรรณ"
-    assert p1["docs"][1]["name"] == "01 รายงานผลการปฏิบัติงาน ตุลาคม 2568"
-    assert p1["docs"][2]["name"] == "01 รันดาวน์ ตุลาคม 2568"
+    assert p1["docs"][0]["name"] == "01 ใบรายงานผลการปฏิบัติงาน แบบ QR Code ตุลาคม 2569 ณอรรฆย์ โรจนสุวรรณ"
+    assert p1["docs"][1]["name"] == "01 รายงานผลการปฏิบัติงาน ตุลาคม 2569"
+    assert p1["docs"][2]["name"] == "01 รันดาวน์ ตุลาคม 2569"
 
-    # Period 11: Aug 2569
+    # Period 11: Aug 2027 = BE 2570
     p11 = plan[10]
     assert p11["period"] == "11"
     assert p11["month_thai"] == "สิงหาคม"
-    assert p11["cal_be_year"] == 2569
-    assert p11["docs"][0]["name"] == "11 ใบรายงานผลการปฏิบัติงาน แบบ QR Code สิงหาคม 2569 ณอรรฆย์ โรจนสุวรรณ"
-    assert p11["docs"][1]["name"] == "11 รายงานผลการปฏิบัติงาน สิงหาคม 2569"
-    assert p11["docs"][2]["name"] == "11 รันดาวน์ สิงหาคม 2569"
+    assert p11["cal_be_year"] == 2570
+    assert p11["docs"][0]["name"] == "11 ใบรายงานผลการปฏิบัติงาน แบบ QR Code สิงหาคม 2570 ณอรรฆย์ โรจนสุวรรณ"
+    assert p11["docs"][1]["name"] == "11 รายงานผลการปฏิบัติงาน สิงหาคม 2570"
+    assert p11["docs"][2]["name"] == "11 รันดาวน์ สิงหาคม 2570"
 
     # Total 36 docs
     total_docs = sum(len(p["docs"]) for p in plan)
@@ -2788,10 +2814,10 @@ def test_docgen_preview_and_generate_mocked(monkeypatch):
     # Mock Drive operations
     monkeypatch.setattr(nl_rep, "find_or_create_fy_folder", lambda root, fy, dry=False: ("folder_123", f"งบประมาณ {fy}", False))
 
-    # Mock folder containing some existing files (e.g. 11 รันดาวน์ สิงหาคม 2569)
+    # Mock folder containing some existing files (e.g. 11 รันดาวน์ สิงหาคม 2570)
     existing_sample = [
-        {"id": "file_1", "name": "11 รันดาวน์ สิงหาคม 2569", "webViewLink": "https://doc/1"},
-        {"id": "file_2", "name": "11 รายงานผลการปฏิบัติงาน สิงหาคม 2569", "webViewLink": "https://doc/2"},
+        {"id": "file_1", "name": "11 รันดาวน์ สิงหาคม 2570", "webViewLink": "https://doc/1"},
+        {"id": "file_2", "name": "11 รายงานผลการปฏิบัติงาน สิงหาคม 2570", "webViewLink": "https://doc/2"},
     ]
     monkeypatch.setattr(nl_rep, "find_existing_files", lambda folder_id: existing_sample)
 
@@ -2837,8 +2863,8 @@ def test_docgen_preview_and_generate_mocked(monkeypatch):
     # 12 cover + 11 log (1 log exists) = 23 fill calls; rundowns are copy-only
     assert len(filled) == 23
     skipped_names = [s["name"] for s in res["skipped"]]
-    assert "11 รันดาวน์ สิงหาคม 2569" in skipped_names
-    assert "11 รายงานผลการปฏิบัติงาน สิงหาคม 2569" in skipped_names
+    assert "11 รันดาวน์ สิงหาคม 2570" in skipped_names
+    assert "11 รายงานผลการปฏิบัติงาน สิงหาคม 2570" in skipped_names
 
 
 def test_newsline_docgen_routes(monkeypatch):

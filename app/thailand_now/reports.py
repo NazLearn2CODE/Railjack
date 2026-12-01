@@ -1681,29 +1681,34 @@ def list_recent_daily_docs(limit: int = 15) -> list[dict]:
 
 # --- Sub-tab ③: NL Document Generator (Bulk 36 Docs for FY) -------------
 
+# FY BE = calendar BE year of its October (Thai FY: 1 Oct – 30 Sep).
+# e.g. FY 2569 = Oct 2026 (BE 2569) → Sep 2027 (BE 2570): Oct-Dec share the FY
+# number, Jan-Sep carry +1. (Fixed 2026-07-08 — was off by one FY, Naz brief.)
 MONTHS_FY_ORDER = [
-    {"period": 1, "month": 10, "name_th": "ตุลาคม", "year_offset": -1},
-    {"period": 2, "month": 11, "name_th": "พฤศจิกายน", "year_offset": -1},
-    {"period": 3, "month": 12, "name_th": "ธันวาคม", "year_offset": -1},
-    {"period": 4, "month": 1, "name_th": "มกราคม", "year_offset": 0},
-    {"period": 5, "month": 2, "name_th": "กุมภาพันธ์", "year_offset": 0},
-    {"period": 6, "month": 3, "name_th": "มีนาคม", "year_offset": 0},
-    {"period": 7, "month": 4, "name_th": "เมษายน", "year_offset": 0},
-    {"period": 8, "month": 5, "name_th": "พฤษภาคม", "year_offset": 0},
-    {"period": 9, "month": 6, "name_th": "มิถุนายน", "year_offset": 0},
-    {"period": 10, "month": 7, "name_th": "กรกฎาคม", "year_offset": 0},
-    {"period": 11, "month": 8, "name_th": "สิงหาคม", "year_offset": 0},
-    {"period": 12, "month": 9, "name_th": "กันยายน", "year_offset": 0},
+    {"period": 1, "month": 10, "name_th": "ตุลาคม", "year_offset": 0},
+    {"period": 2, "month": 11, "name_th": "พฤศจิกายน", "year_offset": 0},
+    {"period": 3, "month": 12, "name_th": "ธันวาคม", "year_offset": 0},
+    {"period": 4, "month": 1, "name_th": "มกราคม", "year_offset": 1},
+    {"period": 5, "month": 2, "name_th": "กุมภาพันธ์", "year_offset": 1},
+    {"period": 6, "month": 3, "name_th": "มีนาคม", "year_offset": 1},
+    {"period": 7, "month": 4, "name_th": "เมษายน", "year_offset": 1},
+    {"period": 8, "month": 5, "name_th": "พฤษภาคม", "year_offset": 1},
+    {"period": 9, "month": 6, "name_th": "มิถุนายน", "year_offset": 1},
+    {"period": 10, "month": 7, "name_th": "กรกฎาคม", "year_offset": 1},
+    {"period": 11, "month": 8, "name_th": "สิงหาคม", "year_offset": 1},
+    {"period": 12, "month": 9, "name_th": "กันยายน", "year_offset": 1},
 ]
 
 
 def period_date_range(period: int, fy_be: int) -> tuple[datetime.date, datetime.date, int]:
     """Derive (start_ce, end_ce, cal_be) for given period (1-12) and fiscal year BE.
 
-    Rule:
-    - period 1 (Oct): start = date(cal_ce, 10, 1), end = date(cal_ce, 10, 20)
-    - period 12 (Sep): start = date(cal_ce, 8, 21), end = last day of Sep (date(cal_ce, 9, 30))
-    - period 2-11: start = 21st of PREVIOUS month, end = 20th of current month
+    Rule (full calendar month — matches the reference doc '๑ - ๓๐ พฤศจิกายน ๒๕๖๙'):
+    - period p covers the 1st through the last day of its calendar month
+      (period 1 = 1–31 Oct, period 2 = 1–30 Nov, ..., period 12 = 1–30 Sep).
+    - cal_be is the ACTUAL Buddhist-Era year of that month:
+      Oct/Nov/Dec share the FY number, Jan-Sep carry +1 (MONTHS_FY_ORDER year_offset).
+      e.g. period 4 of FY 2569 = Jan 2027 = BE 2570 while the fiscal year stays 2569.
     """
     info = next((m for m in MONTHS_FY_ORDER if m["period"] == period), None)
     if not info:
@@ -1711,30 +1716,28 @@ def period_date_range(period: int, fy_be: int) -> tuple[datetime.date, datetime.
     cal_be = fy_be + info["year_offset"]
     cal_ce = cal_be - 543
     month = info["month"]
-    if period == 1:
-        start_ce = datetime.date(cal_ce, 10, 1)
-        end_ce = datetime.date(cal_ce, 10, 20)
-    elif period == 12:
-        start_ce = datetime.date(cal_ce, 8, 21)
-        last_day = calendar.monthrange(cal_ce, 9)[1]
-        end_ce = datetime.date(cal_ce, 9, last_day)
-    else:
-        if month == 1:
-            start_ce = datetime.date(cal_ce - 1, 12, 21)
-        else:
-            start_ce = datetime.date(cal_ce, month - 1, 21)
-        end_ce = datetime.date(cal_ce, month, 20)
+    last_day = calendar.monthrange(cal_ce, month)[1]
+    start_ce = datetime.date(cal_ce, month, 1)
+    end_ce = datetime.date(cal_ce, month, last_day)
     return start_ce, end_ce, cal_be
 
 
 def format_main_report_range(start_d: datetime.date, end_d: datetime.date) -> str:
     """Format date range for main report header in Thai numerals.
-    e.g. ๒๑ กรกฎาคม - ๒๐ สิงหาคม ๒๕๖๙ (same year) or ๒๑ ธันวาคม ๒๕๖๘ - ๒๐ มกราคม ๒๕๖๙ (cross year)."""
+    Same-month range (the normal full-month case) renders like the reference doc:
+    '๑ - ๓๐ พฤศจิกายน ๒๕๖๙' (first day - last day Thai-month BE-year, year once).
+    Cross-month/cross-year ranges keep the explicit form:
+    '๒๑ กรกฎาคม - ๒๐ สิงหาคม ๒๕๖๙' or '๒๑ ธันวาคม ๒๕๖๘ - ๒๐ มกราคม ๒๕๖๙'."""
+    start_day_th = to_thai_digits(start_d.day)
+    end_day_th = to_thai_digits(end_d.day)
+    if (start_d.year, start_d.month) == (end_d.year, end_d.month):
+        month_th = THAI_MONTHS[start_d.month - 1]
+        year_th = to_thai_digits(be_year(end_d.year))
+        return f"{start_day_th} - {end_day_th} {month_th} {year_th}"
+
     start_be = be_year(start_d.year)
     end_be = be_year(end_d.year)
-    start_day_th = to_thai_digits(start_d.day)
     start_month_th = THAI_MONTHS[start_d.month - 1]
-    end_day_th = to_thai_digits(end_d.day)
     end_month_th = THAI_MONTHS[end_d.month - 1]
     end_year_th = to_thai_digits(end_be)
 
@@ -1785,30 +1788,125 @@ def fill_qr_doc(doc_id: str, period: int, fy_be: int) -> dict:
     return _api("POST", f"https://docs.googleapis.com/v1/documents/{clean_id}:batchUpdate", body={"requests": requests})
 
 
-def build_main_report_fill_requests(period: int, fy_be: int) -> list[dict]:
-    """Construct Docs API batchUpdate requests for main report doc (header + day-slots)."""
+MAIN_REPORT_RANGE_PLACEHOLDER = "ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘"
+MAIN_REPORT_PERIOD_PLACEHOLDER = "งวดที่ X"
+MAIN_REPORT_FY_PLACEHOLDER = "ปีงบประมาณ XXXX"
+NBT_BRIEF_LINE = "รายการ NBT WORLD BRIEF (ภาคค่ำ)"
+
+# Legacy template indices (freshly-copied TEMPLATE_LOG layout): the sample day
+# slots live at [208, 417). Only used when no document JSON is supplied.
+LEGACY_TEMPLATE_DELETE_START = 208
+LEGACY_TEMPLATE_DELETE_END = 417
+
+
+def _doc_paragraph_texts(doc_json: dict) -> list[tuple[str, int, int]]:
+    """Extract (text, startIndex, endIndex) for every body paragraph of a
+    Docs API documents.get response (mirrors the real API JSON shape)."""
+    out: list[tuple[str, int, int]] = []
+    content = (doc_json.get("body") or {}).get("content", []) or []
+    for elem in content:
+        para = elem.get("paragraph")
+        if not para:
+            continue
+        text = "".join(
+            (el.get("textRun") or {}).get("content", "")
+            for el in para.get("elements", []) or []
+        )
+        out.append((text, elem.get("startIndex", 0), elem.get("endIndex", 0)))
+    return out
+
+
+def _find_main_report_anchor(doc_json: dict) -> tuple[int, int]:
+    """Locate the in-place fill anchor from a documents.get response.
+
+    Returns (anchor_index, delete_end_index):
+    - anchor_index = endIndex of the paragraph containing 'ตั้งแต่วันที่'
+      (the range line) — everything after it is old sample/weekday content.
+    - delete_end_index = endIndex of the LAST body paragraph minus 1, keeping
+      the final '\n' that precedes the section break. Computed from the
+      returned structure — never hardcoded.
+    """
+    paras = _doc_paragraph_texts(doc_json)
+    anchor = None
+    for text, _start, end in paras:
+        if "ตั้งแต่วันที่" in text:
+            anchor = end
+            break
+    if anchor is None:
+        raise ValueError(
+            "range line ('ตั้งแต่วันที่') not found in doc — wrong template or layout changed"
+        )
+    last_end = max(end for _, _, end in paras)
+    return anchor, last_end - 1
+
+
+def _doc_fill_state(doc_json: dict) -> dict:
+    """Inspect a read doc for idempotence: does it still carry the scaffold
+    placeholders, and does it already contain filled weekday lines?"""
+    text = "".join(t for t, _s, _e in _doc_paragraph_texts(doc_json))
+    return {
+        "has_period_placeholder": MAIN_REPORT_PERIOD_PLACEHOLDER in text,
+        "has_range_placeholder": MAIN_REPORT_RANGE_PLACEHOLDER in text,
+        "has_weekday_lines": NBT_BRIEF_LINE in text,
+    }
+
+
+def plan_main_report_fill(period: int, fy_be: int) -> dict:
+    """Pure (no network) preview of what fill_main_report_doc would write:
+    first line, range line, weekday count, first/last weekday lines."""
+    start_d, end_d, cal_be = period_date_range(period, fy_be)
+    weekdays = weekdays_in_range(start_d, end_d)
+    date_lines = [f"วันที่ {format_thai_numerals(d)}" for d in weekdays]
+    return {
+        "period": period,
+        "fy_be": fy_be,
+        "cal_be": cal_be,
+        "start": start_d.isoformat(),
+        "end": end_d.isoformat(),
+        "first_line": f"รายงานผลการปฏิบัติงานงวดที่ {to_thai_digits(period)} ปีงบประมาณ {to_thai_digits(fy_be)}",
+        "range_line": f"ตั้งแต่วันที่ {format_main_report_range(start_d, end_d)}",
+        "weekday_count": len(weekdays),
+        "first_weekday_line": date_lines[0] if date_lines else None,
+        "last_weekday_line": date_lines[-1] if date_lines else None,
+    }
+
+
+def build_main_report_fill_requests(period: int, fy_be: int, doc_json: dict | None = None) -> list[dict]:
+    """Construct Docs API batchUpdate requests for main report doc (header + day-slots).
+
+    doc_json: optional documents.get response. When given, the delete/insert
+    anchor is computed dynamically from THAT document (in-place fill of existing
+    scaffold docs — indices are never stale/hardcoded). When None, the legacy
+    freshly-copied-template layout (208..417) is assumed.
+    """
     start_d, end_d, cal_be = period_date_range(period, fy_be)
     weekdays = weekdays_in_range(start_d, end_d)
     period_th = to_thai_digits(period)
     fy_th = to_thai_digits(fy_be)
     target_range_th = format_main_report_range(start_d, end_d)
 
-    # 1. Delete sample day slots (indices 208..417)
-    requests: list[dict] = [
-        {
+    if doc_json is None:
+        anchor = LEGACY_TEMPLATE_DELETE_START
+        delete_end = LEGACY_TEMPLATE_DELETE_END
+    else:
+        anchor, delete_end = _find_main_report_anchor(doc_json)
+
+    # 1. Delete old sample/weekday content after the range line
+    requests: list[dict] = []
+    if delete_end > anchor:
+        requests.append({
             "deleteContentRange": {
                 "range": {
-                    "startIndex": 208,
-                    "endIndex": 417,
+                    "startIndex": anchor,
+                    "endIndex": delete_end,
                 }
             }
-        }
-    ]
+        })
 
-    # 2. Insert new weekday slot lines at index 208
+    # 2. Insert new weekday slot lines at the anchor
     full_text = ""
     style_requests: list[dict] = []
-    cur_offset = 208
+    cur_offset = anchor
 
     for d in weekdays:
         d_th = format_thai_numerals(d)
@@ -1876,7 +1974,7 @@ def build_main_report_fill_requests(period: int, fy_be: int) -> list[dict]:
 
     requests.append({
         "insertText": {
-            "location": {"index": 208},
+            "location": {"index": anchor},
             "text": full_text,
         }
     })
@@ -1885,19 +1983,19 @@ def build_main_report_fill_requests(period: int, fy_be: int) -> list[dict]:
     # 3. Header replacements via replaceAllText
     requests.append({
         "replaceAllText": {
-            "containsText": {"text": "งวดที่ X", "matchCase": True},
+            "containsText": {"text": MAIN_REPORT_PERIOD_PLACEHOLDER, "matchCase": True},
             "replaceText": f"งวดที่ {period_th}",
         }
     })
     requests.append({
         "replaceAllText": {
-            "containsText": {"text": "ปีงบประมาณ XXXX", "matchCase": True},
+            "containsText": {"text": MAIN_REPORT_FY_PLACEHOLDER, "matchCase": True},
             "replaceText": f"ปีงบประมาณ {fy_th}",
         }
     })
     requests.append({
         "replaceAllText": {
-            "containsText": {"text": "ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘", "matchCase": True},
+            "containsText": {"text": MAIN_REPORT_RANGE_PLACEHOLDER, "matchCase": True},
             "replaceText": f"ตั้งแต่วันที่ {target_range_th}",
         }
     })
@@ -1906,10 +2004,42 @@ def build_main_report_fill_requests(period: int, fy_be: int) -> list[dict]:
 
 
 def fill_main_report_doc(doc_id: str, period: int, fy_be: int) -> dict:
-    """Fill copied main report doc via Docs API batchUpdate."""
+    """Fill an EXISTING main report scaffold doc IN PLACE via the Docs API.
+
+    Reads the doc first (documents.get) so the delete/insert indices are
+    computed from the real returned structure — safe for scaffolds created by
+    older runs whose layout differs from a fresh template copy. Idempotent:
+    a doc with no 'งวดที่ X' placeholder that already carries NBT WORLD BRIEF
+    weekday lines is returned as skipped WITHOUT any batchUpdate.
+    """
     clean_id = doc_id.split("/d/")[-1].split("/")[0].split("?")[0].strip()
-    requests = build_main_report_fill_requests(period, fy_be)
-    return _api("POST", f"https://docs.googleapis.com/v1/documents/{clean_id}:batchUpdate", body={"requests": requests})
+    doc = _api("GET", f"https://docs.googleapis.com/v1/documents/{clean_id}")
+    title = doc.get("title", "")
+    start_d, end_d, cal_be = period_date_range(period, fy_be)
+    weekdays = weekdays_in_range(start_d, end_d)
+
+    state = _doc_fill_state(doc)
+    if not state["has_period_placeholder"] and state["has_weekday_lines"]:
+        return {
+            "skipped": "already filled",
+            "doc_id": clean_id,
+            "title": title,
+            "period": period,
+            "fy_be": fy_be,
+            "weekday_count": len(weekdays),
+        }
+
+    requests = build_main_report_fill_requests(period, fy_be, doc_json=doc)
+    resp = _api("POST", f"https://docs.googleapis.com/v1/documents/{clean_id}:batchUpdate", body={"requests": requests})
+    return {
+        "filled": True,
+        "doc_id": clean_id,
+        "title": title,
+        "period": period,
+        "fy_be": fy_be,
+        "weekday_count": len(weekdays),
+        "response": resp,
+    }
 
 
 def build_docgen_plan(fy_be: int, period: int | None = None) -> list[dict]:
@@ -2842,6 +2972,53 @@ def main(argv=None):
         dry = args.dry_run or args.command == "preview"
         res = generate_bulk_docs(args.fy_be, period=args.period, dry_run=dry)
         print(json.dumps(res, ensure_ascii=False))
+        return
+
+    if argv and argv[0] == "fill-scaffold":
+        p = argparse.ArgumentParser(description="Fill an EXISTING NEWSLINE monthly report scaffold doc IN PLACE (Docs API)")
+        p.add_argument("--doc-id", required=True, help="Scaffold Doc ID or URL (must already exist in Drive)")
+        p.add_argument("--period", type=int, required=True, help="Period no. (งวดที่, 1-12)")
+        p.add_argument("--fy-be", type=int, required=True, help="Fiscal year BE (e.g. 2569)")
+        p.add_argument("--dry-run", action="store_true", help="Print the plan only — no read, no write")
+        args = p.parse_args(argv[1:])
+        if args.dry_run:
+            plan = plan_main_report_fill(args.period, args.fy_be)
+            plan.update({"dry_run": True, "doc_id": args.doc_id})
+            print(json.dumps(plan, ensure_ascii=False))
+            return
+        res = fill_main_report_doc(args.doc_id, args.period, args.fy_be)
+        print(json.dumps(res, ensure_ascii=False))
+        return
+
+    if argv and argv[0] == "fill-scaffold-batch":
+        p = argparse.ArgumentParser(
+            description="Fill several EXISTING scaffold docs — one --period per --doc-id (repeatable pairs)")
+        p.add_argument("--doc-id", action="append", required=True, help="Scaffold Doc ID or URL (repeatable)")
+        p.add_argument("--period", action="append", type=int, required=True, help="Period no. matching each --doc-id (repeatable)")
+        p.add_argument("--fy-be", type=int, required=True, help="Fiscal year BE (e.g. 2569)")
+        args = p.parse_args(argv[1:])
+        if len(args.doc_id) != len(args.period):
+            _fatal(f"--doc-id/--period count mismatch: {len(args.doc_id)} doc-ids vs {len(args.period)} periods")
+        results: list[dict] = []
+        failures: list[dict] = []
+        for did, per in zip(args.doc_id, args.period):
+            try:
+                results.append(fill_main_report_doc(did, per, args.fy_be))
+            except SystemExit:
+                # _api surfaced a handled failure (_fatal already printed the
+                # full error body to stdout) — stop THIS doc, keep going.
+                failures.append({"doc_id": did, "period": per, "error": "Google API call failed (see _fatal above)"})
+            except Exception as e:
+                failures.append({"doc_id": did, "period": per, "error": str(e)})
+        print(json.dumps({
+            "fy_be": args.fy_be,
+            "total": len(args.doc_id),
+            "filled_count": sum(1 for r in results if r.get("filled")),
+            "skipped_count": sum(1 for r in results if r.get("skipped")),
+            "failed_count": len(failures),
+            "results": results,
+            "failures": failures,
+        }, ensure_ascii=False))
         return
 
     # Default / legacy monthly-reports generator
