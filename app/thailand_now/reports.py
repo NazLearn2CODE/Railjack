@@ -1685,18 +1685,18 @@ def list_recent_daily_docs(limit: int = 15) -> list[dict]:
 # e.g. FY 2569 = Oct 2026 (BE 2569) → Sep 2027 (BE 2570): Oct-Dec share the FY
 # number, Jan-Sep carry +1. (Fixed 2026-07-08 — was off by one FY, Naz brief.)
 MONTHS_FY_ORDER = [
-    {"period": 1, "month": 10, "name_th": "ตุลาคม", "year_offset": 0},
-    {"period": 2, "month": 11, "name_th": "พฤศจิกายน", "year_offset": 0},
-    {"period": 3, "month": 12, "name_th": "ธันวาคม", "year_offset": 0},
-    {"period": 4, "month": 1, "name_th": "มกราคม", "year_offset": 1},
-    {"period": 5, "month": 2, "name_th": "กุมภาพันธ์", "year_offset": 1},
-    {"period": 6, "month": 3, "name_th": "มีนาคม", "year_offset": 1},
-    {"period": 7, "month": 4, "name_th": "เมษายน", "year_offset": 1},
-    {"period": 8, "month": 5, "name_th": "พฤษภาคม", "year_offset": 1},
-    {"period": 9, "month": 6, "name_th": "มิถุนายน", "year_offset": 1},
-    {"period": 10, "month": 7, "name_th": "กรกฎาคม", "year_offset": 1},
-    {"period": 11, "month": 8, "name_th": "สิงหาคม", "year_offset": 1},
-    {"period": 12, "month": 9, "name_th": "กันยายน", "year_offset": 1},
+    {"period": 1, "month": 10, "name_th": "ตุลาคม", "year_offset": -1},
+    {"period": 2, "month": 11, "name_th": "พฤศจิกายน", "year_offset": -1},
+    {"period": 3, "month": 12, "name_th": "ธันวาคม", "year_offset": -1},
+    {"period": 4, "month": 1, "name_th": "มกราคม", "year_offset": 0},
+    {"period": 5, "month": 2, "name_th": "กุมภาพันธ์", "year_offset": 0},
+    {"period": 6, "month": 3, "name_th": "มีนาคม", "year_offset": 0},
+    {"period": 7, "month": 4, "name_th": "เมษายน", "year_offset": 0},
+    {"period": 8, "month": 5, "name_th": "พฤษภาคม", "year_offset": 0},
+    {"period": 9, "month": 6, "name_th": "มิถุนายน", "year_offset": 0},
+    {"period": 10, "month": 7, "name_th": "กรกฎาคม", "year_offset": 0},
+    {"period": 11, "month": 8, "name_th": "สิงหาคม", "year_offset": 0},
+    {"period": 12, "month": 9, "name_th": "กันยายน", "year_offset": 0},
 ]
 
 

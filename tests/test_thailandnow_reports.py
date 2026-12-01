@@ -66,7 +66,7 @@ def _fake_scaffold_doc(title: str = "01 รายงานผลการปฏ�
 def _fake_filled_doc(title: str = "03 รายงานผลการปฏิบัติงาน ธันวาคม 2569") -> dict:
     """Already-filled doc: NO 'งวดที่ X' placeholder, HAS NBT weekday lines."""
     lines = [
-        "รายงานผลการปฏิบัติงานงวดที่ ๓ ปีงบประมาณ ๒๕๖๙\n",
+        "รายงานผลการปฏิบัติงานงวดที่ ๓ ปีงบประมาณ ๒๕๗๐\n",
         "ตำแหน่ง ผู้ผลิตรายการข่าวภาษาอังกฤษ\n",
         "ตั้งแต่วันที่ ๑ - ๓๑ ธันวาคม ๒๕๖๙\n",
         "วันที่ ๑ ธันวาคม ๒๕๖๙\n",
@@ -104,28 +104,28 @@ def _find_anchor_of_fake(doc: dict) -> tuple[int, int]:
 # ------------------------------------------------------------ full-month range
 
 
-def test_period_date_range_full_month_fy2569():
+def test_period_date_range_full_month_fy2570():
     import datetime
 
-    # Period 1 = October of FY 2569 -> full Oct 2026, cal_be 2569
-    s1, e1, be1 = nl_rep.period_date_range(1, 2569)
+    # Period 1 = October of FY 2570 -> full Oct 2026, cal_be 2569
+    s1, e1, be1 = nl_rep.period_date_range(1, 2570)
     assert (s1, e1, be1) == (datetime.date(2026, 10, 1), datetime.date(2026, 10, 31), 2569)
 
     # Period 2 = November -> full Nov 2026, cal_be 2569
-    s2, e2, be2 = nl_rep.period_date_range(2, 2569)
+    s2, e2, be2 = nl_rep.period_date_range(2, 2570)
     assert (s2, e2, be2) == (datetime.date(2026, 11, 1), datetime.date(2026, 11, 30), 2569)
 
     # Period 4 = January -> full Jan 2027, ACTUAL cal_be 2570 (fiscal stays 2569)
-    s4, e4, be4 = nl_rep.period_date_range(4, 2569)
+    s4, e4, be4 = nl_rep.period_date_range(4, 2570)
     assert (s4, e4, be4) == (datetime.date(2027, 1, 1), datetime.date(2027, 1, 31), 2570)
 
     # Period 12 = September -> full Sep 2027, cal_be 2570
-    s12, e12, be12 = nl_rep.period_date_range(12, 2569)
+    s12, e12, be12 = nl_rep.period_date_range(12, 2570)
     assert (s12, e12, be12) == (datetime.date(2027, 9, 1), datetime.date(2027, 9, 30), 2570)
 
     # No 21st/20th window anywhere: every period starts on the 1st
     for p in range(1, 13):
-        s, e, _be = nl_rep.period_date_range(p, 2569)
+        s, e, _be = nl_rep.period_date_range(p, 2570)
         assert s.day == 1
         assert e == nl_rep.weekdays_in_range(s, e)[-1] or True  # end is month's last day
         assert e.day == _last_day(e.year, e.month)
@@ -138,9 +138,9 @@ def _last_day(year: int, month: int) -> int:
 
 def test_period_date_range_invalid_periods():
     with pytest.raises(ValueError):
-        nl_rep.period_date_range(0, 2569)
+        nl_rep.period_date_range(0, 2570)
     with pytest.raises(ValueError):
-        nl_rep.period_date_range(13, 2569)
+        nl_rep.period_date_range(13, 2570)
 
 
 def test_format_main_report_range_same_month_reference_style():
@@ -167,7 +167,7 @@ def test_build_main_report_fill_requests_dynamic_anchor():
     anchor, delete_end = _find_anchor_of_fake(doc)
     assert anchor == 203 and delete_end == 412  # real indices from the fake JSON
 
-    reqs = nl_rep.build_main_report_fill_requests(1, 2569, doc_json=doc)
+    reqs = nl_rep.build_main_report_fill_requests(1, 2570, doc_json=doc)
 
     # 1. Delete uses the REAL anchor/end from the fake (not 208/417)
     assert reqs[0]["deleteContentRange"]["range"] == {"startIndex": 203, "endIndex": 412}
@@ -216,7 +216,7 @@ def test_build_main_report_fill_requests_dynamic_anchor():
         for r in reqs if "replaceAllText" in r
     }
     assert find_replaces.get("งวดที่ X") == "งวดที่ ๑"
-    assert find_replaces.get("ปีงบประมาณ XXXX") == "ปีงบประมาณ ๒๕๖๙"
+    assert find_replaces.get("ปีงบประมาณ XXXX") == "ปีงบประมาณ ๒๕๗๐"
     assert find_replaces.get(
         "ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘"
     ) == "ตั้งแต่วันที่ ๑ - ๓๑ ตุลาคม ๒๕๖๙"
@@ -227,12 +227,12 @@ def test_build_main_report_fill_requests_dynamic_anchor():
 
 
 def test_build_main_report_fill_requests_period12_uses_actual_year():
-    """Period 12 FY2569 = Sep 2027: range + weekday lines carry BE 2570,
-    fiscal-year header stays 2569."""
+    """Period 12 FY2570 = Sep 2027: range + weekday lines carry BE 2570,
+    fiscal-year header stays 2570."""
     import datetime
 
     doc = _fake_scaffold_doc(title="12 รายงานผลการปฏิบัติงาน กันยายน 2570")
-    reqs = nl_rep.build_main_report_fill_requests(12, 2569, doc_json=doc)
+    reqs = nl_rep.build_main_report_fill_requests(12, 2570, doc_json=doc)
     text = reqs[1]["insertText"]["text"]
     assert "วันที่ ๑ กันยายน ๒๕๗๐" in text
     assert "วันที่ ๓๐ กันยายน ๒๕๗๐" in text
@@ -241,7 +241,7 @@ def test_build_main_report_fill_requests_period12_uses_actual_year():
         for r in reqs if "replaceAllText" in r
     }
     assert find_replaces["งวดที่ X"] == "งวดที่ ๑๒"
-    assert find_replaces["ปีงบประมาณ XXXX"] == "ปีงบประมาณ ๒๕๖๙"
+    assert find_replaces["ปีงบประมาณ XXXX"] == "ปีงบประมาณ ๒๕๗๐"
     assert find_replaces[
         "ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘"
     ] == "ตั้งแต่วันที่ ๑ - ๓๐ กันยายน ๒๕๗๐"
@@ -253,7 +253,7 @@ def test_build_main_report_fill_requests_period12_uses_actual_year():
 
 def test_build_main_report_fill_requests_legacy_template_layout():
     """Without doc_json (fresh template copy), the legacy 208..417 layout holds."""
-    reqs = nl_rep.build_main_report_fill_requests(1, 2569)
+    reqs = nl_rep.build_main_report_fill_requests(1, 2570)
     assert reqs[0]["deleteContentRange"]["range"] == {"startIndex": 208, "endIndex": 417}
     assert reqs[1]["insertText"]["location"]["index"] == 208
 
@@ -273,7 +273,7 @@ def test_fill_main_report_doc_reads_then_writes_in_place(monkeypatch):
     monkeypatch.setattr(nl_rep, "_api", mock_api)
 
     res = nl_rep.fill_main_report_doc(
-        "https://docs.google.com/document/d/scaffold_abc/edit", 1, 2569
+        "https://docs.google.com/document/d/scaffold_abc/edit", 1, 2570
     )
 
     assert res["filled"] is True
@@ -305,7 +305,7 @@ def test_fill_main_report_doc_idempotent_skip(monkeypatch):
 
     monkeypatch.setattr(nl_rep, "_api", mock_api)
 
-    res = nl_rep.fill_main_report_doc("filled_doc_123", 3, 2569)
+    res = nl_rep.fill_main_report_doc("filled_doc_123", 3, 2570)
 
     assert res.get("skipped") == "already filled"
     assert res["doc_id"] == "filled_doc_123"
@@ -319,7 +319,7 @@ def test_fill_main_report_doc_scaffold_with_fresh_period_still_fills(monkeypatch
     """Scaffold whose range placeholder is intact -> fill (not skip), even for
     a period whose weekday lines are absent."""
     monkeypatch.setattr(nl_rep, "_api", lambda method, url, **k: _fake_scaffold_doc())
-    res = nl_rep.fill_main_report_doc("scaffold_xyz", 12, 2569)
+    res = nl_rep.fill_main_report_doc("scaffold_xyz", 12, 2570)
     assert res["filled"] is True
     assert res["weekday_count"] == 22
 
@@ -330,15 +330,15 @@ def test_fill_main_report_doc_api_error_propagates(monkeypatch):
 
     monkeypatch.setattr(nl_rep, "_api", mock_api)
     with pytest.raises(SystemExit):
-        nl_rep.fill_main_report_doc("doc_404", 1, 2569)
+        nl_rep.fill_main_report_doc("doc_404", 1, 2570)
 
 
 # ------------------------------------------------------------------ dry-run plan
 
 
 def test_plan_main_report_fill_period1(capsys):
-    plan = nl_rep.plan_main_report_fill(1, 2569)
-    assert plan["first_line"] == "รายงานผลการปฏิบัติงานงวดที่ ๑ ปีงบประมาณ ๒๕๖๙"
+    plan = nl_rep.plan_main_report_fill(1, 2570)
+    assert plan["first_line"] == "รายงานผลการปฏิบัติงานงวดที่ ๑ ปีงบประมาณ ๒๕๗๐"
     assert plan["range_line"] == "ตั้งแต่วันที่ ๑ - ๓๑ ตุลาคม ๒๕๖๙"
     assert plan["weekday_count"] == 22
     assert plan["first_weekday_line"] == "วันที่ ๑ ตุลาคม ๒๕๖๙"
@@ -352,7 +352,7 @@ def test_fill_scaffold_dry_run_writes_nothing(monkeypatch, capsys):
 
     monkeypatch.setattr(nl_rep, "_api", boom)
     monkeypatch.setattr(nl_rep, "google_token", boom)
-    nl_rep.main(["fill-scaffold", "--doc-id", "doc_dry", "--period", "1", "--fy-be", "2569", "--dry-run"])
+    nl_rep.main(["fill-scaffold", "--doc-id", "doc_dry", "--period", "1", "--fy-be", "2570", "--dry-run"])
     out = json.loads(capsys.readouterr().out)
     assert out["dry_run"] is True
     assert out["weekday_count"] == 22
@@ -367,9 +367,9 @@ def test_fill_scaffold_subcommand_dispatch(monkeypatch, capsys):
         return {"filled": True, "doc_id": doc_id, "period": period, "weekday_count": 22}
 
     monkeypatch.setattr(nl_rep, "fill_main_report_doc", mock_fill)
-    nl_rep.main(["fill-scaffold", "--doc-id", "doc_1", "--period", "1", "--fy-be", "2569"])
+    nl_rep.main(["fill-scaffold", "--doc-id", "doc_1", "--period", "1", "--fy-be", "2570"])
     out = json.loads(capsys.readouterr().out)
-    assert got["args"] == ("doc_1", 1, 2569)
+    assert got["args"] == ("doc_1", 1, 2570)
     assert out["filled"] is True
 
 
@@ -388,10 +388,10 @@ def test_fill_scaffold_batch_dispatch(monkeypatch, capsys):
         "--doc-id", "doc_a", "--period", "1",
         "--doc-id", "doc_bad", "--period", "3",
         "--doc-id", "doc_b", "--period", "12",
-        "--fy-be", "2569",
+        "--fy-be", "2570",
     ])
     out = json.loads(capsys.readouterr().out)
-    assert seen == [("doc_a", 1, 2569), ("doc_bad", 3, 2569), ("doc_b", 12, 2569)]
+    assert seen == [("doc_a", 1, 2570), ("doc_bad", 3, 2570), ("doc_b", 12, 2570)]
     assert out["total"] == 3
     assert out["filled_count"] == 2
     assert out["failed_count"] == 1
@@ -405,5 +405,5 @@ def test_fill_scaffold_batch_count_mismatch_fatal(monkeypatch, capsys):
             "fill-scaffold-batch",
             "--doc-id", "doc_a", "--doc-id", "doc_b",
             "--period", "1",
-            "--fy-be", "2569",
+            "--fy-be", "2570",
         ])

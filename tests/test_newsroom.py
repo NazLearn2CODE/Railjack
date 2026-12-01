@@ -2625,49 +2625,49 @@ def test_period_date_range():
     import pytest
     from app.thailand_now import reports as nl_rep
 
-    # 4 verify cases for FY 2569 (full calendar month, 2026-07-08 rule)
+    # 4 verify cases for FY 2570 (full calendar month, 2026-07-08 rule)
     # P1 (Oct): 2026-10-01 .. 2026-10-31, cal_be=2569
-    s1, e1, be1 = nl_rep.period_date_range(1, 2569)
+    s1, e1, be1 = nl_rep.period_date_range(1, 2570)
     assert s1 == datetime.date(2026, 10, 1)
     assert e1 == datetime.date(2026, 10, 31)
     assert be1 == 2569
 
     # P2 (Nov): 2026-11-01 .. 2026-11-30, cal_be=2569
-    s2, e2, be2 = nl_rep.period_date_range(2, 2569)
+    s2, e2, be2 = nl_rep.period_date_range(2, 2570)
     assert s2 == datetime.date(2026, 11, 1)
     assert e2 == datetime.date(2026, 11, 30)
     assert be2 == 2569
 
     # P11 (Aug): 2027-08-01 .. 2027-08-31, ACTUAL cal_be=2570 (fiscal stays 2569)
-    s11, e11, be11 = nl_rep.period_date_range(11, 2569)
+    s11, e11, be11 = nl_rep.period_date_range(11, 2570)
     assert s11 == datetime.date(2027, 8, 1)
     assert e11 == datetime.date(2027, 8, 31)
     assert be11 == 2570
 
     # P12 (Sep): 2027-09-01 .. 2027-09-30, cal_be=2570
-    s12, e12, be12 = nl_rep.period_date_range(12, 2569)
+    s12, e12, be12 = nl_rep.period_date_range(12, 2570)
     assert s12 == datetime.date(2027, 9, 1)
     assert e12 == datetime.date(2027, 9, 30)
     assert be12 == 2570
 
     # Jan-period: P4 (Jan): 2027-01-01 .. 2027-01-31, cal_be=2570
-    s4, e4, be4 = nl_rep.period_date_range(4, 2569)
+    s4, e4, be4 = nl_rep.period_date_range(4, 2570)
     assert s4 == datetime.date(2027, 1, 1)
     assert e4 == datetime.date(2027, 1, 31)
     assert be4 == 2570
 
     # Invalid periods
     with pytest.raises(ValueError):
-        nl_rep.period_date_range(0, 2569)
+        nl_rep.period_date_range(0, 2570)
     with pytest.raises(ValueError):
-        nl_rep.period_date_range(13, 2569)
+        nl_rep.period_date_range(13, 2570)
 
 
 def test_period_11_weekdays_enumeration():
     import datetime
     from app.thailand_now import reports as nl_rep
 
-    s11, e11, _ = nl_rep.period_date_range(11, 2569)
+    s11, e11, _ = nl_rep.period_date_range(11, 2570)
     weekdays = nl_rep.weekdays_in_range(s11, e11)
     assert len(weekdays) == 22
     assert weekdays[0] == datetime.date(2027, 8, 2)   # first Mon of Aug 2027
@@ -2677,21 +2677,21 @@ def test_period_11_weekdays_enumeration():
 def test_qr_fill_requests():
     from app.thailand_now import reports as nl_rep
 
-    # Period 11 FY 2569 = Aug 2027 (BE 2570)
-    reqs_11 = nl_rep.build_qr_fill_requests(11, 2569)
+    # Period 11 FY 2570 = Aug 2027 (BE 2570)
+    reqs_11 = nl_rep.build_qr_fill_requests(11, 2570)
     assert len(reqs_11) == 2
     assert reqs_11[0]["replaceAllText"]["containsText"]["text"] == "....5......"
     assert reqs_11[0]["replaceAllText"]["replaceText"] == "....11......"
     assert reqs_11[1]["replaceAllText"]["containsText"]["text"] == "21 กุมภาพันธ์ 2569 \u2013 20 มีนาคม 2569"
     assert reqs_11[1]["replaceAllText"]["replaceText"] == "1 สิงหาคม 2570 \u2013 31 สิงหาคม 2570"
 
-    # Period 1 FY 2569 = Oct 2026 (BE 2569)
-    reqs_1 = nl_rep.build_qr_fill_requests(1, 2569)
+    # Period 1 FY 2570 = Oct 2026 (BE 2569)
+    reqs_1 = nl_rep.build_qr_fill_requests(1, 2570)
     assert reqs_1[0]["replaceAllText"]["replaceText"] == "....1......"
     assert reqs_1[1]["replaceAllText"]["replaceText"] == "1 ตุลาคม 2569 \u2013 31 ตุลาคม 2569"
 
-    # Period 4 FY 2569 (full Jan 2027, same-month range)
-    reqs_4 = nl_rep.build_qr_fill_requests(4, 2569)
+    # Period 4 FY 2570 (full Jan 2027, same-month range)
+    reqs_4 = nl_rep.build_qr_fill_requests(4, 2570)
     assert reqs_4[0]["replaceAllText"]["replaceText"] == "....4......"
     assert reqs_4[1]["replaceAllText"]["replaceText"] == "1 มกราคม 2570 \u2013 31 มกราคม 2570"
 
@@ -2699,7 +2699,7 @@ def test_qr_fill_requests():
 def test_main_report_fill_requests():
     from app.thailand_now import reports as nl_rep
 
-    reqs_11 = nl_rep.build_main_report_fill_requests(11, 2569)
+    reqs_11 = nl_rep.build_main_report_fill_requests(11, 2570)
 
     # 1. deleteContentRange at 208..417 (legacy fresh-template layout, no doc_json)
     assert reqs_11[0]["deleteContentRange"]["range"] == {"startIndex": 208, "endIndex": 417}
@@ -2716,7 +2716,7 @@ def test_main_report_fill_requests():
         for r in reqs_11 if "replaceAllText" in r
     }
     assert find_replaces.get("งวดที่ X") == "งวดที่ ๑๑"
-    assert find_replaces.get("ปีงบประมาณ XXXX") == "ปีงบประมาณ ๒๕๖๙"
+    assert find_replaces.get("ปีงบประมาณ XXXX") == "ปีงบประมาณ ๒๕๗๐"
     assert find_replaces.get("ตั้งแต่วันที่ ๑ ตุลาคม - ๒๐ ตุลาคม ๒๕๖๘") == "ตั้งแต่วันที่ ๑ - ๓๑ สิงหาคม ๒๕๗๐"
 
     # Style requests present
@@ -2751,14 +2751,14 @@ def test_fill_docs_mocked(monkeypatch):
 
     monkeypatch.setattr(nl_rep, "_api", mock_api)
 
-    nl_rep.fill_qr_doc("doc_qr_123", 11, 2569)
+    nl_rep.fill_qr_doc("doc_qr_123", 11, 2570)
     assert len(api_calls) == 1
     assert api_calls[0]["method"] == "POST"
     assert "documents/doc_qr_123:batchUpdate" in api_calls[0]["url"]
     assert len(api_calls[0]["body"]["requests"]) == 2
 
     # main report: read (GET) first, then ONE batchUpdate with dynamic indices
-    nl_rep.fill_main_report_doc("https://docs.google.com/document/d/doc_log_456/edit", 11, 2569)
+    nl_rep.fill_main_report_doc("https://docs.google.com/document/d/doc_log_456/edit", 11, 2570)
     assert len(api_calls) == 3
     assert api_calls[1]["method"] == "GET"
     assert "documents/doc_log_456" in api_calls[1]["url"]
@@ -2775,10 +2775,10 @@ def test_fill_docs_mocked(monkeypatch):
 def test_build_docgen_plan():
     from app.thailand_now import reports as nl_rep
 
-    plan = nl_rep.build_docgen_plan(2569)
+    plan = nl_rep.build_docgen_plan(2570)
     assert len(plan) == 12
 
-    # Period 01: Oct 2026 = BE 2569 (FY 2569 starts Oct 2026)
+    # Period 01: Oct 2026 = BE 2569 (FY 2570 starts Oct 2026)
     p1 = plan[0]
     assert p1["period"] == "01"
     assert p1["month_thai"] == "ตุลาคม"
@@ -2802,7 +2802,7 @@ def test_build_docgen_plan():
     assert total_docs == 36
 
     # Single period plan
-    plan_p12 = nl_rep.build_docgen_plan(2569, period=12)
+    plan_p12 = nl_rep.build_docgen_plan(2570, period=12)
     assert len(plan_p12) == 1
     assert plan_p12[0]["period"] == "12"
     assert len(plan_p12[0]["docs"]) == 3
@@ -2832,30 +2832,30 @@ def test_docgen_preview_and_generate_mocked(monkeypatch):
     monkeypatch.setattr(nl_rep, "fill_main_report_doc", lambda doc_id, period, fy: filled.append(("main", doc_id, period, fy)))
 
     # 1. Preview all 12 periods
-    prev = nl_rep.preview_docgen(2569)
+    prev = nl_rep.preview_docgen(2570)
     assert prev["total_planned"] == 36
     assert prev["existing_count"] == 2
     assert prev["to_create_count"] == 34
 
     # 2. Preview single period 11
-    prev_p11 = nl_rep.preview_docgen(2569, period=11)
+    prev_p11 = nl_rep.preview_docgen(2570, period=11)
     assert prev_p11["total_planned"] == 3
     assert prev_p11["existing_count"] == 2
     assert prev_p11["to_create_count"] == 1
 
     # 3. Generate single period 11 (only 1 doc created, 2 skipped; QR filled)
-    res_p11 = nl_rep.generate_bulk_docs(2569, period=11, dry_run=False)
+    res_p11 = nl_rep.generate_bulk_docs(2570, period=11, dry_run=False)
     assert res_p11["total_planned"] == 3
     assert res_p11["created_count"] == 1
     assert res_p11["skipped_count"] == 2
     assert len(copied) == 1
     assert len(filled) == 1
-    assert filled[0] == ("qr", "new_1", 11, 2569)
+    assert filled[0] == ("qr", "new_1", 11, 2570)
 
     # 4. Generate all 12 periods
     copied.clear()
     filled.clear()
-    res = nl_rep.generate_bulk_docs(2569, dry_run=False)
+    res = nl_rep.generate_bulk_docs(2570, dry_run=False)
     assert res["total_planned"] == 36
     assert res["created_count"] == 34
     assert res["skipped_count"] == 2
