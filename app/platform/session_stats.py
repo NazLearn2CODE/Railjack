@@ -229,19 +229,45 @@ async def _anthropic_usage() -> dict | None:
 
 
 def _parse_zai_usage(resp: dict) -> dict | None:
-    """SES/RESET from a z.ai /monitor/usage/quota/limit response."""
+    """SES/RESET + WEEKLY from a z.ai /monitor/usage/quota/limit response.
+
+    2026-12-01: the GLM plan gained a WEEKLY ceiling — the endpoint now
+    returns TWO TOKENS_LIMIT items: {unit:3, number:5} (short 5h window) and
+    {unit:6, number:1} (weekly, resets ~7d out — the binding quota). The
+    unit-6 item feeds week_pct/week_reset_at (the lane payload already
+    carries those fields); the first non-weekly item keeps session_pct/
+    reset_at; weekly-only responses also feed session_pct so the row never
+    blanks. Single-item (old shape) parses exactly as before.
+    """
     data = (resp or {}).get("data") or {}
     limits = data.get("limits") if isinstance(data, dict) else None
     if not isinstance(limits, list):
         return None
-    tok_q = next((it for it in limits
-                  if isinstance(it, dict) and str(it.get("type", "")).upper() == "TOKENS_LIMIT"), None)
-    if not tok_q or tok_q.get("percentage") is None or not tok_q.get("nextResetTime"):
+    tok_qs = [it for it in limits
+              if isinstance(it, dict) and str(it.get("type", "")).upper() == "TOKENS_LIMIT"]
+    if not tok_qs:
         return None
-    return {
-        "session_pct": round(float(tok_q["percentage"])),
-        "reset_at": time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(tok_q["nextResetTime"]) / 1000)),
-    }
+
+    def _pair(it: dict) -> tuple[int, str] | None:
+        if it.get("percentage") is None or not it.get("nextResetTime"):
+            return None
+        return (round(float(it["percentage"])),
+                time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(int(it["nextResetTime"]) / 1000)))
+
+    weekly = next((it for it in tok_qs if str(it.get("unit")) == "6"), None)
+    short = next((it for it in tok_qs if it is not weekly), None)
+    out: dict = {}
+    if short is not None:
+        pair = _pair(short)
+        if pair:
+            out["session_pct"], out["reset_at"] = pair
+    if weekly is not None:
+        pair = _pair(weekly)
+        if pair:
+            out["week_pct"], out["week_reset_at"] = pair
+            if short is None:  # weekly-only: the row never blanks
+                out["session_pct"], out["reset_at"] = pair
+    return out or None
 
 
 async def _zai_usage() -> dict | None:
@@ -676,6 +702,9 @@ async def session_payload() -> dict:
             "reset_at": j["reset_at"],
             "calls": j["calls"],
             "last_call_ts": j.get("last_call_ts"),
+            # console = account truth; ledger = degraded estimate (labeled)
+            "source": j.get("source"),
+            "console_error": j.get("console_error"),
         }
     except Exception:
         pass  # a dead JEV ledger never blocks the provider lanes

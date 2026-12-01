@@ -143,21 +143,42 @@ export default function ModuleRail() {
         <AgyMenu agy={stats?.agy} active={stats?.lanes?.gemini?.active ?? false} now={now} />
         {/* Z.AI — flat (never collapses): every z.ai model shares one token
             pool, so no model name and no per-model windows (Naz, 2026-10-18).
-            Same 5-hour row shape as the AGY menu; remaining = 100 − used%. */}
-        {stats?.lanes?.zai?.used_pct !== undefined && (
+            2026-12-01: the GLM plan gained a WEEKLY ceiling — the quota
+            endpoint now returns a short 5h window AND a weekly one; weekly is
+            the binding quota. Rows: SESSION (short) + WEEKLY, remaining =
+            100 − used%, rendered when either line has data. */}
+        {(stats?.lanes?.zai?.used_pct !== undefined ||
+          stats?.lanes?.zai?.week_pct !== undefined) && (
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-2">
               <span className={stats.lanes.zai.active ? "pip pip--go" : "pip pip--crit"} />
               <span className="label">Z.AI</span>
             </div>
             <AgyRow
-              label="5-hour"
-              win={{
-                remaining_pct: Math.max(0, 100 - stats.lanes.zai.used_pct),
-                reset_at: stats.lanes.zai.reset_at,
-              }}
+              label="Session"
+              win={
+                stats.lanes.zai.used_pct !== undefined
+                  ? {
+                      remaining_pct: Math.max(0, 100 - stats.lanes.zai.used_pct),
+                      reset_at: stats.lanes.zai.reset_at,
+                    }
+                  : undefined
+              }
               now={now}
               withDays={false}
+            />
+            <AgyRow
+              label="Weekly"
+              win={
+                stats.lanes.zai.week_pct !== undefined
+                  ? {
+                      remaining_pct: Math.max(0, 100 - stats.lanes.zai.week_pct),
+                      reset_at: stats.lanes.zai.week_reset_at,
+                    }
+                  : undefined
+              }
+              now={now}
+              withDays
             />
           </div>
         )}

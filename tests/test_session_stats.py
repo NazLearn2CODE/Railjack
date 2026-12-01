@@ -56,6 +56,36 @@ def test_parse_zai_usage_missing_returns_none():
     assert session_stats._parse_zai_usage({}) is None
 
 
+def test_parse_zai_usage_two_items_splits_short_and_weekly():
+    # Live shape 2026-12-01 (probed on omarchy): unit-3 = short 5h window,
+    # unit-6 = the NEW weekly ceiling (the binding GLM-plan quota).
+    resp = {"code": 0, "success": True, "data": {"limits": [
+        {"type": "TOKENS_LIMIT", "unit": 3, "number": 5,
+         "percentage": 16, "nextResetTime": 1796140283320},
+        {"type": "TOKENS_LIMIT", "unit": 6, "number": 1,
+         "percentage": 22, "nextResetTime": 1796704407983},
+    ]}}
+    out = session_stats._parse_zai_usage(resp)
+    assert out["session_pct"] == 16
+    assert out["week_pct"] == 22
+    # order-independent: weekly first must still split correctly
+    resp["data"]["limits"].reverse()
+    out2 = session_stats._parse_zai_usage(resp)
+    assert out2["session_pct"] == 16 and out2["week_pct"] == 22
+
+
+def test_parse_zai_usage_weekly_only_feeds_session():
+    # Weekly is the ONLY item → it feeds session_pct too; the row never blanks.
+    resp = {"code": 0, "success": True, "data": {"limits": [
+        {"type": "TOKENS_LIMIT", "unit": 6, "number": 1,
+         "percentage": 22, "nextResetTime": 1796704407983},
+    ]}}
+    out = session_stats._parse_zai_usage(resp)
+    assert out["session_pct"] == 22
+    assert out["week_pct"] == 22
+    assert out["reset_at"] == out["week_reset_at"]
+
+
 def test_parse_ag_groups_both_groups_with_weekly_reset():
     # Shape from the live local LanguageServer RPC (2026-08-17). remaining-% is
     # inverted to used-%; weekly buckets carry week_pct + week_reset_at.
