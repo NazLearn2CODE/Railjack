@@ -54,6 +54,7 @@ _FRESHNESS_RE = re.compile(
     r"\b(?:today|tonight|yesterday|this\s+(?:morning|afternoon|evening|week))\b",
     re.I,
 )
+_DIRECT_QUOTE_RE = re.compile(r'["\u201c\u201d]')
 
 # Sentence-level figure patterns for JEV figure verification.
 _FIG_PAT = re.compile(
@@ -92,6 +93,7 @@ This script is for an English-language radio news slot:
 - Total body length MUST be 180-250 words across 2-4 paragraphs separated by blank lines.
 - Do NOT emit a TH: line, do NOT emit ~~date~~ or **bold** markers (the downstream formatter handles styling), and do NOT emit an AI SEO BLOCK.
 - Keep every number, percentage, currency amount, date, and proper name EXACTLY as in the source/rough text. Write percentages as 'percent', never 'per cent'.
+- Paraphrase ALL direct quotes from the source into regular reported sentences — NO direct quotes or quotation marks anywhere (overrides the gem's minimal-quotes rule for RADIO).
 """
 
 
@@ -107,10 +109,20 @@ def freshness_scan(text: str) -> list[dict]:
 
 
 def mech_checks(text: str) -> dict:
-    """Run deterministic name + style checks on ``text``."""
+    """Run deterministic name + style + direct-quote checks on ``text``."""
+    hits = _DIRECT_QUOTE_RE.findall(text or "")
     return {
         "namecheck": check_rewritten(text),
         "stylecheck": check_style(text),
+        "quotecheck": {
+            "ok": not bool(hits),
+            "matches": len(hits),
+            "warning": (
+                f"Found {len(hits)} quotation mark(s); paraphrase all direct quotes into reported speech for RADIO."
+                if hits
+                else None
+            ),
+        },
     }
 
 

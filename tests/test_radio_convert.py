@@ -8,6 +8,7 @@
 
 import asyncio
 import json
+from pathlib import Path
 
 import pytest
 from fastapi import FastAPI, HTTPException
@@ -346,3 +347,56 @@ def test_convert_routes_preview_and_status(tmp_path, monkeypatch):
     assert r.json()["slots_empty"] == 1
     assert r.json()["plan"][0]["tab"] == "AM"
     assert client.get("/api/newsroom/radio/news/convert/nonexistent").status_code == 404
+
+
+# ---------------------------------------------------------------- paraphrase-all-quotes parity
+
+
+def test_mech_checks_quotecheck_flags_straight_and_curly_quotes():
+    clean = (
+        "Tokyo Holds Interest Rates Steady\n\n"
+        "The central bank kept its benchmark rate unchanged on Thursday, saying "
+        "officials would continue monitoring inflation and wage trends."
+    )
+    res_clean = rc.mech_checks(clean)
+    assert "namecheck" in res_clean
+    assert "stylecheck" in res_clean
+    assert res_clean["quotecheck"]["ok"] is True
+    assert res_clean["quotecheck"]["matches"] == 0
+    assert not res_clean["quotecheck"]["warning"]
+
+    straight = (
+        "Tokyo Holds Interest Rates Steady\n\n"
+        'The governor said, "We will monitor inflation closely." Officials held steady.'
+    )
+    res_straight = rc.mech_checks(straight)
+    assert res_straight["quotecheck"]["ok"] is False
+    assert res_straight["quotecheck"]["matches"] == 2
+    assert res_straight["quotecheck"]["warning"]
+
+    curly = (
+        "Tokyo Holds Interest Rates Steady\n\n"
+        "The governor said, \u201cWe will monitor inflation closely.\u201d Officials held steady."
+    )
+    res_curly = rc.mech_checks(curly)
+    assert res_curly["quotecheck"]["ok"] is False
+    assert res_curly["quotecheck"]["matches"] == 2
+    assert res_curly["quotecheck"]["warning"]
+
+
+def test_radio_pass3_tail_requires_paraphrasing_all_quotes():
+    assert "Paraphrase ALL direct quotes" in rc._RADIO_PASS3_TAIL
+    assert "NO direct quotes or quotation marks anywhere" in rc._RADIO_PASS3_TAIL
+
+
+def test_newsroom_panel_antigravity_prompt_requires_paraphrasing_all_quotes():
+    panel_path = (
+        Path(__file__).resolve().parent.parent
+        / "frontend"
+        / "src"
+        / "components"
+        / "NewsroomPanel.tsx"
+    )
+    text = panel_path.read_text(encoding="utf-8")
+    assert "PARAPHRASE ALL QUOTES into regular reported sentences" in text
+    assert "NO direct quotes or quotation marks" in text
