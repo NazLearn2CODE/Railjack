@@ -5,7 +5,9 @@ modules:
     title: DSH
     kind: iframe        # DeepSeek Harness agent UI; models via OmniRoute (api: anthropic-messages)
     url: http://127.0.0.1:3080
-    health: { type: http, url: "http://127.0.0.1:3080/" }
+    # 2026-12-05: DSH 0.2.2 web auth answers 401 on / to unauthenticated probes,
+    # so the pip read "down" while serving fine. /favicon.svg ships unauthenticated (200).
+    health: { type: http, url: "http://127.0.0.1:3080/favicon.svg" }
     manage: { type: systemd-user, unit: dsh-web.service }
   - id: custom-gravity
     title: CUSTOM GRAVITY   # agy-native chat UI (Google AI Pro); REPLACED the DSH cockpit 2026-08-22
