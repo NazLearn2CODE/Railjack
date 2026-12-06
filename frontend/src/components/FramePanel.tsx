@@ -64,6 +64,7 @@ export default function FramePanel({ panels }: { panels: Record<string, FC<{ mod
               } catch { return m.url; }
             })()}
             title={m.title}
+            allow="microphone"
             className="absolute inset-0 h-full w-full border-0"
             style={{ display: activeId === m.id ? "block" : "none" }}
           />
