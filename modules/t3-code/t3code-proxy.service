@@ -1,7 +1,7 @@
 [Unit]
 Description=T3 Code localhost iframe proxy (:3774 -> :3773)
 After=t3code.service
-Requires=t3code.service
+Wants=t3code.service
 
 [Service]
 Type=simple
@@ -11,7 +11,7 @@ Environment=PORT=3774
 Environment=UPSTREAM_HOST=127.0.0.1
 Environment=UPSTREAM_PORT=3773
 ExecStart=/usr/bin/node "%h/Coding Projects/Railjack/modules/t3-code/proxy.mjs"
-Restart=on-failure
+Restart=always
 RestartSec=3
 
 [Install]
