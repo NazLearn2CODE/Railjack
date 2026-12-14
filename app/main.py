@@ -27,6 +27,7 @@ from app.media.radio_loop import router as radio_loop_router
 from app.media.radio_news import router as radio_news_router
 from app.platform.session_stats import router as session_router
 from app.platform.jev import router as jev_router
+from app.platform.t3_code import router as t3_code_router
 from app.platform.terminal_input import router as terminal_router
 from app.thailand_now.scout import router as thailandnow_router
 
@@ -41,6 +42,7 @@ app.include_router(radio_loop_router)
 app.include_router(catalog_router)
 app.include_router(session_router)
 app.include_router(jev_router)
+app.include_router(t3_code_router)
 app.include_router(terminal_router)
 app.include_router(thailandnow_router)
 

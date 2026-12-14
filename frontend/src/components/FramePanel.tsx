@@ -7,6 +7,12 @@ export default function FramePanel({ panels }: { panels: Record<string, FC<{ mod
   const activeId = useStore((s) => s.activeModuleId);
   const active = modules.find((m) => m.id === activeId) ?? null;
   const iframeMods = modules.filter((m) => m.kind === "iframe");
+  // Iframe-backed panel modules (those with a `url`, e.g. T3 Code) stay mounted
+  // and hide via CSS display so switching tabs never reloads their embedded session.
+  const persistentPanelMods = modules.filter(
+    (m) => m.kind === "panel" && Boolean(m.url) && Boolean(m.panel && panels[m.panel]),
+  );
+  const activeIsPersistent = Boolean(active && persistentPanelMods.some((m) => m.id === active.id));
   const Panel = active?.panel ? panels[active.panel] : undefined;
 
   // LIVE dock toggle. The button only appears when a `dock:` is configured for
@@ -70,8 +76,23 @@ export default function FramePanel({ panels }: { panels: Record<string, FC<{ mod
           />
         ))}
 
-        {/* Panel modules: render their registered component, else a placeholder. */}
+        {/* Persistent iframe-backed panel modules: mount once, hide via display. */}
+        {persistentPanelMods.map((m) => {
+          const PersistentPanel = panels[m.panel!];
+          return (
+            <div
+              key={m.id}
+              className="absolute inset-0 overflow-hidden"
+              style={{ display: activeId === m.id ? "block" : "none" }}
+            >
+              <PersistentPanel module={m} />
+            </div>
+          );
+        })}
+
+        {/* Standard panel modules: render their registered component, else a placeholder. */}
         {active?.kind === "panel" &&
+          !activeIsPersistent &&
           (Panel ? (
             <div className="absolute inset-0 overflow-hidden">
               <Panel module={active} />

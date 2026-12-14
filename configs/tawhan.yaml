@@ -1,6 +1,13 @@
 machine: tawhan
 hostnames: [bazzite, tawhan, omarchy]   # hostname on Omarchy is omarchy; kept all three for safety
 modules:
+  - id: t3-code
+    title: T3 CODE
+    kind: panel         # T3 Code host service (:3773) via localhost iframe proxy (:3774) + bounded updater
+    panel: t3code
+    url: http://localhost:3774
+    health: { type: http, url: "http://127.0.0.1:3774/" }
+    manage: { type: systemd-user, unit: t3code.service, extra_units: [t3code-proxy.service] }
   - id: dsh
     title: DSH
     kind: iframe        # DeepSeek Harness agent UI; models via OmniRoute (api: anthropic-messages)

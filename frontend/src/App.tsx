@@ -6,12 +6,14 @@ import ModuleRail from "./components/ModuleRail";
 import FramePanel from "./components/FramePanel";
 import ComfyPanel from "./components/ComfyPanel";
 import NewsroomPanel from "./components/NewsroomPanel";
+import T3CodePanel from "./components/T3CodePanel";
 import ThailandNowPanel from "./components/ThailandNowPanel";
 
 // kind:"panel" modules render their panel component from this map.
 const PANELS: Record<string, FC<{ module: ModuleConfig }>> = {
   comfyui: ComfyPanel,
   newsroom: NewsroomPanel,
+  t3code: T3CodePanel,
   thailandnow: ThailandNowPanel,
 };
 
