@@ -40,7 +40,10 @@ async def _run(argv: list[str], timeout: float = 90,
     # both is harmless — each script reads only the var it needs.
     kwargs["env"] = {**os.environ,
                      "RADIO_REWRITE_GEM": str(REWRITE_GEM),
-                     "DOC_FORMAT_GEM": str(FORMAT_GEM)}
+                     "DOC_FORMAT_GEM": str(FORMAT_GEM),
+                     # Hydrogen-first (agy, AI-Pro sub) w/ GLM fallback; kill
+                     # switch: RAILJACK_HYDROGEN_DEFAULT=0 → GLM only.
+                     "NEWSROOM_HYDROGEN": os.environ.get("RAILJACK_HYDROGEN_DEFAULT", "1")}
     proc = await asyncio.create_subprocess_exec(*argv, **kwargs)
     try:
         out, err = await asyncio.wait_for(proc.communicate(stdin), timeout=timeout)
