@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import { useStore, dockOpenFor, type ModuleConfig } from "../store";
 import CockpitControls from "./CockpitControls";
 
@@ -7,10 +7,19 @@ export default function FramePanel({ panels }: { panels: Record<string, FC<{ mod
   const activeId = useStore((s) => s.activeModuleId);
   const active = modules.find((m) => m.id === activeId) ?? null;
   const iframeMods = modules.filter((m) => m.kind === "iframe");
-  // Iframe-backed panel modules (those with a `url`, e.g. T3 Code) stay mounted
-  // and hide via CSS display so switching tabs never reloads their embedded session.
+  // Panel modules mount on first visit and then STAY mounted (hidden when
+  // inactive), so switching modules never resets their state — e.g. the
+  // Newsroom Queue story + infographic results survive a trip to T3 Code
+  // (Naz 2026-12-16). Iframe-backed panels (T3 Code) are eager as before.
+  const [visited, setVisited] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    if (activeId && !visited.has(activeId)) setVisited((v) => new Set(v).add(activeId));
+  }, [activeId, visited]);
   const persistentPanelMods = modules.filter(
-    (m) => m.kind === "panel" && Boolean(m.url) && Boolean(m.panel && panels[m.panel]),
+    (m) =>
+      m.kind === "panel" &&
+      Boolean(m.panel && panels[m.panel]) &&
+      (Boolean(m.url) || visited.has(m.id) || m.id === activeId),
   );
   const activeIsPersistent = Boolean(active && persistentPanelMods.some((m) => m.id === active.id));
   const Panel = active?.panel ? panels[active.panel] : undefined;
@@ -76,14 +85,16 @@ export default function FramePanel({ panels }: { panels: Record<string, FC<{ mod
           />
         ))}
 
-        {/* Persistent iframe-backed panel modules: mount once, hide via display. */}
+        {/* Persistent panel modules: mount once, hide when inactive. visibility
+            (not display:none) keeps each panel's scroll position intact. */}
         {persistentPanelMods.map((m) => {
           const PersistentPanel = panels[m.panel!];
           return (
             <div
               key={m.id}
               className="absolute inset-0 overflow-hidden"
-              style={{ display: activeId === m.id ? "block" : "none" }}
+              style={{ visibility: activeId === m.id ? "visible" : "hidden" }}
+              aria-hidden={activeId !== m.id}
             >
               <PersistentPanel module={m} />
             </div>
