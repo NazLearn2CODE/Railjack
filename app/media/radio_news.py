@@ -96,14 +96,20 @@ def text_argv(doc_id: str) -> list[str]:
 
 
 def explicit_stdin(pieces: list[dict]) -> bytes:
-    """stdin for ``fill --explicit``. The script places each piece ONLY by
-    ``"at": "TAB:S"``; Railjack callers carry tab/slot, so derive ``at`` here
-    (missing → every write skipped "bad at (want TAB:S)", fixed 2026-12-16)."""
+    """stdin for ``fill --explicit`` in the script's (Somatic's) shape: place
+    by ``"at": "TAB:S"`` and write the body from ``"content"``. Railjack callers
+    carry tab/slot/body, so derive both here (missing ``at`` → "bad at (want
+    TAB:S)"; missing ``content`` → headline-only writes; both fixed 2026-12-16)."""
     out = []
     for p in pieces:
         q = dict(p)
         if not q.get("at") and q.get("tab") and q.get("slot") is not None:
             q["at"] = f"{q['tab']}:{q['slot']}"
+        # The script writes the body from "content" (process() → piece["content"]);
+        # Railjack carries it as "body" → only headlines landed (2026-12-16).
+        if "content" not in q and "body" in q:
+            q["content"] = q["body"]
+        q.setdefault("rewritten", True)  # verbatim write — no second rewrite
         out.append(q)
     return json.dumps({"pieces": out}).encode()
 

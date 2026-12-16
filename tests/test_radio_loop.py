@@ -231,10 +231,12 @@ def test_run_loop_converts_raw_piece_and_writes_explicit(tmp_path, monkeypatch):
     assert job["done"] == 1
     assert explicit_writes[0] == {
         "at": "AM:2",  # the ONLY field fill --explicit reads for placement
+        "rewritten": True,
         "tab": "AM",
         "slot": 2,
         "title": "Converted Radio Headline",
         "body": "Converted body paragraph one.\n\nConverted body paragraph two.",
+        "content": "Converted body paragraph one.\n\nConverted body paragraph two.",  # the field the script writes the body from
     }
 
 

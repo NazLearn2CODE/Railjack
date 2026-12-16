@@ -304,10 +304,12 @@ def test_apply_converted_rejects_unconverted_and_writes_explicit(tmp_path, monke
     assert len(res["written"]) == 1
     assert explicit_payloads[0]["pieces"][0] == {
         "at": "AM:1",  # the ONLY field fill --explicit reads for placement
+        "rewritten": True,
         "tab": "AM",
         "slot": 1,
         "title": "Ready Headline",
         "body": "Paragraph 1.\n\nParagraph 2.",
+        "content": "Paragraph 1.\n\nParagraph 2.",  # the field the script writes the body from
     }
     assert res["doc_check"]["filled"] == 1
 
