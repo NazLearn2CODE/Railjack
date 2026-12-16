@@ -81,4 +81,11 @@ async def zai_message(
     except httpx.HTTPError as e:
         print(f"[zai] gateway {type(e).__name__}: {e} | model={m} mt={max_tokens} sys={bool(system)} proxy_env={bool(os.environ.get('ALL_PROXY') or os.environ.get('HTTPS_PROXY'))}", flush=True)
         raise HTTPException(502, f"omniroute gateway request failed: {type(e).__name__} {e}")
-    return "".join(b.get("text", "") for b in data.get("content", [])).strip()
+    text = "".join(b.get("text", "") for b in data.get("content", [])).strip()
+    # Thinking models (naz-backup → glm-5.2) can burn the whole max_tokens on
+    # reasoning and return a 1-word stub with stop_reason=length (2026-12-16:
+    # RADIO convert bodies "My"/"North"). Fail loudly instead of passing a stub.
+    if data.get("stop_reason") == "length" and len(text) < 40:
+        raise HTTPException(502, f"model {data.get('model') or m} hit max_tokens={max_tokens} "
+                                 f"before writing output ({len(text)} chars) — raise max_tokens")
+    return text

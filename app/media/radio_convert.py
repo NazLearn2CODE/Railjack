@@ -31,6 +31,7 @@ from app.newsroom.name_check import THAI, check_rewritten, load_registry
 from app.newsroom.newsroom import _gem_text, _strip_fabricated_thai
 from app.newsroom.style_check import check_style
 from app.platform import jev_gates, zai
+from app.platform.agy import AGY_MODEL
 
 router = APIRouter()
 
@@ -38,8 +39,20 @@ router = APIRouter()
 humanize = humanize_text
 
 CACHE_DIR = Path.home() / ".config" / "railjack" / "radio_converted"
-# Route through OmniRoute naz-backup combo by default (resolved per call in zai.py).
-CONVERT_MODEL = "naz-backup"
+# Gemini 4 Hydrogen via agy (AI-Pro sub) — Naz 2026-12-16. naz-backup → glm-5.2
+# burned the whole token budget on thinking and returned 1-word bodies.
+CONVERT_MODEL = AGY_MODEL
+
+
+async def _llm(prompt: str, *, system: str | None = None, model: str | None = CONVERT_MODEL,
+               max_tokens: int = 8000, timeout: float = 120.0) -> str:
+    """One completion. Hydrogen (agy CLI) when ``model`` is the agy model,
+    else the OmniRoute/z.ai gateway (explicit per-call override only)."""
+    if not model or model == AGY_MODEL:
+        from app.thailand_now.scout import _agy_complete
+        full = f"{system}\n\n{prompt}" if system else prompt
+        return (await _agy_complete(full, model=AGY_MODEL, timeout=max(timeout, 300.0)) or "").strip()
+    return await zai.zai_message(prompt, system=system, max_tokens=max_tokens, model=model, timeout=timeout)
 
 # Title lint thresholds — radio headlines are short slug lines, never sentences.
 TITLE_MAX_WORDS = 16
@@ -128,9 +141,8 @@ def mech_checks(text: str) -> dict:
 
 async def pass1_rough(source: str, model: str | None = CONVERT_MODEL) -> str:
     """Pass 1 — rough factual condensation/translation of the source article."""
-    out = await zai.zai_message(
+    out = await _llm(
         f"=== SOURCE ARTICLE ===\n{source.strip()}",
-        max_tokens=1200,
         system=_PASS1_SYSTEM,
         model=model,
         timeout=90.0,
@@ -390,7 +402,7 @@ async def convert_piece(piece: dict, model: str = CONVERT_MODEL) -> dict:
 
     # Pass 3 — style in Ben's broadcast voice (radio adaptation)
     p3_prompt = _build_radio_pass3_prompt(rough, source, names, src_title)
-    styled = await zai.zai_message(p3_prompt, max_tokens=1500, model=model, timeout=120.0)
+    styled = await _llm(p3_prompt, model=model, timeout=120.0)
     if not styled:
         raise HTTPException(502, "Pass 3 (style) returned empty text")
     passes.append({"pass": "pass3_style", "ok": True, "chars": len(styled)})

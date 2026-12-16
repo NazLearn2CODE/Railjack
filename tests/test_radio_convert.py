@@ -107,7 +107,7 @@ def test_convert_piece_runs_all_passes_and_caches(tmp_path, monkeypatch):
         order.append("pass1")
         return "Rough translation of the story with 12 percent growth."
 
-    async def fake_zai(prompt, max_tokens=1500, system=None, model=None, timeout=120.0):
+    async def fake_llm(prompt, *, system=None, model=None, max_tokens=8000, timeout=120.0):
         order.append("pass3")
         return (
             "Exports Jump Twelve Percent in April\n\n"
@@ -124,7 +124,7 @@ def test_convert_piece_runs_all_passes_and_caches(tmp_path, monkeypatch):
         return {"ok": True, "checked": 1, "mismatches": []}
 
     monkeypatch.setattr(rc, "pass1_rough", fake_pass1)
-    monkeypatch.setattr(rc.zai, "zai_message", fake_zai)
+    monkeypatch.setattr(rc, "_llm", fake_llm)
     monkeypatch.setattr(rc, "humanize", fake_humanize)
     monkeypatch.setattr(rc, "verify_figures", fake_verify)
     monkeypatch.setattr(rc, "verify_block", lambda vf: "")
