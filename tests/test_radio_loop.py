@@ -230,6 +230,7 @@ def test_run_loop_converts_raw_piece_and_writes_explicit(tmp_path, monkeypatch):
 
     assert job["done"] == 1
     assert explicit_writes[0] == {
+        "at": "AM:2",  # the ONLY field fill --explicit reads for placement
         "tab": "AM",
         "slot": 2,
         "title": "Converted Radio Headline",

@@ -706,14 +706,12 @@ async def apply_converted(
     failed_all: list[dict] = []
 
     for p in to_write:
-        payload = json.dumps({
-            "pieces": [{
-                "tab": p["tab"],
-                "slot": p["slot"],
-                "title": p["title"],
-                "body": p["body"],
-            }]
-        }).encode()
+        payload = radio_news.explicit_stdin([{
+            "tab": p["tab"],
+            "slot": p["slot"],
+            "title": p["title"],
+            "body": p["body"],
+        }])
         rc, out, err = await radio_news._run(argv, timeout=60, stdin=payload)
         if rc != 0:
             failed_all.append({

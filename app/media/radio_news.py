@@ -95,6 +95,19 @@ def text_argv(doc_id: str) -> list[str]:
     return [PY, str(RNEWS), "text", "--doc", str(doc_id)]
 
 
+def explicit_stdin(pieces: list[dict]) -> bytes:
+    """stdin for ``fill --explicit``. The script places each piece ONLY by
+    ``"at": "TAB:S"``; Railjack callers carry tab/slot, so derive ``at`` here
+    (missing → every write skipped "bad at (want TAB:S)", fixed 2026-12-16)."""
+    out = []
+    for p in pieces:
+        q = dict(p)
+        if not q.get("at") and q.get("tab") and q.get("slot") is not None:
+            q["at"] = f"{q['tab']}:{q['slot']}"
+        out.append(q)
+    return json.dumps({"pieces": out}).encode()
+
+
 def fill_explicit_argv(doc_id: str, kind: str, category: str) -> list[str]:
     """Argv for ``radio_news.py fill --explicit`` (caller-assigned tab/slot + pre-split title/body)."""
     return [
@@ -122,7 +135,7 @@ async def fill_explicit(
     timeout: float = 90,
 ) -> dict:
     """Verbatim write via ``radio_news.py fill --explicit``."""
-    stdin = json.dumps({"pieces": pieces}).encode()
+    stdin = explicit_stdin(pieces)
     return await _script(
         fill_explicit_argv(doc_id, kind, category),
         timeout=timeout,

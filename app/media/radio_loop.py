@@ -110,9 +110,8 @@ async def _write_explicit(
     (including ``HTTPException(504)``) per attempt so attempt 2 always runs.
     """
     argv = radio_news.fill_explicit_argv(doc_id, kind, category)
-    payload = json.dumps({
-        "pieces": [{"tab": tab, "slot": slot, "title": title, "body": body}]
-    }).encode()
+    payload = radio_news.explicit_stdin(
+        [{"tab": tab, "slot": slot, "title": title, "body": body}])
     last_err = "unknown error"
     for attempt in (1, 2):
         try:
