@@ -38,7 +38,7 @@ from app.media.radio_convert import freshness_scan, verify_figures
 
 router = APIRouter()
 
-LOOP_MODEL = "dsh"
+LOOP_MODEL = "naz-backup"
 PIECE_TIMEOUT = 300.0
 
 _JOBS: dict[str, dict] = {}

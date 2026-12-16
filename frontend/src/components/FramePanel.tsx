@@ -54,7 +54,7 @@ export default function FramePanel({ panels }: { panels: Record<string, FC<{ mod
         {iframeMods.map((m) => (
           <iframe
             key={m.id}
-            /* Loopback-host match: a DSH auth cookie set on 127.0.0.1 never
+            /* Loopback-host match: an iframe auth cookie set on 127.0.0.1 never
                rides on an iframe loaded from localhost (different cookie
                host) — rewrite the iframe's loopback host to match the page
                host so the browser treats it as same-site and sends the

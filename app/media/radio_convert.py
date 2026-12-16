@@ -38,8 +38,8 @@ router = APIRouter()
 humanize = humanize_text
 
 CACHE_DIR = Path.home() / ".config" / "railjack" / "radio_converted"
-# Follow DSH's configured agent-default-model (resolved per call in zai.py).
-CONVERT_MODEL = "dsh"
+# Route through OmniRoute naz-backup combo by default (resolved per call in zai.py).
+CONVERT_MODEL = "naz-backup"
 
 # Title lint thresholds — radio headlines are short slug lines, never sentences.
 TITLE_MAX_WORDS = 16

@@ -8,16 +8,8 @@ modules:
     url: http://localhost:3774
     health: { type: http, url: "http://127.0.0.1:3774/" }
     manage: { type: systemd-user, unit: t3code.service, extra_units: [t3code-proxy.service] }
-  - id: dsh
-    title: DSH
-    kind: iframe        # DeepSeek Harness agent UI; models via OmniRoute (api: anthropic-messages)
-    url: http://127.0.0.1:3080
-    # 2026-12-05: DSH 0.2.2 web auth answers 401 on / to unauthenticated probes,
-    # so the pip read "down" while serving fine. /favicon.svg ships unauthenticated (200).
-    health: { type: http, url: "http://127.0.0.1:3080/favicon.svg" }
-    manage: { type: systemd-user, unit: dsh-web.service }
   - id: custom-gravity
-    title: CUSTOM GRAVITY   # agy-native chat UI (Google AI Pro); REPLACED the DSH cockpit 2026-08-22
+    title: CUSTOM GRAVITY   # agy-native chat UI (Google AI Pro)
     kind: iframe
     url: http://127.0.0.1:3081
     health: { type: http, url: "http://127.0.0.1:3081/" }
@@ -75,7 +67,7 @@ modules:
       google_owner_token_path: ~/.config/railjack/google_token_owner.json   # minted once AS thailandnow.info (TN_TOKEN_PATH=... python -m app.tn_auth) — auto-accepts the transfer; missing → transfers stay pending on the acceptance email
       trello_board_short: VTMuHmEj                              # board short link (thailand-now-25-26)
       publicity_llm:
-        model: dsh          # /events/publicize; the call routes through app/zai.py (ZAI_API_KEY + z.ai Anthropic endpoint)
+        model: naz-backup   # /events/publicize; routes through app/platform/zai.py (OmniRoute gateway)
       gem_path: app/gems/event-publicity.md                     # read fresh each /events/publicize call
       notebooklm_notebook_id: ""                                # R6: DEEP RESEARCH notebook (created + cached on first use)
       archive_gem_path: app/gems/event-archive-qa.md            # Stage 2: source-only Q&A gem
@@ -83,7 +75,7 @@ modules:
       wordpress_url: https://www.thailandnow.in.th   # override of WORDPRESS_URL; user/password stay in ~/n8n/.secrets.env
       # --- STORY SCOUT (news pitch discovery + make-a-pitch) ---
       scout_llm:
-        model: dsh          # /scout/pitch; routes through app/zai.py (same gateway/combo as publicity_llm)
+        model: naz-backup   # /scout/pitch; routes through app/platform/zai.py (OmniRoute gateway)
       scout_gem_path: app/gems/story-scout-pitch.md
       scout_rerank_gem_path: app/gems/story-scout-rerank.md
       scout_image_digest_gem_path: app/gems/story-scout-image-digest.md
@@ -142,7 +134,7 @@ catalog:
   # Skills menu groups — by USAGE/FUNCTION (Naz, 2026-08-23 reorganization of the
   # old flat F5 bucket). First-match-wins; F5 skills land in their function
   # group. Regexes stay on the unprefixed Claude-Code names — this menu scans
-  # ~/.claude/skills; the dsh- prefix lives only in the DSH catalog ~/.dsh/skills.
+  # ~/.claude/skills.
   groups:
     - { name: AGENTS,    match: "agents-and-code|agent-x|local-subagents|local-llm-eval|context-router|stop-digging|repo-maintenance|agy-fallback" }
     - { name: BUILD,     match: "^adw-|project-bootstrap|connector-scaffold|vibe-check|ship-android|drift-doctor" }

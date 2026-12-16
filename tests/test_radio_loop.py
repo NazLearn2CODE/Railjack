@@ -123,7 +123,7 @@ def test_run_loop_rewritten_piece_skips_convert_and_writes_explicit(tmp_path, mo
         }],
     }
     rl._JOBS["t_ide"] = job
-    asyncio.run(rl._run_loop(job, "DOC_IDE", "weekday", "global", pieces, "dsh"))
+    asyncio.run(rl._run_loop(job, "DOC_IDE", "weekday", "global", pieces, "naz-backup"))
 
     assert job["status"] == "done"
     assert job["done"] == 1
@@ -145,7 +145,7 @@ def test_run_loop_converts_raw_piece_and_writes_explicit(tmp_path, monkeypatch):
     monkeypatch.setattr(rl, "_LEDGER", tmp_path / "ledger.jsonl")
     monkeypatch.setattr(rl.radio_convert, "CACHE_DIR", tmp_path / "conv_cache")
 
-    async def fake_convert(piece, model="dsh"):
+    async def fake_convert(piece, model="naz-backup"):
         entry = {
             "url": piece["url"],
             "title": "Converted Radio Headline",
@@ -226,7 +226,7 @@ def test_run_loop_converts_raw_piece_and_writes_explicit(tmp_path, monkeypatch):
             "error": None,
         }],
     }
-    asyncio.run(rl._run_loop(job, "DOC_RAW", "weekday", "global", pieces, "dsh"))
+    asyncio.run(rl._run_loop(job, "DOC_RAW", "weekday", "global", pieces, "naz-backup"))
 
     assert job["done"] == 1
     assert explicit_writes[0] == {
@@ -246,7 +246,7 @@ def test_run_loop_writes_failsafe_placeholder_when_convert_fails(tmp_path, monke
 
     attempts: list[int] = []
 
-    async def failing_convert(piece, model="dsh"):
+    async def failing_convert(piece, model="naz-backup"):
         attempts.append(1)
         raise asyncio.TimeoutError()
 
@@ -313,7 +313,7 @@ def test_run_loop_writes_failsafe_placeholder_when_convert_fails(tmp_path, monke
             "error": None,
         }],
     }
-    asyncio.run(rl._run_loop(job, "DOC_FS", "weekday", "global", pieces, "dsh"))
+    asyncio.run(rl._run_loop(job, "DOC_FS", "weekday", "global", pieces, "naz-backup"))
 
     assert len(attempts) == 2  # initial try + 1 retry
     assert job["failed"] == 1
