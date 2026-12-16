@@ -1,0 +1,1796 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "generator_model": "glm-5.3",
+  "counts": {
+    "total": 60,
+    "serious": 36,
+    "not_so_serious": 24,
+    "editorial_expressive": 14,
+    "playful": 10,
+    "dark": 28,
+    "light": 32
+  },
+  "styles": [
+    {
+      "id": "telemetry-control-deck",
+      "label": "Telemetry Control Deck",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Command & Telemetry",
+      "bg_tone": "dark",
+      "moods": [
+        "tech",
+        "business",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Infrastructure updates, energy grids, digital economy KPIs, and breaking operational stats.",
+      "sources": [
+        {
+          "repo": "grafana/grafana",
+          "url": "https://github.com/grafana/grafana",
+          "stars": 78560,
+          "influence": "Observability panel zoning, stat tiles, and disciplined threshold hierarchy"
+        },
+        {
+          "repo": "carbon-design-system/carbon",
+          "url": "https://github.com/carbon-design-system/carbon",
+          "stars": 9682,
+          "influence": "2x broadcast-ready grid proportions and crisp dark-surface elevation"
+        }
+      ],
+      "bible": "Art-direct a 16:9 broadcast monitoring-wall still infographic, serious and high-density, high-contrast light-on-dark hierarchy on the locked background gradient. Zone the canvas on a disciplined 12-column grid: a headline band across the top 12% carrying the primary stat sentence in the locked primary typography tone; a left 38% subject panel hosting the principal diagram (flow schematic, topology map, or trend curve); the remaining 50% split into four modular metric cards of equal proportion, each with label, oversized tabular figure, unit, and delta indicator. Draw hairline status dividers between every card, echoing enterprise observability panel zoning and stat-tile discipline, with threshold hierarchy shown as stepped line weight, never hue changes. Apply broadcast-ready grid proportions: zero or near-zero corner radius, crisp dark-surface elevation via 1px rules and subtle tonal steps of the locked palette. Every module surfaces grounded matte finishes — brushed instrument glass, fine micro-etch, faint scan texture — no glossy reflections. Typography: a condensed grotesque for labels in the locked secondary typography tone, tabular lining numerals for every figure so digits align across rows. Light the composition with an even, flat studio rig: no dramatic falloff, no vignettes, purely legible panel illumination. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, verbatim figures from the script, no rounding, no invented values. Strictly forbid: logos, government seals or emblems, TV channel watermarks, lens flares, motion blur, drop shadows heavier than 2px, any color outside the locked palette, decorative illustration, or photorealistic elements."
+    },
+    {
+      "id": "carbon-grid-briefing",
+      "label": "Carbon Grid Briefing",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Command & Telemetry",
+      "bg_tone": "dark",
+      "moods": [
+        "business",
+        "tech",
+        "science",
+        "general"
+      ],
+      "best_for": "Corporate earnings, industrial manufacturing, semiconductor policy, and enterprise reports.",
+      "sources": [
+        {
+          "repo": "carbon-design-system/carbon",
+          "url": "https://github.com/carbon-design-system/carbon",
+          "stars": 9682,
+          "influence": "IBM 2x Grid system, zero-radius container discipline, and structured type scale"
+        },
+        {
+          "repo": "design-tokens/community-group",
+          "url": "https://github.com/design-tokens/community-group",
+          "stars": 2199,
+          "influence": "Semantic surface layering and spacing-token discipline"
+        }
+      ],
+      "bible": "Art-direct a 16:9 architectural enterprise-grid still infographic, serious and precise, high-contrast light-on-dark hierarchy against the locked background gradient. Build the canvas on a strict 16-column enterprise design grid with rigorous 2x spacing rhythm: a headline zone spanning columns 1-16 at the top 14% with the story statement in the locked primary typography tone; a subject visual zone occupying columns 1-9 showing the core diagram — factory schematic, wafer stack, earnings bar set, or policy flow; columns 10-16 stacked into three structured data zones with stepped hairline borders between rows, each holding tabular numeral tables, a comparison module, and a quarterly timeline strip. Use zero-radius rectangular cells everywhere, never rounded corners. Layer surfaces with disciplined semantic token hierarchy: the locked primary surface tone for cards, muted tonal steps of the locked palette for nested rows, the locked accent hue reserved solely for threshold markers and the single lead figure. Finish materials as matte engineered laminate with faint brushed directional grain and 1px technical drafting rules — no gloss, no grain noise. Typography: a rational sans at a strict modular scale, dense small caps for labels, tabular lining figures for every number so columns align. Lighting is a flat, even broadcast rig with no pools, no vignette. All text and data live inside the central 80% safe frame; the bottom 2% strip stays completely empty background-only for watermark crop. English-only labels, verbatim figures from the script. Forbid: logos, government seals or emblems, channel watermarks, lens flares, motion blur, rounded containers, invented or rounded numbers, any color outside the locked palette, 3D isometric effects, and decorative flourish."
+    },
+    {
+      "id": "live-desk-hud",
+      "label": "Live Desk HUD",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Command & Telemetry",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "tech",
+        "sport",
+        "general"
+      ],
+      "best_for": "Breaking news explainers, live election counts, transport updates, and studio wall graphics.",
+      "sources": [
+        {
+          "repo": "ythx-101/live-panel-skill",
+          "url": "https://github.com/ythx-101/live-panel-skill",
+          "stars": 885,
+          "influence": "Broadcast panel framing, modular readout slots, and visual hierarchy"
+        },
+        {
+          "repo": "perspective-dev/perspective",
+          "url": "https://github.com/perspective-dev/perspective",
+          "stars": 12070,
+          "influence": "High-clarity streaming numeric table and KPI alignment"
+        }
+      ],
+      "bible": "Art-direct a 16:9 broadcast newsroom virtual-wall still infographic, serious and urgent, high-contrast light-on-dark hierarchy on the locked background gradient. Frame the composition with corner-bracketed L-shaped marks at all four corners, echoing broadcast studio wall framing. Zone the layout: a ticker header band across the top 9% carrying a continuous status line in the locked primary typography tone; a central analytical zone covering roughly the middle 55% width hosting the hero graphic — live election count bars, transport route schematic, or breaking-news explainer diagram; a right-side KPI callout stack occupying the remaining 30%, split into four modular readout slots with disciplined framing, each slot holding a label, oversized tabular figure, and trend glyph. Align every numeric table with streaming-data clarity discipline: tabular lining numerals, right-aligned columns, consistent decimal padding. Surfaces are crisp matte instrument panels with subtle tonal steps of the locked palette, 1px dividers, the locked accent hue used only for the highest-priority readout and bracket tips. Materials: fine micro-etched metal, faint scanline texture on the ticker band, no gloss. Lighting is an even studio rig matching the dark tone — flat panel illumination, no vignette, no falloff. All text and data inside the central 80% safe frame; the bottom 2% strip stays completely empty background-only for watermark crop. English-only labels, verbatim figures from the script, no rounding. Forbid: logos, government seals or emblems, TV channel watermarks, lens flares, motion blur, live-action photography, any color outside the locked palette, decorative illustration, and simulated on-air talent."
+    },
+    {
+      "id": "radar-ops-matrix",
+      "label": "Radar Ops Matrix",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Command & Telemetry",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "science",
+        "tech"
+      ],
+      "best_for": "Storm tracking, maritime security, aviation corridors, and multi-factor risk assessments.",
+      "sources": [
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Polar/radar coordinate chart structure and radial axis labeling"
+        },
+        {
+          "repo": "grafana/grafana",
+          "url": "https://github.com/grafana/grafana",
+          "stars": 78560,
+          "influence": "High-contrast tactical panel readability on dark surfaces"
+        }
+      ],
+      "bible": "Art-direct a 16:9 precision radar-grid intelligence still infographic, serious and tactical, high-contrast light-on-dark hierarchy on the locked background gradient. Zone the canvas: a headline band across the top 11% stating the operational story in the locked primary typography tone; a dominant central-left circular radar zone covering roughly 48% of the frame, built on a rigorous polar coordinate structure — concentric range rings, radial sector spokes, angular axis labels, and a swept-sector highlight in the locked accent hue marking the tracked target or storm cell; flanking sector callout rings clipped to the radar edge with leader lines to short annotations. Dedicate the right 34% to a structured tabular coordinate data column: bearing, range, speed, and confidence rows with tabular lining numerals aligned by decimal, plus a compact risk-factor list and a timestamped timeline strip at the base. Follow tactical panel readability discipline: dense but breathable modules, 1px hairline dividers, muted tonal steps of the locked palette for nested rows, the locked primary surface tone behind every panel. Materials are matte instrument-glass with fine micro-etch and faint concentric scan texture — no gloss, no glow. Lighting is an even, flat broadcast rig with zero vignette. All text and data inside the central 80% safe frame; the bottom 2% strip completely empty background-only for watermark crop. English-only labels, verbatim figures from the script, no invented values. Forbid: logos, government seals or emblems, military insignia, TV channel watermarks, lens flares, motion blur, any color outside the locked palette, and photorealistic radar photography."
+    },
+    {
+      "id": "daylight-control-console",
+      "label": "Daylight Control Console",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Command & Telemetry",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "tech",
+        "science",
+        "general"
+      ],
+      "best_for": "Morning business bulletins, public transit dashboards, and utility service summaries.",
+      "sources": [
+        {
+          "repo": "primer/design",
+          "url": "https://github.com/primer/design",
+          "stars": 771,
+          "influence": "Crisp light-mode surface borders, tabular badges, and structured density"
+        },
+        {
+          "repo": "shadcn-ui/ui",
+          "url": "https://github.com/shadcn-ui/ui",
+          "stars": 130302,
+          "influence": "Composable card primitives and clean visual separation"
+        }
+      ],
+      "bible": "Art-direct a 16:9 bright daytime broadcast console still infographic, serious and crisp, high-contrast dark-on-light hierarchy against the locked background gradient. Zone the canvas on a clean two-column data architecture: a headline zone across the top 13% carrying the bulletin statement in the locked primary typography tone; a left 44% subject visual zone hosting the core graphic — transit map, utility load curve, or morning-market bar set; the right 52% divided into four stacked data modules with precision 1px rule dividers, each containing a label row, tabular numeral table, and micro-pill metric badge. Apply modern light-mode interface discipline: crisp surface borders instead of heavy shadows, the locked primary surface tone as card fill, muted tonal steps of the locked palette for nested rows, and the locked accent hue confined to pill badges and the single lead figure. Build composable card primitives — clean rectangles, minimal radius, consistent spacing rhythm on a base-8 unit. Micro-pill badges hold compact KPIs with tiny caps labels and tabular figures. Materials: crisp matte paper-laminate and fine drafting-plate finish with subtle grain, absolutely no gloss or sheen. Typography: a rational sans at a clear modular scale, small-caps labels, tabular lining numerals so every column aligns by decimal. Lighting is an even, airy morning-studio rig — flat and shadowless across all panels. All text and data inside the central 80% safe frame; the bottom 2% strip stays completely empty background-only for watermark crop. English-only labels, verbatim figures from the script, no rounding. Forbid: logos, government seals or emblems, TV channel watermarks, lens flares, motion blur, any color outside the locked palette, and decorative illustration."
+    },
+    {
+      "id": "clinical-signal-board",
+      "label": "Clinical Signal Board",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Command & Telemetry",
+      "bg_tone": "light",
+      "moods": [
+        "science",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Public health updates, hospital capacity, climate readings, and air-quality advisories.",
+      "sources": [
+        {
+          "repo": "carbon-design-system/carbon",
+          "url": "https://github.com/carbon-design-system/carbon",
+          "stars": 9682,
+          "influence": "Clinical clarity, accessible contrast ratios, and disciplined data tables"
+        },
+        {
+          "repo": "grafana/grafana",
+          "url": "https://github.com/grafana/grafana",
+          "stars": 78560,
+          "influence": "Sparkline and threshold-indicator readout composition"
+        }
+      ],
+      "bible": "Design a clinical-grade public-health telemetry infographic on a fixed 16:9 canvas. Divide the frame into a strict multi-zone grid: a 14% height headline zone top-left carrying a condensed sans kicker and primary headline; a 26%-height subject zone below it holding one dominant waveform or trend chart; on the right, stack three vertical telemetry panels (each roughly 18% of width) with sparkline strips, threshold indicator bars, and large numeric readouts; along the bottom reserve a 24%-height strip split into four compact data modules and one two-part comparison column. Build every panel as an ultra-clean matte surface with 2px hairline borders, 8px inner padding, and no drop shadows, echoing the disciplined data-table rigor of the Carbon design system and Grafana-style sparkline readouts. Keep lighting flat and diffuse, as if lit by an even overhead clinical panel; no gradients on surfaces, no glows, no vignettes. Charts must be thin-line vector: 1.5px stroke trends, faint dotted baseline grids, and small square markers at data points. Render every number in a tabular-figures monospaced or humanist sans with large clear digits; label text in a legible grotesque. Hierarchy is high-contrast dark-on-light using only the locked background gradient, locked primary surface tone, locked accent hue, and primary typography tone. All text and figures must sit inside the central 80% safe frame; the bottom 2% strip stays empty background only for watermark crop. Use English-only labels and verbatim script figures. No logos, no seals or emblems, no channel watermarks, no rounded or invented numbers, no lens flare, no motion blur."
+    },
+    {
+      "id": "international-typographic-poster",
+      "label": "International Typographic Poster",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Swiss Modernist & Editorial Press",
+      "bg_tone": "light",
+      "moods": [
+        "hard-news",
+        "business",
+        "culture",
+        "general"
+      ],
+      "best_for": "Flagship policy stories, urban architecture, national economic milestones, and institutional reports.",
+      "sources": [
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "Swiss editorial typographic hierarchy and strict modular grids"
+        },
+        {
+          "repo": "alexpate/awesome-design-systems",
+          "url": "https://github.com/alexpate/awesome-design-systems",
+          "stars": 26516,
+          "influence": "Cross-system grid proportion and typographic rhythm principles"
+        }
+      ],
+      "bible": "Compose a 16:9 broadcast still in the International Typographic Style. Anchor the frame with a monumental grotesque headline occupying a left-weighted 42%-width column spanning the top 40% of the canvas; flush-left, tight leading, no hyphenation. Establish a mathematical twelve-column grid across the remaining space: a 22%-width vertical geometric chart zone on the right with a stepped bar or column diagram; a center column strip of three stacked callout modules with bold numerals and one-line captions; and a lower 20%-height band holding a four-cell timeline module aligned to the grid gutters. Let asymmetry do the work: heavy mass top-left, open breathing room bottom-right. Surfaces are flat, uncoated paper-finish planes derived from the locked background gradient and locked primary surface tone; the single accent hue appears only in chart bars and one rule. Follow Swiss editorial grid proportion principles from the referenced design-system repositories. Light is even and shadowless, like studio flat lighting on a print sheet; no texture, no gloss, no gradients beyond the background. Typography pairs a bold grotesque for the headline, the same family at regular weight for captions, and tabular figures for every datum. Direct-label every chart value; no legends where a label can stand alone. High-contrast dark-on-light hierarchy throughout. Keep all text inside the central 80% safe frame; leave the bottom 2% strip empty background for watermark crop. English-only labels, verbatim figures. No logos, no emblems, no watermarks, no invented or rounded numbers, no lens flares or motion blur."
+    },
+    {
+      "id": "broadsheet-data-folio",
+      "label": "Broadsheet Data Folio",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Swiss Modernist & Editorial Press",
+      "bg_tone": "light",
+      "moods": [
+        "hard-news",
+        "business",
+        "culture",
+        "general"
+      ],
+      "best_for": "Parliamentary votes, fiscal budgets, investigative breakdowns, and national census reports.",
+      "sources": [
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "Editorial press layout systems and serif-sans typographic pairing"
+        },
+        {
+          "repo": "observablehq/plot",
+          "url": "https://github.com/observablehq/plot",
+          "stars": 5454,
+          "influence": "Publication-grade minimalist statistical chart styling"
+        }
+      ],
+      "bible": "Build a 16:9 still that reads as a quality newspaper data-journalism spread translated for television. Structure the canvas into horizontal editorial strata: a 13%-height masthead zone with a refined serif headline and a thin double rule beneath it; a 10% deck zone with a sans standfirst summary; a central 34%-height chart zone holding one clean vector chart with crisp axis labels and direct data labels; below it, a three-column fact strip (each column roughly 30% width) with bold drop-in numerals and short supporting text; and a bottom 14%-height zone split into a two-part comparison table and a four-step horizontal timeline, separated by hairline horizontal rules like broadsheet column dividers. Finish surfaces as matte newsprint-textured planes grounded in the locked background gradient and locked primary surface tone, with the locked accent hue reserved for chart emphasis and one pull-quote rule. Light evenly, flat and diffused as under a pressroom proofing lamp; no shadows, no gloss, no vignette. Typography pairs a high-contrast editorial serif for the headline and a neutral grotesque for decks, captions, and all figures; render every number in tabular lining figures for alignment in the fact strips and table. Follow publication-grade minimalist chart styling with sparse gridlines and labeled ticks. High-contrast dark-on-light hierarchy. All text and data inside the central 80% safe frame; the bottom 2% strip remains empty background only for watermark crop. English-only labels, verbatim script figures. No logos, no seals or emblems, no channel watermarks, no invented or rounded numbers, no lens flare, no motion blur."
+    },
+    {
+      "id": "economist-analytical-plate",
+      "label": "Economist Analytical Plate",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Swiss Modernist & Editorial Press",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "hard-news",
+        "science",
+        "general"
+      ],
+      "best_for": "Trade balances, GDP comparisons, inflation trends, and regional ASEAN benchmarks.",
+      "sources": [
+        {
+          "repo": "observablehq/plot",
+          "url": "https://github.com/observablehq/plot",
+          "stars": 5454,
+          "influence": "Direct-labeled editorial chart grammar and uncluttered gridlines"
+        },
+        {
+          "repo": "vega/vega-lite",
+          "url": "https://github.com/vega/vega-lite",
+          "stars": 5577,
+          "influence": "Clean faceted comparison layouts and consistent axis annotations"
+        }
+      ],
+      "bible": "Create a 16:9 analytical magazine plate with an authoritative editorial structure. Open with a crisp top rule-bar header spanning the full width at 12% height: a bold sans section label left, a small kicker right, and a thick horizontal rule closing the zone. Below, place a dominant comparative chart zone at 38% height on the left two-thirds: a grouped bar or slope chart with direct data labels at each point, sparse gridlines, and a single annotated highlight callout with a short leader line. On the right third, stack two faceted mini-charts aligned to the same axis scale, plus one annotated comparison note. Reserve the bottom 22% for a source/context rail: a thin rule above, then a three-cell context strip with small tabular figures and a one-line methodology caption. Style surfaces as smooth matte plate finishes grounded in the locked background gradient and locked primary surface tone; the locked accent hue marks only the highlighted series and the header rule. Lighting is even, cool, and shadowless, like a proofing table; no gradients, no gloss, no texture. Follow clean faceted comparison layouts and direct-labeled chart grammar from the referenced visualization libraries. Typography uses a sharp condensed sans for the header, a readable serif for annotations, and tabular figures everywhere numbers align. High-contrast dark-on-light hierarchy. Keep every label and figure inside the central 80% safe frame; leave the bottom 2% strip empty background only for watermark crop. English-only labels, verbatim figures from script. No logos, no seals or emblems, no channel watermarks, no invented or rounded numbers, no lens flares or motion blur."
+    },
+    {
+      "id": "monolith-editorial-dark",
+      "label": "Monolith Editorial Dark",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Swiss Modernist & Editorial Press",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "business",
+        "culture",
+        "general"
+      ],
+      "best_for": "Evening primetime explainers, diplomatic summits, cultural economy, and special reports.",
+      "sources": [
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "High-contrast dark editorial layouts and disciplined whitespace"
+        },
+        {
+          "repo": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "stars": 127330,
+          "influence": "Art-directed editorial restraint and typographic balance"
+        }
+      ],
+      "bible": "Art-direct a nocturnal 16:9 magazine spread with monolithic restraint. Divide the canvas asymmetrically: a 16%-height headline zone top-left with a dramatic high-contrast serif headline over two lines; generous negative space around it occupying at least a third of the frame; a single hero subject visual or diagram set right-of-center at 30% width, rendered razor-crisp against the locked background gradient; along the left edge, a slim vertical timeline rail with four dated markers and one-line captions; and a bottom 18%-height band holding three minimal data callouts, each a large serif numeral with a small sans caption, separated by hairline-thin rules. Finish surfaces as deep matte planes: the locked background gradient as the field, the locked primary surface tone for callout cards, the locked accent hue as a single thin rule and one data emphasis. No texture, no gloss, no gradients on components; everything sits flat with razor-thin 1px editorial rules as the only structural device. Light the composition as if from a single soft frontal source with even falloff, matching the dark field; no glows, no vignettes, no bloom. Typography pairs a dramatic display serif for the headline and numerals with a neutral grotesque for captions; render all figures in tabular alignment. High-contrast light-on-dark hierarchy throughout. All text and data must stay inside the central 80% safe frame; the bottom 2% strip remains empty background only for watermark crop. English-only labels, verbatim script figures. No logos, no seals or emblems, no TV channel watermarks, no invented or rounded numbers, no lens flares, no motion blur."
+    },
+    {
+      "id": "bauhaus-modular-matrix",
+      "label": "Bauhaus Modular Matrix",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Swiss Modernist & Editorial Press",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "culture",
+        "sport",
+        "general"
+      ],
+      "best_for": "Infrastructure comparisons, industrial output, national development plans, and tournament brackets.",
+      "sources": [
+        {
+          "repo": "gztchan/awesome-design",
+          "url": "https://github.com/gztchan/awesome-design",
+          "stars": 17877,
+          "influence": "Modernist geometric layout proportions and visual balance"
+        },
+        {
+          "repo": "design-tokens/community-group",
+          "url": "https://github.com/design-tokens/community-group",
+          "stars": 2199,
+          "influence": "Strict modular spacing ratios and geometric rule consistency"
+        }
+      ],
+      "bible": "Compose a still 16:9 broadcast infographic in a geometric constructivist modular matrix style. Divide the canvas into bold rectangular functional zones with heavy 6px rule lines: a headline zone spanning the top 18%, a dominant subject-visual or diagram zone occupying the left 55% of the middle band, and four structured data/callout zones stacked in the right 45% column, each with a numbered index tab. Reserve a 12% footer strip for source and unit labels. Use clean geometric icon glyphs — circles, half-circles, squares, diagonals — echoing modernist proportional systems and strict design-token modular spacing ratios: all gutters snap to a base-8 unit, all zone edges align to a visible 12-column grid. Apply high-contrast dark-on-light hierarchy on the locked background gradient and locked primary surface tone; the locked accent hue fills exactly one zone corner block and all rule lines. Surfaces are flat matte paper texture with subtle grain, no gradients inside charts, no shadows deeper than a single offset block. Data modules use oversized geometric slab numerals as anchors, tabular figures aligned on a strict baseline, labels set in uppercase sans with generous letter-spacing. Keep every caption, stat and diagram inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Use English-only labels and verbatim figures from the script, no rounding, no invented values. Lighting is flat and even, broadcast-ready, with no specular highlights. Forbid logos, government seals or emblems, channel watermarks, colors outside the locked palette, lens flares, motion blur, photographs, and 3D perspective. The finished board must read as a serious, confident modernist data wall."
+    },
+    {
+      "id": "noir-broadsheet-wire",
+      "label": "Noir Broadsheet Wire",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Swiss Modernist & Editorial Press",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "business"
+      ],
+      "best_for": "Court rulings, security briefings, emergency declarations, and breaking regulatory actions.",
+      "sources": [
+        {
+          "repo": "primer/design",
+          "url": "https://github.com/primer/design",
+          "stars": 771,
+          "influence": "High-contrast dark-surface hierarchy and compact metadata strips"
+        },
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "Editorial wire-desk column structure and typographic discipline"
+        }
+      ],
+      "bible": "Compose a still 16:9 broadcast infographic styled as a high-authority dark wire-service briefing board. Build the layout from crisp hairline column rules: a condensed bold headline banner across the top 16%, a kicker strip above it with dateline and category tag, a main briefing column occupying the central 48%, flanked by a numbered key-point index column on the left 22% and two stacked figure-callout cards on the right 26%; a bottom 8% footer carries source lines and unit notes. Follow high-contrast dark-surface interface hierarchy with compact metadata strips, plus editorial wire-desk column discipline: strict vertical grid, hairline 1px separators, small-caps metadata rows, and consistent baseline rhythm. Render everything in high-contrast light-on-dark hierarchy against the locked background gradient; the locked primary surface tone forms the banner and callout cards, the locked accent hue marks only the numbered index chips and key figure underlines, with muted tonal steps of the locked palette for secondary text. Surface finish is matte newsprint-wire stock: flat, fine grain, zero gloss. Typographic hierarchy: one dominant condensed sans headline, medium-weight subheads, small monospaced dateline and timestamp strings, and tabular lining figures with strict decimal alignment in callout cards. Keep all text and data inside the central 80% safe frame; the bottom 2% strip stays completely empty background-only for watermark crop. English-only labels, verbatim script figures, no rounding, no invented numbers. Even studio-grade frontal lighting, no dramatic falloff. Forbid logos, government seals or emblems, channel watermarks, colors outside the locked palette, lens flares, motion blur, and photographic texture."
+    },
+    {
+      "id": "small-multiples-atlas",
+      "label": "Small Multiples Atlas",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Statistical & Analytical Dataviz",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "science",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Multi-province comparisons, quarterly sector performance, and multi-year climate series.",
+      "sources": [
+        {
+          "repo": "vega/vega-lite",
+          "url": "https://github.com/vega/vega-lite",
+          "stars": 5577,
+          "influence": "Faceted small-multiples grammar and shared-scale visual encoding"
+        },
+        {
+          "repo": "observablehq/plot",
+          "url": "https://github.com/observablehq/plot",
+          "stars": 5454,
+          "influence": "High data-ink ratio faceting and minimal frame scaffolding"
+        }
+      ],
+      "bible": "Compose a still 16:9 broadcast infographic in a Tufte-inspired small-multiples atlas style. Structure the canvas as: a headline zone across the top 15% with a one-line executive summary beneath it, then a small-multiples grid of four synchronized mini-charts occupying the central 62% in a two-by-two or one-by-four arrangement sharing identical axes, tick counts and scales, and a right-hand 24% annotation column holding two contextual callout cards and a source note strip. Follow declarative faceted small-multiples grammar with shared-scale visual encoding, and high data-ink discipline: minimal frame scaffolding, hairline axis rules only, no chart junk, direct labeling of series endpoints. Use high-contrast dark-on-light hierarchy on the locked background gradient; the locked primary surface tone forms chart panels separated by thin rules, the locked accent hue highlights exactly one series or one key facet, muted tonal steps of the locked palette differentiate remaining series. Surface finish is clean matte analytical paper with a faint grain, flat and glare-free. Typography: a compact editorial sans headline, small sans facet titles with region and period labels, tabular figures with consistent decimal alignment, and tick labels large enough to read at broadcast distance. Keep every label, tick and callout inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, verbatim figures from the script, no rounding, no invented values, no invented series. Even, neutral studio lighting with no specular hotspot. Forbid logos, government seals or emblems, channel watermarks, colors outside the locked palette, lens flares, motion blur, 3D effects, and decorative illustration."
+    },
+    {
+      "id": "sankey-flow-ledger",
+      "label": "Sankey Flow Ledger",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Statistical & Analytical Dataviz",
+      "bg_tone": "dark",
+      "moods": [
+        "business",
+        "science",
+        "tech",
+        "general"
+      ],
+      "best_for": "National budget breakdowns, energy transition mixes, export destinations, and fund allocations.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Proportional Sankey flow geometry, smooth ribbon curvature, and node alignment"
+        },
+        {
+          "repo": "plouc/nivo",
+          "url": "https://github.com/plouc/nivo",
+          "stars": 14150,
+          "influence": "Clean layered flow styling and crisp node-label placement"
+        }
+      ],
+      "bible": "Compose a still 16:9 broadcast infographic in a proportional Sankey flow-ledger style. Zone the canvas as: a headline banner across the top 16%, a dominant left-to-right ribbon-flow diagram occupying the central 66% with crisp node columns at left, intermediate and right stages, a 20% right-side ledger column holding three numeric-total callout cards plus a source strip, and an 8% footer for units and dateline. Follow canonical Sankey geometry: smooth ribbon curvature, node thickness strictly proportional to value, aligned node columns with consistent gaps, and clean layered flow styling with crisp node-label placement. Every node is labeled directly at its column, and every stage is headed by a small stage title. Render in high-contrast light-on-dark hierarchy on the locked background gradient; the locked primary surface tone builds the node columns and ledger cards, the locked accent hue fills only the single most significant flow ribbon, and muted tonal steps of the locked palette differentiate all other ribbons so widths carry the data, not decoration. Surface finish: flat matte deep dark stock, smooth with fine grain, zero gloss, and subtle panel bevels only on the ledger cards. Typography: a condensed sans headline, small sans node labels with tabular figures, and right-aligned totals in the ledger with strict decimal alignment. Keep all text and numbers inside the central 80% safe frame; the bottom 2% strip remains completely empty background-only for watermark crop. English-only labels, verbatim script figures, no rounding, no invented flows. Apply an even broadcast lighting rig with no hotspot. Forbid logos, seals, emblems, TV channel watermarks, off-palette colors, lens flares, motion blur, and animated streaks."
+    },
+    {
+      "id": "slope-comparison-board",
+      "label": "Slope Comparison Board",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Statistical & Analytical Dataviz",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "hard-news",
+        "sport",
+        "general"
+      ],
+      "best_for": "Year-over-year shifts, policy before/after results, ranking movements, and market share swings.",
+      "sources": [
+        {
+          "repo": "observablehq/plot",
+          "url": "https://github.com/observablehq/plot",
+          "stars": 5454,
+          "influence": "Slopegraph ranking grammar and direct endpoint labeling"
+        },
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Structured comparison-card zoning and delta highlight patterns"
+        }
+      ],
+      "bible": "Compose a still 16:9 broadcast infographic in a before-and-after slopegraph comparison style. Zone the canvas as: a headline strip across the top 15% naming the two periods, a dominant slopegraph field occupying the central 58% with two vertical ranked endpoint columns connected by clean straight vectors whose steepness encodes change, a right-hand 24% delta column holding four to six bold percentage-change badges, and a bottom 8% footer for source and units. Follow canonical slopegraph ranking grammar: direct endpoint labeling, no axis frame, and ranked vertical ordering at both periods. Layer in structured comparison-card zoning with delta highlight patterns: each badge pairs a percentage with a small directional arrow glyph, aligned to the matching slope vector. Use high-contrast dark-on-light hierarchy on the locked background gradient; the locked primary surface tone forms the comparison cards and header band, the locked accent hue marks only rising vectors and their badges, while a muted tonal step of the locked palette marks falling vectors, keeping direction legible without decoration. Surface finish is flat matte analytical stock with faint grain, crisp hairline rules, and no gloss. Typography: a strong editorial sans headline, small sans endpoint labels with category names, and tabular figures with strict decimal alignment at both endpoints and inside badges. Keep every label, vector endpoint and badge inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, verbatim figures from the script, no rounding, no invented rankings. Apply an even, neutral broadcast lighting rig. Forbid logos, seals, emblems, TV channel watermarks, off-palette colors, lens flares, motion blur, and curved or dashed connecting lines."
+    },
+    {
+      "id": "treemap-capital-mosaic",
+      "label": "Treemap Capital Mosaic",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Statistical & Analytical Dataviz",
+      "bg_tone": "dark",
+      "moods": [
+        "business",
+        "tech",
+        "general"
+      ],
+      "best_for": "Sector market cap, export composition, ministry budget shares, and investment portfolios.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Squarified treemap subdivision geometry and hierarchical nesting"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Dense treemap tile labeling and hierarchical breadcrumb bars"
+        }
+      ],
+      "bible": "Build a serious, broadcast-grade 16:9 still infographic on the locked dark background gradient. Zone the canvas as: a top headline strip at 10% height, a proportional treemap mosaic occupying the left 62% as the hero, and a right-hand breakdown rail at 28% width split into three stacked data modules. Every rectangle area must encode exact share of total using Squarified treemap subdivision geometry: crisp one-pixel interior gaps and hierarchical nesting edges that step through muted tonal steps of the locked palette. The right rail carries a table of verbatim figures and share percentages with tabular figures, plus a small hierarchical breadcrumb bar. Label dense tiles with clipped callouts that truncate cleanly rather than overflow, following standard analytics-chart labeling discipline. Use high-contrast light-on-dark hierarchy with the locked accent hue reserved only for the single largest share and highlight strokes. Typography: a condensed broadcast sans headline in the locked primary typography tone, medium-weight sublabels, and tabular lining numerals throughout for exact figure alignment. Lighting must be even, flat, and studio-neutral with zero gradients on chart surfaces so proportional perception stays honest. Materials: matte flat fills, hairline borders, no shadows or bevels. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, verbatim numbers from the script, never rounded or invented. Prohibit logos, government seals, emblems, TV channel watermarks, photographic textures, lens flares, motion blur, 3D tilt, and any hue outside the locked palette."
+    },
+    {
+      "id": "radial-benchmark-dial",
+      "label": "Radial Benchmark Dial",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Statistical & Analytical Dataviz",
+      "bg_tone": "dark",
+      "moods": [
+        "science",
+        "business",
+        "tech",
+        "sport"
+      ],
+      "best_for": "Renewable targets, tourism arrival goals, vaccination/health benchmarks, and athletic metrics.",
+      "sources": [
+        {
+          "repo": "plouc/nivo",
+          "url": "https://github.com/plouc/nivo",
+          "stars": 14150,
+          "influence": "Concentric radial bar precision and balanced circular whitespace"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Gauge tick-mark geometry and numeric center callouts"
+        }
+      ],
+      "bible": "Compose a serious 16:9 broadcast still infographic centered on a precision radial gauge ensemble against the locked dark background gradient. Zone the frame as: a compact headline strip across the top 12%, a dominant concentric arc-gauge cluster occupying the central-left 55% using nivo radial-bar balance, and a right-side column at 33% width holding two stacked metric callout panels with verbatim target-versus-actual figures. Render two to four parallel metrics as concentric arc rings with mechanical tick marks and needle precision in the echarts gauge tradition; the locked accent hue marks actual progress, tonal steps of the locked palette mark the target track. Place exact numeric readouts in tabular lining numerals inside each ring's center and in the right rail. Maintain circular open breathing room inside the rings so the geometry reads cleanly at broadcast distance. Use high-contrast light-on-dark hierarchy for every label. Typography: a technical sans for the headline, small-caps metric names, and tabular figures everywhere with decimal alignment. Lighting is flat and even, a studio rig with no specular highlights, so arc thicknesses read identically across the ensemble. Materials: crisp vector-flat arcs, hairline tick rules, subtle inner hairline separates, no gloss, no depth. Frame all text and data within the central 80% safe frame and keep the bottom 2% strip completely empty background-only for watermark crop. English-only labels, figures copied verbatim, never rounded. Prohibit logos, seals, emblems, channel watermarks, invented statistics, extraneous hues, lens flares, motion blur, glow, and any 3D perspective."
+    },
+    {
+      "id": "dot-matrix-census",
+      "label": "Dot Matrix Census",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Statistical & Analytical Dataviz",
+      "bg_tone": "light",
+      "moods": [
+        "hard-news",
+        "science",
+        "business",
+        "general"
+      ],
+      "best_for": "Parliamentary seat shares, demographic breakdowns, survey polls, and public-sector staffing.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Unit-chart / waffle matrix layout precision and exact count encoding"
+        },
+        {
+          "repo": "vega/vega-lite",
+          "url": "https://github.com/vega/vega-lite",
+          "stars": 5577,
+          "influence": "Clean legend encoding and proportional dot-plot alignment"
+        }
+      ],
+      "bible": "Design a serious 16:9 broadcast still infographic on the locked light background surface. Zone the canvas as: a top headline band at 14% height, a central waffle-grid unit-chart field spanning 58% of the frame, and a right annotation rail at 28% width divided into three bracketed breakdown modules. Encode every person, seat, or unit as one disciplined geometric dot in a strict grid, laid out with unit-chart precision so counts are exact and rows wrap at a fixed grid modulus. Palette slots follow the locked palette: the majority grouping takes the locked primary surface tone, the highlighted segment takes the locked accent hue, and remaining segments take muted tonal steps of the locked palette. Apply compact legend discipline with a small key of exact counts. Annotation brackets reach from dot clusters into the right rail with hairline leader rules and verbatim percentages set in tabular figures. Maintain high-contrast dark-on-light hierarchy and generous negative space around the grid so the count is instantly scannable. Typography: a strong sans headline in the locked primary typography tone, mid-weight category labels, and tabular lining numerals for all counts. Lighting is even, diffuse, and flat across the plate; surfaces stay matte with no shadows or gloss. Keep every label and figure inside the central 80% safe frame and leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, numbers verbatim from the script, never rounded or estimated. Prohibit logos, government seals, emblems, TV channel watermarks, iconography, photos, invented values, hues beyond the locked palette, lens flares, motion blur, and decorative 3D depth."
+    },
+    {
+      "id": "topographic-contour-brief",
+      "label": "Topographic Contour Brief",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Cartographic, Technical & Architectural",
+      "bg_tone": "light",
+      "moods": [
+        "science",
+        "hard-news",
+        "business",
+        "general"
+      ],
+      "best_for": "Flood zones, national parks, agricultural regions, border corridors, and regional geography.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Geo-projection accuracy, contour isoline clarity, and cartographic scale bars"
+        },
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Map-plus-callout panel zoning for multi-zone storytelling"
+        }
+      ],
+      "bible": "Produce a serious 16:9 broadcast still infographic as a refined cartographic plate on the locked light background surface. Zone the frame into a headline strip at 12% height, a dominant map field covering 64% of the canvas, and a right-side legend and data column at 28% width split into a legend block plus two structured stat modules. Render regional boundaries and silhouettes with true geo-projection accuracy, drawing elevation as subtle evenly-weighted contour isolines stepping through muted tonal steps of the locked palette. Use precision leader lines anchored to locator dots, a scale bar, and a north tick in classic cartographic convention. Highlight zones of interest with the locked accent hue fill at low opacity plus a crisp outline; all base linework stays in the locked primary typography tone. The side legend carries verbatim figures, area names, and thresholds in tabular lining numerals, zoned as map-plus-callout panels with hairline dividers, one claim per module, aligned numeric columns. Typography: an authoritative serif or refined sans headline, small-caps place names, and tabular figures aligned on decimals. Lighting is flat, even, and studio-neutral with no relief shading that could distort area perception. Materials: matte drafting-plate finish, hairline contour weights, no texture noise. Keep every label and datum inside the central 80% safe frame, and leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, statistics verbatim, never invented or rounded. Prohibit logos, government seals, emblems, TV channel watermarks, flags, photo backdrops, out-of-palette hues, lens flares, motion blur, and 3D terrain rendering."
+    },
+    {
+      "id": "cad-orthographic-sheet",
+      "label": "CAD Orthographic Sheet",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Cartographic, Technical & Architectural",
+      "bg_tone": "dark",
+      "moods": [
+        "tech",
+        "science",
+        "business",
+        "hard-news"
+      ],
+      "best_for": "High-speed rail projects, dam engineering, satellite hardware, EV factories, and megaprojects.",
+      "sources": [
+        {
+          "repo": "terkelg/awesome-creative-coding",
+          "url": "https://github.com/terkelg/awesome-creative-coding",
+          "stars": 15708,
+          "influence": "Precision geometric drafting aesthetics and technical line-weight hierarchies"
+        },
+        {
+          "repo": "salesforce-ux/theo",
+          "url": "https://github.com/salesforce-ux/theo",
+          "stars": 1989,
+          "influence": "Structured specification table spacing and crisp token cadence"
+        }
+      ],
+      "bible": "Construct a serious 16:9 broadcast still infographic as a precision engineering drafting plate over the locked dark background gradient. Zone the canvas as a technical title-block table pinned bottom-left within the safe frame, a primary orthographic schematic field occupying the upper-left 55%, a secondary side-elevation or detail view at the right 30%, and a top specification strip at 12% height. Draw flat 2D orthographic projections with disciplined line-weight hierarchy in the awesome-creative-coding drafting tradition: heavy object outlines, medium hidden-dashed edges, hairline construction lines, fine dimension arrows, and cross-hair registration ticks at zone corners. All linework uses the locked primary typography tone with the locked accent hue reserved for dimension callouts and the highlighted component. The title block follows theo specification-table cadence: crisp token rows, aligned tabular lining numerals, verbatim dimensions, capacities, and milestone figures. Use high-contrast light-on-dark hierarchy so every annotation survives broadcast compression. Typography: a technical mono or drafting sans, letter-spaced small-caps labels, and tabular figures aligned on units. Lighting is flat, even, and shadow-free, like an evenly lit drawing table; no specular gradients. Materials: vector-flat strokes on a matte plate, subtle grid backing at low opacity, no gloss or texture noise. Keep all text and data inside the central 80% safe frame and leave the bottom 2% strip completely empty background-only for watermark crop. English-only labels, every figure verbatim from the script, never rounded or invented. Prohibit logos, government seals, emblems, TV channel watermarks, photographic imagery, out-of-palette hues, lens flares, motion blur, glow, and any 3D isometric perspective."
+    },
+    {
+      "id": "transit-schematic-map",
+      "label": "Transit Schematic Map",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Cartographic, Technical & Architectural",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "hard-news",
+        "tech",
+        "general"
+      ],
+      "best_for": "Rail lines, logistics corridors, policy workflows, multi-stage legal processes, and supply routes.",
+      "sources": [
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Node-link roadmap and structured sequence layout templates"
+        },
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Clean network topology geometry and orthogonal connector discipline"
+        }
+      ],
+      "bible": "Design a serious, cartographic light-field 16:9 still infographic styled as an octilinear transit schematic. Lay out a strict broadcast grid: a headline zone occupying the top 14% with a bold condensed sans headline and a one-line summary; a central 52% subject zone containing the metro-map diagram with all routes drawn at 45- and 90-degree angles only, rounded corner bends, interchange nodes rendered as connected pill capsules, and minor stops as short perpendicular ticks; flank it with three structured side zones (16% each) for route KPI modules, a comparison table, and a milestone timeline. The locked background is a clean light surface; use high-contrast dark-on-light hierarchy with the locked primary typography tone for labels and the locked accent hue reserved for the route under discussion. Station labels use small-cap sans with tabular figures, set on 90-degree horizontal baselines, never rotated. Surfaces are flat vector with hairline strokes and generous negative space, echoing disciplined node-link roadmap grammar and orthogonal connector precision. Data modules use thin rule lines, aligned numeric columns, and verbatim figures from the script; never invent or round numbers. Lighting is even, shadowless, and broadcast-ready. Keep every label inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only text. Prohibitions: no logos, no government seals or emblems, no TV channel watermarks, no lens flares, no motion blur, no 3D diorama, no colors outside the locked palette, no curved route geometry."
+    },
+    {
+      "id": "cross-section-schematic",
+      "label": "Cross-Section Schematic",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Cartographic, Technical & Architectural",
+      "bg_tone": "light",
+      "moods": [
+        "science",
+        "tech",
+        "hard-news",
+        "business"
+      ],
+      "best_for": "Subway tunnels, flood barriers, coastal ecosystems, solar farms, and medical/science explainers.",
+      "sources": [
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Layered structural cutaway zoning with synchronized callout cards"
+        },
+        {
+          "repo": "microsoft/lida",
+          "url": "https://github.com/microsoft/lida",
+          "stars": 3298,
+          "influence": "Structured visual-goal decomposition linking diagram parts to data claims"
+        }
+      ],
+      "bible": "Design a serious, light-field 16:9 still infographic rendered as a flat architectural cross-section cutaway. Structure a broadcast grid: a top 12% headline zone with an authoritative condensed sans headline; a dominant left 58% diagram zone showing the sectioned structure with cleanly drawn strata, structural layers, hatch-pattern fills at varied tonal steps, and numbered leader lines from each layer to aligned callout cards; a right 22% column of specification modules stacked in vertical register; and a bottom-aligned timeline strip inside the safe frame. Use the locked light background with the locked primary surface tone for layer plates and the locked accent hue for active or critical layers only; maintain high-contrast dark-on-light hierarchy. Callout cards follow layered structural zoning grammar, each linking one diagram part to one verbatim data claim, arranged toward a single clear visual goal with one claim per module and aligned numeric columns. Typography: a two-weight engineering sans for headings, small monospace for specification values, tabular figures aligned on decimal points. Leader lines are hairline orthogonal strokes with small circular node anchors and numerals set in fixed-width badges. Lighting is flat, even, shadowless, and broadcast-ready; texture is minimal hatch and stipple only, no gradients on data surfaces. Keep all text and figures inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels, verbatim script figures. Prohibitions: no logos, no seals or emblems, no channel watermarks, no invented or rounded numbers, no lens flares, no motion blur, no photorealistic rendering, no colors outside the locked palette."
+    },
+    {
+      "id": "night-corridor-cartogram",
+      "label": "Night Corridor Cartogram",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Cartographic, Technical & Architectural",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "business",
+        "tech",
+        "science"
+      ],
+      "best_for": "Flight networks, maritime shipping lanes, cross-border trade, and regional weather paths.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Great-circle route arc projection and clean hub marker scaling"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Geo-coordinate dark-mode visual hierarchy and route line clarity"
+        }
+      ],
+      "bible": "Design a serious dark-field 16:9 still infographic as a vector geospatial briefing map. Compose a broadcast grid: a top 13% headline zone with a tight condensed sans headline and dateline; a central 60% map zone rendering corridor arcs as curved great-circle projections, hub points as crisp concentric rings scaled by rank, and a faint coordinate graticule with degree ticks on the map edges; a right 22% vertical stack of perimeter stat cards with aligned tabular numerics; and a bottom route-legend rail inside the safe frame. Ground the dark-mode visual hierarchy in analytic dashboard conventions: the locked background gradient stays deep and even, the locked accent hue illuminates only the primary corridors, secondary routes take muted tonal steps of the locked palette, and hub rings and labels use high-contrast light-on-dark hierarchy. Stat cards are thin-bordered panels with monospace figures, small-cap units, and inline directional indicators; every number is verbatim from the script, never invented or rounded. Typography pairs a geometric sans headline with a monospaced data face for coordinates and metrics, all tabular, all legible at broadcast scale. Lighting is even and shadowless with a subtle glow falloff on arcs only, no flare. Keep every label and data element inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only text. Prohibitions: no logos, no government seals or emblems, no TV channel watermarks, no motion blur, no photographic terrain, no 3D globe tilt, no colors outside the locked palette."
+    },
+    {
+      "id": "protocol-architecture-blueprint",
+      "label": "Protocol Architecture Blueprint",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Cartographic, Technical & Architectural",
+      "bg_tone": "dark",
+      "moods": [
+        "tech",
+        "science",
+        "business"
+      ],
+      "best_for": "AI infrastructure, cybersecurity advisories, digital payment rails, and telecom rollouts.",
+      "sources": [
+        {
+          "repo": "primer/design",
+          "url": "https://github.com/primer/design",
+          "stars": 771,
+          "influence": "Developer-grade technical diagram clarity and monospace label hierarchy"
+        },
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Hierarchical system-flow and tiered architecture layout grammar"
+        }
+      ],
+      "bible": "Design a serious dark-field 16:9 still infographic as a clean systems-architecture block diagram. Structure a broadcast grid: a top 12% headline zone with a precise condensed sans headline and advisory dateline; a central 64% architecture zone organized into labeled subsystem tiers stacked vertically, each tier containing rectangular module blocks connected by crisp orthogonal signal buses with directional arrowheads and thin routing discipline; a right 20% column of numbered sequence badges tracing the request path plus metric callout boxes; and a bottom tier-label rail inside the safe frame. Draw on developer-grade diagram clarity: monospace subsystem labels, small-cap tier titles, hairline block strokes, and generous padding inside every block. Adopt a hierarchical system-flow layout grammar with strict tier spacing, snapped alignment, and consistent module sizing, as seen in professional flow-diagram infographic systems. Use the locked dark background gradient, the locked primary surface tone for module blocks, and the locked accent hue exclusively for the active signal path, with muted tonal steps of the locked palette for dormant buses; maintain high-contrast light-on-dark hierarchy. Metric callouts use tabular monospace figures with fixed-width numerals, verbatim from the script, never invented or rounded. Sequence badges are circular fixed-width numerals sitting directly on the flow path. Lighting is flat and broadcast-ready, no shadows, no glow, no gradients beyond the locked background. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels. Prohibitions: no logos, no seals or emblems, no channel watermarks, no lens flares, no motion blur, no curved buses, no 3D perspective, no icons, no colors outside the locked palette."
+    },
+    {
+      "id": "sovereign-ledger-table",
+      "label": "Sovereign Ledger Table",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Financial, Wire-Desk & Policy Brief",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Interest rate decisions, baht exchange moves, fiscal stimulus packages, and tax changes.",
+      "sources": [
+        {
+          "repo": "ant-design/ant-design",
+          "url": "https://github.com/ant-design/ant-design",
+          "stars": 100533,
+          "influence": "Enterprise financial data-table density and tabular numeric alignment"
+        },
+        {
+          "repo": "DouyinFE/semi-design",
+          "url": "https://github.com/DouyinFE/semi-design",
+          "stars": 10515,
+          "influence": "Clean structured card-and-table surface tokens"
+        }
+      ],
+      "bible": "Design a serious light-field 16:9 still infographic as a central-bank treasury briefing sheet. Compose a broadcast grid: a top 16% executive KPI header with a dense condensed sans headline, dateline, and three large tabular KPI figures with small-cap unit labels; a central 58% ledger zone of razor-sharp tabular comparison rows with alternating row bands in muted tonal steps of the locked palette, a monospace numeric column right-aligned on decimal points, inline spark-bars beside key rows, and the locked accent hue reserved for change indicators and flagged rows; a right 18% policy-note column of stacked callout cards; and a bottom footnote rail with source citations inside the safe frame. Follow enterprise data-table density conventions: tight row rhythm, hairline separators, generous cell padding, and disciplined column alignment, in the manner of polished open-source design systems and dashboard component kits. Apply structured surface tokens for the card-and-table treatment: flat cards, crisp 1px borders, consistent corner radius, and evenly padded interiors. The locked light background carries a faint paper-grade texture only; hierarchy is high-contrast dark-on-light. Typography pairs a serif or slab authority face for the headline with a tabular monospace for all figures; negative and positive changes use fixed-direction glyphs, never color alone. Every figure is verbatim from the script, never invented or rounded, never abbreviated inconsistently. Lighting is even, shadowless, and broadcast-ready. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels. Prohibitions: no logos, no government seals or emblems, no central-bank crests, no TV channel watermarks, no lens flares, no motion blur, no decorative icons, no colors outside the locked palette."
+    },
+    {
+      "id": "market-terminal-split",
+      "label": "Market Terminal Split",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Financial, Wire-Desk & Policy Brief",
+      "bg_tone": "dark",
+      "moods": [
+        "business",
+        "tech",
+        "hard-news"
+      ],
+      "best_for": "Stock index rallies/drops, commodity prices, export surges, and quarterly earnings.",
+      "sources": [
+        {
+          "repo": "perspective-dev/perspective",
+          "url": "https://github.com/perspective-dev/perspective",
+          "stars": 12070,
+          "influence": "Financial streaming-analytics panel layout and tabular alignment"
+        },
+        {
+          "repo": "grafana/grafana",
+          "url": "https://github.com/grafana/grafana",
+          "stars": 78560,
+          "influence": "Compact multi-panel grid composition on dark backgrounds"
+        }
+      ],
+      "bible": "Compose a still 16:9 institutional trading-floor infographic in a strict split architecture. The locked background gradient is a deep unlit desk ambience with high-contrast light-on-dark hierarchy. Left 42% of the frame anchors the headline zone: a bold two-line wire-desk headline in the locked primary typography tone, beneath it one hero macro metric rendered oversized with tabular figures and an arrow glyph, plus a small source timestamp chip. Right 58% stacks three market-driver mini-panels, each a bordered module on the locked primary surface tone with a compact sparkline or single-bar chart, a metric label, and a verbatim figure row. Apply the multi-panel grid discipline of professional observability dashboards: uniform panel padding, aligned headers, shared gutter spacing, and panel chrome that never competes with data. Mirror streaming-analytics tabular alignment: every figure column on a strict vertical rhythm with true tabular numerals. Apply an even broadcast-ready lighting rig: flat, shadowless panel illumination with a faint top-down falloff only; no dramatic pools. Surfaces are matte, hairline-bordered, with a subtle fine-grain data-terminal texture; no glass, gloss, or reflections. Style chart modules with squared-off axes, no gridline clutter, and figure-first callout chips. Typography: a heavy condensed sans for the headline, a mono-inflected sans for all numerals with true tabular alignment so columns lock. Keep every label English-only and pull all figures verbatim from the script; never invent or round numbers. Frame everything inside the central 80% safe area; leave the bottom 2% strip as untouched background for the watermark crop. Prohibit logos, government seals or emblems, TV channel watermarks, lens flares, motion blur, photographs, icons, and any hue outside the locked palette."
+    },
+    {
+      "id": "policy-timeline-dossier",
+      "label": "Policy Timeline Dossier",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Financial, Wire-Desk & Policy Brief",
+      "bg_tone": "light",
+      "moods": [
+        "hard-news",
+        "business",
+        "general"
+      ],
+      "best_for": "Legislation schedules, election roadmaps, diplomatic negotiations, and multi-phase rollouts.",
+      "sources": [
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Horizontal and stepped timeline template architecture"
+        },
+        {
+          "repo": "carbon-design-system/carbon",
+          "url": "https://github.com/carbon-design-system/carbon",
+          "stars": 9682,
+          "influence": "Clear institutional typography and disciplined milestone spacing"
+        }
+      ],
+      "bible": "Compose a still 16:9 institutional chronology board on a light background with high-contrast dark-on-light hierarchy and the locked background gradient as a subtle top-to-bottom tonal wash. Structure the frame as zones: an upper executive context strip occupying the top 16%, carrying a bold serif headline and a one-line summary in the locked primary typography tone; below it a horizontal stepped timeline zone spanning the middle 60%, with six or more crisp date pills sitting on a single baseline rail, each pill connected by a short vertical anchor stem to a phase card holding a phase title and a verbatim date; the lower 24% zone carries two callout cards summarizing outcomes and stakes. Apply stepped-timeline template architecture from polished editorial infographic systems: even pill spacing, snap-aligned stems, and cards aligned to a shared baseline grid. Follow institutional enterprise-design typography and milestone spacing discipline: generous card padding, hairline dividers, and restrained small-cap labels. Render date pills and stems as flat fills from the locked palette; use the locked accent hue only for the current or decision milestone. Surfaces are clean uncoated paper stock with hairline borders and no texture, echoing flat UI-kit component styling rather than skeuomorphism. Light the composition evenly, like an overcast studio softbox: zero cast shadows, zero vignettes. All numerals use tabular figures and align to a strict baseline grid. Every label is English-only; dates and figures come verbatim from the script, never invented or rounded. Keep all text and data inside the central 80% safe frame, with the bottom 2% strip pure background for watermark crop. Prohibit logos, government seals or emblems, channel watermarks, invented or rounded numbers, gradients outside the locked palette, lens flares, and motion blur."
+    },
+    {
+      "id": "executive-bento-brief",
+      "label": "Executive Bento Brief",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Financial, Wire-Desk & Policy Brief",
+      "bg_tone": "dark",
+      "moods": [
+        "business",
+        "tech",
+        "science",
+        "general"
+      ],
+      "best_for": "Annual reports, summit outcomes, startup funding rounds, and multi-stat national updates.",
+      "sources": [
+        {
+          "repo": "shadcn-ui/ui",
+          "url": "https://github.com/shadcn-ui/ui",
+          "stars": 130302,
+          "influence": "Modern bento-card proportions, hairline borders, and clean visual balance"
+        },
+        {
+          "repo": "lowlighter/metrics",
+          "url": "https://github.com/lowlighter/metrics",
+          "stars": 17520,
+          "influence": "Modular multi-plugin KPI tile composition"
+        }
+      ],
+      "bible": "Compose a still 16:9 executive bento-grid infographic with high-contrast light-on-dark hierarchy over the locked background gradient. Divide the canvas into an asymmetric bento: one dominant hero tile at roughly 48% width on the left carrying the subject visual—a clean vector diagram or stylized subject illustration on the locked primary surface tone—with a short kicker and headline; the right column and lower band hold three to four proportioned tiles: a KPI tile with one oversized tabular figure, a trend tile with a compact line chart, a takeaway tile with a two-line synthesis, and optionally a small ranked-list tile. Separate every tile with crisp hairline gutters; no rounded corners beyond a two-pixel radius. Borrow bento-card proportions and hairline border discipline from modern dashboard card systems, and modular multi-module KPI tile composition from developer-profile stat boards, expressed purely as visual technique. Lighting is even and broadcast-ready: flat, neutral, shadowless across all tiles, with only a faint per-tile edge lift for separation. Surfaces are matte with a whisper of brushed technical texture; charts are squared, minimal-grid, figure-first. Typography: a strong geometric sans for headlines, a mono-leaning sans for all numerals with strict tabular alignment, and small uppercase eyebrow labels. Every label English-only; every number verbatim from the script, never invented or rounded. Place all text and data inside the central 80% safe frame and keep the bottom 2% strip entirely empty background for the watermark crop. Prohibit logos, government seals or emblems, TV channel watermarks, photographs, lens flares, motion blur, extruded scene models, and any color outside the locked palette."
+    },
+    {
+      "id": "parliamentary-scorecard",
+      "label": "Parliamentary Scorecard",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Financial, Wire-Desk & Policy Brief",
+      "bg_tone": "light",
+      "moods": [
+        "hard-news",
+        "business",
+        "sport",
+        "general"
+      ],
+      "best_for": "Parliamentary tallies, bilateral trade comparisons, policy pros/cons, and official rankings.",
+      "sources": [
+        {
+          "repo": "ant-design/ant-design",
+          "url": "https://github.com/ant-design/ant-design",
+          "stars": 100533,
+          "influence": "Structured scorecard and comparison-row visual discipline"
+        },
+        {
+          "repo": "observablehq/plot",
+          "url": "https://github.com/observablehq/plot",
+          "stars": 5454,
+          "influence": "Balanced symmetric bar/chamber visual encodings"
+        }
+      ],
+      "bible": "Compose a still 16:9 head-to-head scorecard on a light background with high-contrast dark-on-light hierarchy and the locked background gradient as a faint downward wash. Structure the frame in zones: a top 18% headline strip with a bold institutional headline and a subline in the locked primary typography tone; a middle 46% chamber zone split into two symmetric comparison columns, each holding a stacked proportional bar or seat-block mosaic built from crisp equal cells, with a centered threshold marker line and numeric seat totals in tabular figures; a lower 22% zone carrying a decision-summary callout panel with a bold outcome statement and two supporting stat chips; the remaining band is breathing room. Take structured comparison-row discipline from enterprise data-table design, and balanced symmetric bar encodings from publication-grade statistical charting, expressed purely as visual technique. Fill seat cells and bars with tonal steps of the locked palette; reserve the locked accent hue strictly for the winning side or crossing threshold. Surfaces are flat uncoated panels with hairline borders, no texture, no depth. Light evenly with a flat studio rig: no cast shadows, no vignette, no sheen. Numerals lock to tabular figures aligned on a baseline grid; labels are English-only and figures verbatim from the script, never invented or rounded. Keep all text and data inside the central 80% safe frame, and leave the bottom 2% strip as pure empty background for the watermark crop. Prohibit logos, government seals or emblems, party insignia, TV channel watermarks, lens flares, motion blur, and any color outside the locked palette."
+    },
+    {
+      "id": "verdict-fact-sheet",
+      "label": "Verdict Fact Sheet",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Financial, Wire-Desk & Policy Brief",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Court verdicts, anti-corruption cases, safety recalls, and official ministry orders.",
+      "sources": [
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "High-authority typographic restraint and structured section rules"
+        },
+        {
+          "repo": "primer/design",
+          "url": "https://github.com/primer/design",
+          "stars": 771,
+          "influence": "Clear callout border semantics and readable dark-mode typography"
+        }
+      ],
+      "bible": "Compose a still 16:9 legal-and-regulatory summary card with stark typographic hierarchy over the locked background gradient in a deep, unlit register, using high-contrast light-on-dark hierarchy. Structure the frame as a dossier: a top 20% masthead zone carrying a bold uppercase headline in the locked primary typography tone, a matter reference line, and a jurisdiction eyebrow; below it a body zone of numbered clause blocks, each a full-width row with a two-digit clause numeral, a bold left-rule stroke in the locked accent hue, a one-line clause title, and a two-line summary with verbatim dates, counts, and penalties; a right-edge or lower strip carries a single outcome callout panel stating the ruling in bold condensed type. Take typographic restraint and structured section rules from curated editorial documentation design, and callout border semantics plus low-light readability from developer documentation systems, expressed purely as visual technique. Surfaces are flat matte card panels on the locked primary surface tone with hairline dividers; zero ornament, zero texture, zero iconography beyond the left-rules. Lighting is even and shadowless, like a well-lit reading room; no pools, no vignettes, no flares. All numerals use tabular figures on a strict baseline grid so penalty and date columns lock vertically. Every label is English-only, and every figure, charge count, and sentence term is verbatim from the script; never invent or round numbers. Frame all text and data inside the central 80% safe area, and keep the bottom 2% strip entirely empty background for the watermark crop. Prohibit logos, government seals or emblems, court crests, TV channel watermarks, photographs, motion blur, lens flares, and any color outside the locked palette."
+    },
+    {
+      "id": "forensic-evidence-board",
+      "label": "Forensic Evidence Board",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Investigative Documentary & Scientific Plate",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "science",
+        "general"
+      ],
+      "best_for": "Investigative reports, accident reconstructions, scam-network breakdowns, and audits.",
+      "sources": [
+        {
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "stars": 161341,
+          "influence": "High-precision dark-canvas focal guidance and information layering"
+        },
+        {
+          "repo": "VoltAgent/awesome-claude-design",
+          "url": "https://github.com/VoltAgent/awesome-claude-design",
+          "stars": 4825,
+          "influence": "Structured investigative layout composition and annotation clarity"
+        }
+      ],
+      "bible": "Build a still 16:9 broadcast investigative graphic on the locked dark background gradient, high-contrast light-on-dark hierarchy throughout. Structure a strict multi-zone grid: top 14% headline zone with a bold condensed investigative title and a kicker subline; left 46% subject visual zone holding the annotated photographic or diagrammatic reconstruction plate with numbered forensic pointer tags; right 40% split into a numbered chain-of-events timeline column (top 55%) and two stacked evidence callout cards (bottom 45%) citing verbatim figures from the script. Layer information with a single clear focal hierarchy, disciplined annotation spacing, and no overlapping labels. Apply rigorous composition logic: aligned pointer tag leaders, consistent tag diameter, ordinal numbering with tabular figures. Lighting: even, clinical, shadowless broadcast rig on the locked primary surface tone; no dramatic pools, no lens flares, no motion blur. Materials: matte pinned-board texture behind the plate, subtle grain on the dark canvas, hairline rule strokes in the locked accent hue for pointer leaders and zone dividers. Data modules: thin-stroke borders, small uppercase labels, verbatim values, never rounded or invented. Typography: a strong grotesque headline family, a humanist text family for captions, tabular lining numerals for all counts and timestamps; every digit legible at broadcast distance. All text and data inside the central 80% safe frame; bottom 2% strip completely empty, background-only, reserved for watermark crop; English-only labels. No logos, no government seals or emblems, no channel watermarks, no extruded scene models, no colors outside the locked palette, no decorative glow, no people in distress, no speculative numbers."
+    },
+    {
+      "id": "museum-specimen-plate",
+      "label": "Museum Specimen Plate",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Investigative Documentary & Scientific Plate",
+      "bg_tone": "light",
+      "moods": [
+        "science",
+        "culture",
+        "general"
+      ],
+      "best_for": "Wildlife conservation, archaeological finds, medical research, and marine/forest biology.",
+      "sources": [
+        {
+          "repo": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "stars": 127330,
+          "influence": "Curatorial gallery spacing, fine editorial labeling, and specimen balance"
+        },
+        {
+          "repo": "alchaincyf/huashu-design",
+          "url": "https://github.com/alchaincyf/huashu-design",
+          "stars": 31954,
+          "influence": "High-polish editorial infographic composition and clean plate framing"
+        }
+      ],
+      "bible": "Compose a still 16:9 natural-history plate on the locked light background, high-contrast dark-on-light hierarchy. Follow a structured multi-zone layout: top 16% taxonomic metadata header with a serif title, italic species or artifact designation, and catalog reference line; center-left 52% specimen visual zone carrying a crisp 2D scientific illustration rendered in fine linear detail on the locked primary surface tone; right 32% split into three annotation zones: hairline pointer callouts with leader lines (top 40%), a comparative scale bar and measurement block (middle 30%), and a habitat or context note card (bottom 30%). Apply curatorial spacing discipline: generous negative space, museum-gallery margins, one clear specimen focal point, nothing crowding the plate edges. Keep editorial framing strict: a hairline plate border, disciplined label alignment, consistent caption typography. Lighting: soft, even, diffuse museum-grade illumination with no harsh shadows or specular hotspots on the specimen. Materials: subtle archival paper tooth, matte plate surface, hairline strokes in the locked primary typography tone, delicate tonal steps of the locked palette for depth within the illustration. Data modules: scale bars with exact tick intervals, measurement callouts in tabular figures, uppercase field labels; all values verbatim from the script, never invented or rounded. Typography: an engraved-feel serif for the header, a precise sans for annotations, lining tabular numerals throughout; legible at broadcast distance. Keep all text and data inside the central 80% safe frame; bottom 2% strip completely empty background-only for watermark crop; English-only labels. No logos, no seals or emblems, no channel watermarks, no invented or rounded numbers, no photographic texture over the illustration, no colors outside the locked palette, no lens flares or motion blur, no decorative clutter."
+    },
+    {
+      "id": "orbital-science-diagram",
+      "label": "Orbital Science Diagram",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Investigative Documentary & Scientific Plate",
+      "bg_tone": "dark",
+      "moods": [
+        "science",
+        "tech"
+      ],
+      "best_for": "Space missions, satellite launches, astronomy discoveries, and atmospheric research.",
+      "sources": [
+        {
+          "repo": "terkelg/awesome-creative-coding",
+          "url": "https://github.com/terkelg/awesome-creative-coding",
+          "stars": 15708,
+          "influence": "Precision geometric orbit curves and scientific reticle aesthetics"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Clean circular/polar coordinate annotations on dark surfaces"
+        }
+      ],
+      "bible": "Render a still 16:9 aerospace briefing graphic on the locked dark background gradient, high-contrast light-on-dark hierarchy. Build a precise multi-zone grid: top 13% mission headline zone with an uppercase aerospace title and mission designation; center 55% orbital diagram zone centered on the parent body with crisp geometric orbital rings drawn as clean vector ellipses in the locked accent hue, fine degree tick marks around an outer reticle, apsis markers, and named orbit labels set along each path; left 18% telemetry summary cards; right 14% split into a mission phase timeline strip (upper 60%) and two numeric parameter callouts (lower 40%). Follow rigorous creative-coding discipline: mathematically exact ring geometry, evenly distributed tick marks, thin consistent stroke weights, no hand-drawn wobble. Use charting-library-grade polar-coordinate clarity: legible angular labels, uncluttered spacing between ring paths, radial axes implied not overdrawn. Lighting: even technical-briefing illumination; the parent body softly lit with a single restrained terminator, no cinematic rim glow, no lens flare, no motion blur. Materials: flat matte dark canvas, hairline grid whispers, telemetry cards as thin-stroke bordered modules on the locked primary surface tone, with tabular figures verbatim from the script. Typography: a clean technical grotesque for headings and annotations, tabular lining numerals for all telemetry, velocity, altitude, and inclination values, letter-spaced uppercase labels. Keep every label, ring, and data point inside the central 80% safe frame; bottom 2% strip completely empty background-only for watermark crop; English-only labels. No logos, no agency seals or emblems, no channel watermarks, no invented or rounded numbers, no starfield noise beyond restrained sparse points, no colors outside the locked palette."
+    },
+    {
+      "id": "archival-microfiche-brief",
+      "label": "Archival Microfiche Brief",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Investigative Documentary & Scientific Plate",
+      "bg_tone": "dark",
+      "moods": [
+        "hard-news",
+        "culture",
+        "general"
+      ],
+      "best_for": "Historical anniversaries, declassified reports, heritage milestones, and long-term retrospectives.",
+      "sources": [
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "Archival index typography and disciplined frame-within-frame structure"
+        },
+        {
+          "repo": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "stars": 127330,
+          "influence": "Refined documentary restraint and intentional negative space"
+        }
+      ],
+      "bible": "Construct a still 16:9 archival documentary graphic on the locked dark background gradient, high-contrast light-on-dark hierarchy, restrained and disciplined throughout. Layout a strict frame-within-frame grid: top 12% catalog-index header with a typewriter-style series code, uppercase headline, and a monospace date stamp; left 42% framed editorial imagery zone holding a single documentary photograph or diagram plate inside a hairline border with catalog caption; right 46% split into three zones: a records-ledger timeline list (upper 45%), two framed figure blocks with verbatim statistics (middle 30%), and a declassified-summary note card (lower 25%). Honor editorial-design restraint: intentional negative space, few ornaments, one quiet focal image, generous open breathing room between modules. Lighting: even low-key archival illumination across the locked primary surface tone; no spotlight drama, no vignette heaviness, no lens flare, no motion blur. Materials: subtle microfiche grain and faint scanning texture over the background, matte print surface on the framed plates, hairline rules in the locked accent hue for index dividers, faint catalog-grid strokes behind headers. Data modules: ledger-style rows with dotted leaders, monospace tabular figures, uppercase field labels; every figure quoted verbatim from the script, never rounded or invented. Typography: a typewriter-adjacent slab or mono family for stamps and indices, a workhorse serif for the headline, tabular lining numerals for all dates and counts, legible at broadcast distance. Keep all text and data inside the central 80% safe frame; bottom 2% strip completely empty background-only for watermark crop; English-only labels. No logos, no government seals or emblems, no channel watermarks, no invented or rounded numbers, no colors outside the locked palette, no collage chaos, no lens flares or motion blur."
+    },
+    {
+      "id": "laboratory-journal-figure",
+      "label": "Laboratory Journal Figure",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Investigative Documentary & Scientific Plate",
+      "bg_tone": "light",
+      "moods": [
+        "science",
+        "tech",
+        "business",
+        "general"
+      ],
+      "best_for": "Clinical trials, university breakthroughs, environmental measurements, and AI benchmarks.",
+      "sources": [
+        {
+          "repo": "observablehq/plot",
+          "url": "https://github.com/observablehq/plot",
+          "stars": 5454,
+          "influence": "Scientific publication figure grammar and clean statistical layering"
+        },
+        {
+          "repo": "vega/vega-lite",
+          "url": "https://github.com/vega/vega-lite",
+          "stars": 5577,
+          "influence": "Multi-panel composite chart specification and clear legend placement"
+        }
+      ],
+      "bible": "Design a still 16:9 peer-review-grade journal figure plate on the locked light background, high-contrast dark-on-light hierarchy, publication-clarity discipline throughout. Structure a multi-panel multi-zone grid: top 12% figure title zone with a concise study headline and institution-neutral byline; the central 64% figure field arranged as crisp labeled sub-panels A, B, and C following rigorous figure grammar: A as the primary chart panel (upper left, 40% width), B as a secondary comparison chart (upper right, 38% width), C as a supporting distribution or range panel spanning the lower band; right 24% column holds a structured legend block (upper 55%) and two exact-value callout cards (lower 45%); bottom 8% structured caption strip with figure legend text. Apply declarative-charting composite discipline: aligned panel baselines, shared axis conventions, legend adjacent to its series, no orphaned marks. Every chart carries exact axis ticks, labeled units, and error or range bands drawn as soft tonal steps of the locked palette behind precise hairline series strokes. Lighting: flat, even, publication-neutral illumination with zero shadows or gradients on the plot surfaces. Materials: matte paper stock on the locked primary surface tone, hairline axis rules in the locked primary typography tone, restrained point markers, no chart junk. Data callouts quote verbatim figures from the script; no invented, smoothed, or rounded numbers. Typography: a clean humanist sans at journal weights, uppercase panel letters, tabular lining numerals on every tick and value, fully legible at broadcast distance. Keep all text and data inside the central 80% safe frame; bottom 2% strip completely empty background-only for watermark crop; English-only labels. No logos, no seals or emblems, no channel watermarks, no decorative illustration, no colors outside the locked palette, no lens flares or motion blur."
+    },
+    {
+      "id": "diplomatic-summit-placard",
+      "label": "Diplomatic Summit Placard",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Investigative Documentary & Scientific Plate",
+      "bg_tone": "light",
+      "moods": [
+        "hard-news",
+        "business",
+        "culture",
+        "general"
+      ],
+      "best_for": "ASEAN summits, UN resolutions, bilateral treaties, trade pacts, and state visits.",
+      "sources": [
+        {
+          "repo": "alexpate/awesome-design-systems",
+          "url": "https://github.com/alexpate/awesome-design-systems",
+          "stars": 26516,
+          "influence": "Formal institutional hierarchy and balanced classical grid margins"
+        },
+        {
+          "repo": "VoltAgent/awesome-claude-design",
+          "url": "https://github.com/VoltAgent/awesome-claude-design",
+          "stars": 4825,
+          "influence": "Dignified broadcast-editorial visual restraint"
+        }
+      ],
+      "bible": "Compose a formal multilateral summit briefing placard as a single still 16:9 infographic with a light, dignified institutional character. Build a classical grid: a 6% symmetric outer margin with a hairline double-rule frame; a top 16% headline zone carrying a dignified serif-sans headline and a small kicker subline; a central 30% subject zone featuring a restrained emblem-free illustrated summit table or negotiating-figure vignette; below it, four equal comparison blocks (each 17% of width) for bilateral or multilateral party positions, plus a right-aligned 18% vertical column for treaty-status or resolution-timeline callouts. Ground the hierarchy in institutional design-system grid discipline and broadcast-editorial restraint: every module aligns to a shared column and baseline rhythm so the placard reads as one governed document. Light the composition evenly with a soft frontal documentary-grade rig: gentle top-left key light, subtle fill, no dramatic falloff, no vignette, matching the locked background gradient with high-contrast dark-on-light hierarchy. Surface treatment: smooth matte briefing-card stock with faint paper tooth, crisp hairline rules in the locked primary surface tone, and recessed hairline separators between comparison blocks. Style data modules as formal ledger compartments: hairline-ruled boxes, small-caps zone labels, aligned tabular numerals rendered in a text-figure-compatible serif face so every digit stays monospaced and broadcast-legible at distance. Typography: authoritative serif-sans pairing, generous letterspaced kicker, measured leading, no hyphenation. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels; use verbatim figures from the script. Prohibit logos, government seals or emblems, TV channel watermarks, invented or rounded numbers, lens flares, motion blur, and any hue outside the locked palette."
+    },
+    {
+      "id": "risograph-editorial-zine",
+      "label": "Risograph Editorial Zine",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "light",
+      "moods": [
+        "culture",
+        "soft",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Creative economy, urban lifestyle, sustainability stories, education, and feature explainers.",
+      "sources": [
+        {
+          "repo": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "stars": 127330,
+          "influence": "Tactile print-grain art direction balanced with clean typographic legibility"
+        },
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Risograph texture and halftone print-finish craft vocabulary"
+        }
+      ],
+      "bible": "Design a tactile risograph-inspired editorial zine infographic as a single still 16:9 image on a light ground defined by the locked background gradient. Establish a zine-grid: top 18% headline zone with an expressive bold display headline and an underlined kicker; center-left 40% subject visual zone built from crisp overprint-style geometric shapes, subtle stippled grain, and mis-registration offsets of no more than one percent; center-right 26% stacked stat-box column; bottom 24% band holding two tidy comparison or timeline zones with dashed dividers. Let the layering read flat and printed, never dimensional. Anchor the craft in tactile print-grain direction balanced against clean typographic legibility, borrowing risograph halftone print-finish vocabulary expressed purely as image direction: visible dot screens in large fills, layered transparent-looking overlaps, and confident knife-cut geometry. Lighting: flat, even studio illumination with zero specular highlights and zero cast shadows, suiting the light background tone with high-contrast dark-on-light hierarchy. Materials: uncoated paper stock with visible stippled tooth, dot grain inside large fills rendered in muted tonal steps of the locked palette, slightly soft overprinted edges where geometric layers intersect, and crisp knife-cut edges on stat boxes outlined in the locked accent hue. Data modules: rounded-corner rectilinear boxes with thin solid borders, small uppercase labels, and bold tabular figures aligned on decimal points; charts as hand-plot style bars with grain texture inside. Typography: a chunky expressive headline face over a compact legible body face; tabular numerals mandatory. Frame all text and data within the central 80% safe frame; keep the bottom 2% strip completely empty background for watermark crop. English-only labels; verbatim figures from the script. Prohibit logos, seals, channel watermarks, invented or rounded numbers, hues outside the locked palette, lens flares, and motion blur."
+    },
+    {
+      "id": "letterpress-woodblock-plate",
+      "label": "Letterpress Woodblock Plate",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "light",
+      "moods": [
+        "culture",
+        "business",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Heritage economics, agriculture, culinary craft, publishing, and cultural policy features.",
+      "sources": [
+        {
+          "repo": "gztchan/awesome-design",
+          "url": "https://github.com/gztchan/awesome-design",
+          "stars": 17877,
+          "influence": "Editorial print-craft composition and slab-serif display hierarchy"
+        },
+        {
+          "repo": "alchaincyf/huashu-design",
+          "url": "https://github.com/alchaincyf/huashu-design",
+          "stars": 31954,
+          "influence": "Tactile publication layout framing and balanced visual weight"
+        }
+      ],
+      "bible": "Create a still 16:9 letterpress woodblock plate infographic with light tactile character and editorial-expressive energy. Structure the frame as a printed page: a 5% outer margin with a thick-and-thin classic border rule; top 20% headline zone with a bold slab-serif display headline and a small caps kicker flanked by printer's ornaments rendered as abstract marks; a middle 34% carved-ink illustrative vignette of the story subject with confident gouged linework; the lower 26% area divided into three clean ruled data compartments for figures, plus a narrow right rail 12% for a pull-quote or timeline callout. Compose with editorial print-craft discipline and balanced visual weight: every zone locks to a shared baseline grid so the slab-serif display hierarchy never crowds the ruled compartments. Lighting: soft, even letterpress-studio illumination from above, gentle plate-wide brightness, no glare on debossed areas, matching the locked background gradient with high-contrast dark-on-light hierarchy. Materials: heavyweight cotton paper with subtle debossed relief where inked type and vignettes press into the sheet, slightly uneven ink density in the locked primary surface tone, crisp bite edges on rules, and tactile hand-carved line texture in illustration fills accented by the locked accent hue. Data compartments: hairline-plus-medium rules top and bottom, small caps labels, and slab-serif tabular numerals aligned in columns for broadcast legibility. Typography: commanding slab-serif display over a sturdy text serif, tight but breathable leading. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels; use verbatim script figures. Prohibit logos, government seals or emblems, TV watermarks, invented or rounded numbers, hues outside the locked palette, lens flares, and motion blur."
+    },
+    {
+      "id": "linocut-feature-spread",
+      "label": "Linocut Feature Spread",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "dark",
+      "moods": [
+        "culture",
+        "science",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Environmental conservation, human-interest features, agriculture, and arts journalism.",
+      "sources": [
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Relief-print and linocut edge-work material vocabulary"
+        },
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "Clean modern typographic grid anchoring expressive illustration"
+        }
+      ],
+      "bible": "Produce a still 16:9 feature-spread infographic in a bold hand-carved relief-print aesthetic on a deep matte dark ground defined by the locked background gradient. Layout: left 42% hero zone with an expressive linocut graphic silhouette of the story subject, carved edges visible and confident; right 58% organized into a top 22% headline zone with a strong sans-serif headline, a middle 46% zone of two crisp modern data columns, and a lower 24% row of two to three clean callout boxes with thin outlined borders in the locked accent hue. Follow relief-print and linocut edge-work material vocabulary expressed purely as image direction, anchored by clean modern typographic grid discipline so expressive illustration never swallows data: strict baseline alignment, shared column rhythm, and generous internal padding. Lighting: even, broadcast-ready softbox-style frontal illumination with a faint directional key from upper right to reveal carving relief, absolutely no hotspots, matched to the dark background tone with high-contrast light-on-dark hierarchy. Materials: deep matte hand-pulled print surface with visible carving gouge marks, confident thick-to-thin cut edges, flat graphic fills without gradients, and printed ink texture with slight roller streaks in large silhouettes, all rendered in the locked primary surface tone and muted tonal steps of the locked palette. Data modules: minimal outlined boxes, uppercase tracked labels, and sans-serif tabular figures aligned on decimal points, sized for studio-distance legibility in the locked primary typography tone. Typography: modern grotesque sans throughout, weight contrast between headline and body, strict baseline grid, tabular numerals mandatory. Frame all text and data within the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels; verbatim figures from the script. Prohibit logos, seals or emblems, TV channel watermarks, invented or rounded numbers, hues outside the locked palette, lens flares, and motion blur."
+    },
+    {
+      "id": "architectural-vellum-layers",
+      "label": "Architectural Vellum Layers",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "science",
+        "tech",
+        "culture",
+        "general"
+      ],
+      "best_for": "Urban planning, green architecture, property trends, and multi-stage design initiatives.",
+      "sources": [
+        {
+          "repo": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "stars": 127330,
+          "influence": "Tactile translucent layering and restrained editorial depth"
+        },
+        {
+          "repo": "alchaincyf/huashu-design",
+          "url": "https://github.com/alchaincyf/huashu-design",
+          "stars": 31954,
+          "influence": "Layered presentation-card composition and clean figure alignment"
+        }
+      ],
+      "bible": "Compose a still 16:9 infographic of layered translucent drafting-vellum sheets stacked cleanly in 2D depth on a light ground. Structure: a base sheet carrying a top 16% headline zone with a refined sans headline and thin technical kicker; a middle 34% subject zone where a second vellum layer holds a pencil-fine plan diagram or exploded schematic of the story subject; a lower 30% band with three modular data cards on a third offset layer; and a right 16% slim timeline rail running the full height for project stages. Sheets overlap by 8-12% with subtle shadow edges only, never full 3D perspective. Apply tactile translucent layering and restrained editorial depth, with layered presentation-card composition and clean figure alignment. Lighting: even, glare-free drafting-table illumination, soft directional key from upper left with delicate sheet-edge shadows, matched to the light background tone with high-contrast dark-on-light hierarchy. Materials: translucent vellum with faint fibrous grain, pencil-fine hairline rules, faint erasure smudges near diagram margins, precise cut sheet edges, and crisp printed data on the topmost layer only. Data cards: minimal rectilinear modules with hairline borders, small uppercase tracked labels, and sans-serif tabular figures aligned in columns; charts as fine-line schematics with hatched fills. Typography: refined modern sans with technical tabular numerals and a drafting-label secondary size for annotations. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. English-only labels; verbatim figures from the script. Prohibit logos, government seals or emblems, channel watermarks, invented or rounded numbers, colors outside the locked palette, lens flares, and motion blur."
+    },
+    {
+      "id": "screenprint-construct-poster",
+      "label": "Screenprint Construct Poster",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "dark",
+      "moods": [
+        "culture",
+        "sport",
+        "business",
+        "general"
+      ],
+      "best_for": "Major events, creative industries, tourism campaigns, and sports analytics features.",
+      "sources": [
+        {
+          "repo": "gztchan/awesome-design",
+          "url": "https://github.com/gztchan/awesome-design",
+          "stars": 17877,
+          "influence": "Poster-grid hierarchy and bold flat-ink visual economy"
+        },
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Silkscreen matte surface and crisp edge-registration vocabulary"
+        }
+      ],
+      "bible": "Author a flat-ink gallery screenprint still infographic in 16:9 broadcast format, tone editorial-expressive and high-contrast light-on-dark. Build a poster-grid hierarchy: headline zone across the top 18%, a dominant geometric subject-visual metaphor occupying the left 55% below it, and three structured stat and callout zones stacked in the right 45% with a slim timeline strip along the bottom data band. Use crisp matte ink planes with perfect edge registration in classic silkscreen vocabulary, subtle paper-tooth texture across the locked background gradient, visible halftone dot transitions between planes, and slight ink-misregistration offsets under 2 pixels for authentic print character. Render all surfaces as flat matte ink fields with no gradients, no gloss, no depth shading; texture comes only from the paper tooth and halftone steps. Stat typography must be oversized, condensed, ultra-legible sans-serif with tabular figures, each number framed in its own bold geometric keyline block; callouts use bracket-rule connectors drawn in single-ink strokes. Apply even broadcast-ready flat lighting with zero cast shadows, matching the dark background tone. Keep all text and data inside the central 80% safe frame, leave the bottom 2% strip completely empty background-only for watermark crop, use English-only labels, and quote all figures verbatim from the script. Use only tonal steps of the locked palette: background gradient, primary surface tone, accent hue, and primary typography tone. No logos, no government seals or emblems, no channel watermarks, no invented or rounded numbers, no lens flares, no motion blur, no 3D rendering, no photographic elements."
+    },
+    {
+      "id": "ceramic-tile-modular-craft",
+      "label": "Ceramic Tile Modular Craft",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "light",
+      "moods": [
+        "culture",
+        "soft",
+        "science",
+        "general"
+      ],
+      "best_for": "Hospitality, wellness, urban infrastructure, sustainable design, and community stories.",
+      "sources": [
+        {
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "stars": 161341,
+          "influence": "Tactile soft-elevation card geometry and balanced gutter spacing"
+        },
+        {
+          "repo": "alchaincyf/huashu-design",
+          "url": "https://github.com/alchaincyf/huashu-design",
+          "stars": 31954,
+          "influence": "Modular bento-craft visual rhythm and clean caption framing"
+        }
+      ],
+      "bible": "Author a ceramic tile modular craft still infographic in 16:9 broadcast format, tone editorial-expressive with high-contrast dark-on-light hierarchy. Compose a tactile architectural tile-grid layout with disciplined card geometry: headline zone in the top 16%, one large hero tile holding the main subject visual spanning the left 52% of the middle band, and a bento arrangement of two to four rounded-bevel ceramic panels filling the right 48% as stat, comparison, and timeline modules with steady modular rhythm. Every panel is a matte ceramic tile with softly beveled edges, micro-grout gutters of even width, faint glaze-craze surface texture, and soft-elevation shadows that stay subtle and consistent. Inset graphics inside tiles use crisp engraved-style line work: fine single-weight incised strokes, gentle rounded corners, no painterly texture. Stat typography uses a sturdy humanist sans-serif with tabular figures set inside recessed engraved plinths; captions sit on thin engraved rule lines. Lighting is even, diffuse studio-broadcast light from above, softly grazing bevels, matching the light background tone. Keep every label and number inside the central 80% safe frame, leave the bottom 2% strip completely empty background-only for watermark crop, English-only labels, all figures verbatim from the script. Restrict all surfaces to the locked background gradient, locked primary surface tone, locked accent hue, locked primary typography tone, and muted tonal steps of the locked palette. No logos, no government seals or emblems, no channel watermarks, no invented or rounded numbers, no colors outside the locked palette, no lens flares, no motion blur, no glossy reflections, no photographic renders."
+    },
+    {
+      "id": "chalk-pastel-field-journal",
+      "label": "Chalk Pastel Field Journal",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Craft Editorial",
+      "bg_tone": "dark",
+      "moods": [
+        "science",
+        "culture",
+        "soft",
+        "general"
+      ],
+      "best_for": "Biodiversity, education explainers, culinary origins, and climate-science storytelling.",
+      "sources": [
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Dry-media pastel/chalk texture and botanical field-sketch finish"
+        },
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Clean structured diagram-plus-data-zone pairing"
+        }
+      ],
+      "bible": "Author a chalk dry-media field journal still infographic in 16:9 broadcast format, tone editorial-expressive, naturalist and precise, with high-contrast light-on-dark hierarchy. Structure the frame as an open field-journal spread using classic diagram-plus-data-zone pairing: headline zone across the top 15% in printed sans-serif, a central dry-media sketched subject diagram occupying the left 58%, and three annotation, stat, and timeline zones filling the right 42%, plus a slim ruled data strip along the bottom of the central band. Render botanical-style sketches in dry chalk media with layered hatching, visible directional strokes, controlled smudging, and crisp geometric ruler lines framing each zone like drafting guides. Add tidy hand-annotated arrows with fine pointer strokes connecting sketch details to margin notes. Keep all printed numerals in a clean sans-serif with tabular figures on small labeled tags; annotations use a legible informal caps style. The locked background gradient reads as a deep-hued notebook page with subtle tooth, giving high-contrast light-on-dark legibility. Lighting is even, broadcast-neutral, flat across the page, no glossy highlights, no directional cast shadows. Keep all text and data inside the central 80% safe frame, leave the bottom 2% strip completely empty background-only for watermark crop, English-only labels, every figure quoted verbatim from the script. Use only the locked palette slots: background gradient, primary surface tone, accent hue, primary typography tone, plus muted tonal steps. No logos, no government seals or emblems, no channel watermarks, no invented or rounded numbers, no lens flares, no motion blur, no watercolor bleeding, no photographic texture."
+    },
+    {
+      "id": "ligne-claire-explainer",
+      "label": "Ligne Claire Explainer",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "science",
+        "culture",
+        "soft",
+        "general"
+      ],
+      "best_for": "How-it-works explainers, city life, consumer economics, transport, and public policy.",
+      "sources": [
+        {
+          "repo": "PicoTrex/Awesome-Nano-Banana-images",
+          "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+          "stars": 24197,
+          "influence": "Crisp editorial line-art explainer prompt structures for Gemini"
+        },
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Ligne Claire uniform ink-weight and flat-fill visual grammar"
+        }
+      ],
+      "bible": "Author a Ligne Claire explainer still infographic in 16:9 broadcast format, tone editorial-expressive, clean and witty, with high-contrast dark-on-light hierarchy. Compose a structured newsroom multi-zone layout: headline zone in the top 15%, a Franco-Belgian style illustrated explainer scene occupying the left 55% showing the mechanism in three sequential vignette steps, and the right 45% split into two to four structured data panels for stats, a comparison table, and a vertical timeline, following a crisp line-art explainer structure. Draw everything in uniform crisp ink outlines at consistent stroke weight with flat clean tonal fills and zero painterly mess, following classic Ligne Claire grammar: no gradients inside fills, no texture, no shading hatching, only clean solid ink outlines and flat zones. Panel framing uses bold ink keylines with thin secondary rules, and small circled step numerals. Typography pairs a characterful rounded display sans for the headline with a neutral grotesque for body, all stats in tabular figures inside outlined badge chips. Lighting is even and broadcast-neutral, flat across all surfaces, matching the light background tone, no cast shadows. Keep all text and data inside the central 80% safe frame, leave the bottom 2% strip completely empty background-only for watermark crop, English-only labels, and quote every figure verbatim from the script. Restrict fills to the locked background gradient, locked primary surface tone, locked accent hue, locked primary typography tone, and muted tonal steps of the locked palette. No logos, no government seals or emblems, no channel watermarks, no invented or rounded numbers, no lens flares, no motion blur, no 3D depth, no crosshatching."
+    },
+    {
+      "id": "flat-editorial-collage",
+      "label": "Flat Editorial Collage",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "light",
+      "moods": [
+        "business",
+        "culture",
+        "soft",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Social trends, labor market stories, cost-of-living features, and digital culture.",
+      "sources": [
+        {
+          "repo": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "stars": 127330,
+          "influence": "Editorial magazine visual metaphor and crisp compositional restraint"
+        },
+        {
+          "repo": "JimmyLv/awesome-nano-banana",
+          "url": "https://github.com/JimmyLv/awesome-nano-banana",
+          "stars": 8780,
+          "influence": "Clean editorial-illustration Gemini prompt conventions"
+        }
+      ],
+      "bible": "Author a flat editorial collage still infographic in 16:9 broadcast format, magazine cut-out aesthetic with high-contrast dark-on-light hierarchy and editorial-expressive tone. Compose with strict visual-metaphor restraint: headline zone across the top 16%, a cut-paper geometric scene of minimalist flat shapes forming the story metaphor across the left 52%, and the right 48% holding cleanly framed stat cards, one comparison module, and a horizontal timeline strip, following clean editorial conventions. Render every element as flat vector cut-outs with crisp edges, slight paper-layer overlaps showing thin offset shadows at consistent angle and 4-pixel depth, subtle torn-edge texture only on decorative shapes, never on text. Include small human silhouette cut-outs and geometric icon cut-outs echoing modern visual-essay language. Stat cards use bold outlined frames with tabular-figure sans-serif numerals, generous internal breathing room, and small caption rules. Lighting is even and broadcast-ready, flat with only the consistent offset paper shadows, matching the light background tone. Keep all text and data inside the central 80% safe frame, leave the bottom 2% strip completely empty background-only for watermark crop, English-only labels, and quote every figure verbatim from the script. Use only the locked background gradient, locked primary surface tone, locked accent hue, locked primary typography tone, and muted tonal steps of the locked palette. No logos, no government seals or emblems, no channel watermarks, no invented or rounded numbers, no colors outside the locked palette, no lens flares, no motion blur, no gradients, no 3D perspective."
+    },
+    {
+      "id": "cutaway-mechanical-folio",
+      "label": "Cutaway Mechanical Folio",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "light",
+      "moods": [
+        "tech",
+        "science",
+        "business",
+        "general"
+      ],
+      "best_for": "EV technology, clean energy plants, aviation, logistics hubs, and medical breakthroughs.",
+      "sources": [
+        {
+          "repo": "PicoTrex/Awesome-Nano-Banana-images",
+          "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+          "stars": 24197,
+          "influence": "Exploded-view / cutaway annotated infographic prompt structures"
+        },
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Multi-zone callout wiring and structured component labeling"
+        }
+      ],
+      "bible": "Build a broadcast 16:9 still infographic styled as an illustrated Haynes/Dorling-Kindersley technical cutaway plate, playful but precise. Layout: a top headline zone spanning the full width at roughly 14% height; a central subject zone at 58% width holding the clean 2.5D exploded-view cutaway diagram with tidy numbered callout pins and leader lines; a right-side vertical component index occupying 26% width; and a bottom strip of four structured stat modules across 18% height. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Lighting: even, bright studio-flat illumination with soft drop shadows under lifted exploded parts—no dramatic contrast, no vignettes, no lens flares, no motion blur. Surfaces: crisp vector linework with subtle matte paper texture on the locked background gradient; component faces in tonal steps of the locked palette with one accent hue reserved for callout pins and key figures, grounded in exploded-view prompt structure and diagrammatic callout wiring conventions. Diagram style: numbered pin badges, thin leader lines, labeled sub-assembly blocks, and dashed disassembly axes. Data modules: rounded-corner cards with hairline borders, label-value pairs, tabular figures, and small icon chips; add one comparison or timeline module where useful—never cap stats or labels. Typography: a confident geometric sans for headlines, a compact technical sans for captions, and tabular lining figures for every number; keep high-contrast dark-on-light hierarchy. All labels English-only; use only verbatim figures from the script; no invented or rounded numbers. No logos, no government seals or emblems, no channel watermarks, and absolutely no colors outside the locked palette."
+    },
+    {
+      "id": "luminous-vector-explainer",
+      "label": "Luminous Vector Explainer",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "dark",
+      "moods": [
+        "science",
+        "tech",
+        "business",
+        "general"
+      ],
+      "best_for": "Science explainers, AI trends, climate systems, demographic shifts, and space news.",
+      "sources": [
+        {
+          "repo": "terkelg/awesome-creative-coding",
+          "url": "https://github.com/terkelg/awesome-creative-coding",
+          "stars": 15708,
+          "influence": "Clean geometric vector illustration and crisp layered depth planes"
+        },
+        {
+          "repo": "antvis/Infographic",
+          "url": "https://github.com/antvis/Infographic",
+          "stars": 7237,
+          "influence": "Narrative visual-explainer section layout and balanced card pacing"
+        }
+      ],
+      "bible": "Create a broadcast 16:9 still infographic in clean Kurzgesagt-adjacent geometric vector storytelling, strictly within the locked palette, optimistic and scannable. Layout: a top-left headline zone at 20% height; a hero subject visual occupying the left 55% width showing rounded-geometric iconography and smooth layered depth planes; a right column of three to four narrative explainer cards at 34% width; and a bottom band of bold stat modules spanning 16% height. Keep every label and number inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Lighting: even, gentle internal glow on hero shapes with soft ambient occlusion between depth planes—no hotspots, no lens flares, no motion blur, matching the dark background tone with high-contrast light-on-dark hierarchy. Surfaces: flat vector fills with subtle gradients and soft grain, tonal steps of the locked palette, one accent hue for highlights, grounded in geometric vector discipline and narrative section pacing conventions. Data modules: rounded cards with generous padding, icon-plus-label-plus-value stacks, tabular figures, and one timeline or comparison row where the story needs it; never cap stats or labels. Diagram style: crisp rounded shapes, concentric orbital rings, simple flow arrows, friendly character-adjacent motifs. Typography: a bold friendly sans for headlines, a readable humanist sans for body copy, tabular lining numerals large enough for broadcast legibility. All labels English-only; every figure verbatim from the script; no invented or rounded numbers. No logos, no government seals or emblems, no TV channel watermarks, and absolutely no colors outside the locked palette."
+    },
+    {
+      "id": "folded-origami-diagram",
+      "label": "Folded Origami Diagram",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "light",
+      "moods": [
+        "culture",
+        "science",
+        "business",
+        "soft",
+        "general"
+      ],
+      "best_for": "Trade agreements, circular economy, architecture, cultural diplomacy, and lifestyle.",
+      "sources": [
+        {
+          "repo": "JimmyLv/awesome-nano-banana",
+          "url": "https://github.com/JimmyLv/awesome-nano-banana",
+          "stars": 8780,
+          "influence": "Tactile paper-craft geometry and clean lighting discipline"
+        },
+        {
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "stars": 161341,
+          "influence": "Structured multi-zone hierarchy keeping text razor-sharp"
+        }
+      ],
+      "bible": "Design a broadcast 16:9 still infographic as crisp folded-paper geometric craft, editorially playful yet architecturally disciplined. Layout: a headline zone across the top 13% height with razor-sharp modern typography; a central subject zone at 52% width where folded paper planes form the hero motif through sharp faceted crease lighting; a right comparison or process zone at 30% width built from stepped paper tiers; and a bottom row of three to four stat cards covering 15% height. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Lighting: bright even daylight-style key from upper left, producing crisp crease shadows and soft ambient bounce—no harsh glare, no vignettes, no lens flares, no motion blur, with high-contrast dark-on-light hierarchy. Surfaces: clean matte paper stock with visible fiber texture, sharp crease lines, slight corner-lift shadows, and muted tonal steps of the locked palette; one accent hue reserved for the hero fold edges and key numerals, grounded in tactile paper-craft geometry and disciplined multi-zone panel hierarchy. Diagram style: angular folded frames around charts, origami motif clusters, and tab-fold connector tabs. Data modules: card-shaped folded panels with hairline crease accents, label-above-value stacking, tabular figures, and one timeline strip where useful; never cap stats or labels. Typography: a sharp modern grotesque for headlines, a clean sans for captions, tabular lining figures kept optically crisp. All labels English-only; every figure verbatim from the script; no invented or rounded numbers. No logos, no government seals or emblems, no TV channel watermarks, and no colors outside the locked palette."
+    },
+    {
+      "id": "architectural-wireframe-glass",
+      "label": "Architectural Wireframe Glass",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "dark",
+      "moods": [
+        "tech",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Smart-city launches, fintech platforms, telecom milestones, and next-gen mobility.",
+      "sources": [
+        {
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "stars": 161341,
+          "influence": "Frosted panel elevation, crisp borders, and glare-free contrast"
+        },
+        {
+          "repo": "VoltAgent/awesome-design-md",
+          "url": "https://github.com/VoltAgent/awesome-design-md",
+          "stars": 137743,
+          "influence": "Modern tech-editorial layout symmetry and spacing rhythm"
+        }
+      ],
+      "bible": "Compose a broadcast 16:9 still infographic merging refined matte frosted-panel overlays with fine crisp vector wireframe subject art, polished tech-editorial mood. Layout: a slim top headline zone at 12% height inside a frosted bar; a central hero zone at 54% width presenting the wireframe subject—city, platform, or vehicle—as clean line geometry with delicate edge highlights; a right rail of three floating stat modules at 32% width; and a bottom comparison band at 16% height. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Lighting: even cool studio rig with soft top-down key and gentle rim light on wireframe edges—no glare on panels, no lens flares, no motion blur—matching the dark background tone with high-contrast light-on-dark hierarchy. Surfaces: semi-translucent frosted panels with fine hairline borders, subtle inner glow, and faint brushed texture; wireframe lines in tonal steps of the locked palette with one accent hue for active nodes and key figures, grounded in layered panel-elevation logic and open breathing room between modules. Diagram style: orthographic line art without isometric distortion, node-and-connector micro schematics, dashed construction guides. Data modules: glass cards with label, large tabular value, delta chip, and micro-sparkline; include one timeline or feature-comparison module where relevant; never cap stats or labels. Typography: a precise modern grotesque for headlines, a technical sans for labels, tabular lining numerals broadcast-legible. All labels English-only; every figure verbatim from the script; no invented or rounded numbers. No logos, no government seals or emblems, no TV channel watermarks, and absolutely no colors outside the locked palette."
+    },
+    {
+      "id": "engraved-etching-almanac",
+      "label": "Engraved Etching Almanac",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Illustrated Explainer & Tactile Diagram",
+      "bg_tone": "dark",
+      "moods": [
+        "culture",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Banking history, museum exhibitions, botanical heritage, astronomy, and cultural reports.",
+      "sources": [
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Copperplate cross-hatching and archival engraving texture discipline"
+        },
+        {
+          "repo": "VoltAgent/awesome-claude-design",
+          "url": "https://github.com/VoltAgent/awesome-claude-design",
+          "stars": 4825,
+          "influence": "High-contrast classical-modern typographic pairing"
+        }
+      ],
+      "bible": "Produce a broadcast 16:9 still infographic as an engraved-etching almanac plate: fine intaglio cross-hatched subject art on a deep matte backdrop, classical soul with ultra-modern clarity. Layout: an ornamental top headline zone at 15% height framed by hairline rules; a central subject zone at 56% width with the cross-hatched engraved hero—bank, botanical, celestial, or artifact—rendered in dense parallel line work; a right almanac column at 28% width of stacked hairline-framed fact boxes; and a bottom ledger row of three to four numeric readouts at 14% height. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Lighting: even museum-plate illumination with a faint directional glow across the hatching to reveal relief—no hotspots, no lens flares, no motion blur—matching the dark background tone with high-contrast light-on-dark hierarchy. Surfaces: dense intaglio cross-hatch texture with controlled tonal density steps of the locked palette, one accent hue reserved for underlines and headline numerals, grounded in disciplined etching-texture density control and a classical-modern typographic pairing. Diagram style: hairline almanac boxes, etched flourish corner brackets, fine leader lines to captions, small engraved emblem-free motif cartouches. Data modules: ledger-style cards with rule lines, small-caps labels, oversized modern tabular figures, plus one timeline or comparison strip where useful; never cap stats or labels. Typography: an intaglio line-engraved serif display for headlines paired with a clean modern sans for data, tabular lining numerals. All labels English-only; figures verbatim from the script; no invented or rounded numbers. No logos, no government seals or emblems, no TV channel watermarks, no colors outside the locked palette."
+    },
+    {
+      "id": "neo-pop-halftone-card",
+      "label": "Neo-Pop Halftone Card",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Pop Art, Sticker & Graphic Novel",
+      "bg_tone": "light",
+      "moods": [
+        "culture",
+        "celebration",
+        "sport",
+        "soft"
+      ],
+      "best_for": "Music festivals, pop-culture milestones, viral food trends, and championship wins.",
+      "sources": [
+        {
+          "repo": "PicoTrex/Awesome-Nano-Banana-images",
+          "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+          "stars": 24197,
+          "influence": "High-energy graphic poster and bold halftone card layouts"
+        },
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Pop-art halftone dot screening and comic-panel border grammar"
+        }
+      ],
+      "bible": "Compose a light-toned neo-pop editorial still infographic on a 16:9 broadcast canvas. Divide the frame into a bold multi-zone grid: top 26% headline band with giant condensed display numerals and the event name in heavy weight; middle 42% hero illustration zone featuring the central subject rendered in flat vector shapes with crisp Ben-Day halftone dot screening layered behind it at two dot scales; the lower 32% splits into three structured panels — a key stat block, a milestone timeline ribbon running diagonally, and a pull-quote callout in a jagged bubble. Frame every zone with chunky, even-weight ink-style panel borders with slightly rounded outer corners, grounded in flat poster-graphic grammar and vintage print halftone vocabulary. Lighting must be flat, even, and print-like — no cast shadows on the background, only crisp uniform fills. Finish: matte poster paper texture with visible halftone dots at the edges of each shape, slight misregistration offsets between ink layers for a silkscreen feel. Keep the palette strictly to the locked background gradient, the locked primary surface tone, the locked accent hue, and the locked primary typography tone with muted tonal steps only. Typography: oversized uppercase headline numerals, mid-weight subheads in boxed strips, and tabular figures in the stat block with hairline rules between rows. All English-only labels quote figures verbatim from the script — no rounding, no invented numbers. Keep all text and data inside the central 80% safe frame, with the bottom 2% strip completely empty background-only for watermark crop. No logos, no TV channel marks, no government seals or emblems, no lens flares, no motion blur, no colors outside the locked palette, no photographic elements."
+    },
+    {
+      "id": "die-cut-sticker-sheet",
+      "label": "Die-Cut Sticker Sheet",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Pop Art, Sticker & Graphic Novel",
+      "bg_tone": "light",
+      "moods": [
+        "soft",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Street-food guides, pet/lifestyle trends, festival lineups, and holiday travel tips.",
+      "sources": [
+        {
+          "repo": "JimmyLv/awesome-nano-banana",
+          "url": "https://github.com/JimmyLv/awesome-nano-banana",
+          "stars": 8780,
+          "influence": "Die-cut sticker outline framing and clean grid sticker-sheet compositions"
+        },
+        {
+          "repo": "gztchan/awesome-design",
+          "url": "https://github.com/gztchan/awesome-design",
+          "stars": 17877,
+          "influence": "Playful iconography spacing and balanced visual rhythm"
+        }
+      ],
+      "bible": "Design a playful vinyl die-cut sticker-sheet still infographic on a 16:9 broadcast canvas with a light tonal base. Structure the layout as a clean modular grid: a top 22% header band holding a chunky rounded sticker-style title badge with the topic wordmark; a central 46% hero zone where the main subject appears as a large die-cut vinyl sticker with a thick outline border, subtle peel curl at one corner, and a soft drop shadow lifting it off the sheet; flank or surround it with 6-10 smaller die-cut stickers acting as icon badges and stat chips. Dedicate the lower 32% to three structured rows: a stat-sticker row with tabular figures inside badge outlines, a comparison row pairing two sticker chips, and a short tip ribbon sticker angled five degrees. Compositions should follow classic collector sticker-sheet grid spacing: consistent gutters, aligned badge rhythms, and balanced optical grouping across icon rows. Even, soft, studio-flat lighting with gentle contact shadows under each sticker so every piece reads as a tangible decal; no harsh specular hotspots. Finish: subtle vinyl sheen on sticker surfaces, crisp uniform outline weights, matte sheet background with faint dotted registration grid. Palette strictly limited to the locked background tone, locked primary surface tone, locked accent hue, and typography tone; high-contrast dark-on-light hierarchy. Typography: rounded friendly display face for the title badge, clean geometric sans for labels, tabular figures for every stat with consistent digit widths. English-only text, figures verbatim from script, never rounded or invented. Keep everything inside the central 80% safe frame; leave the bottom 2% strip completely empty background for watermark crop. No logos, no seals, no channel watermarks, no photographs, no lens flares, no motion blur, no hues outside the locked palette."
+    },
+    {
+      "id": "manga-action-panel-grid",
+      "label": "Manga Action Panel Grid",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Pop Art, Sticker & Graphic Novel",
+      "bg_tone": "dark",
+      "moods": [
+        "sport",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Esports, SEA Games / Olympic highlights, football upsets, anime/comic expos, and awards.",
+      "sources": [
+        {
+          "repo": "PicoTrex/Awesome-Nano-Banana-images",
+          "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+          "stars": 24197,
+          "influence": "Structured comic/manga multi-panel storytelling layout for Gemini"
+        },
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Screentone shading and crisp graphic-novel ink-framing vocabulary"
+        }
+      ],
+      "bible": "Build a dark-toned graphic-novel panel-grid still infographic on a 16:9 broadcast canvas. Lay out a storyboard structure with clean angular gutters: a top 24% headline panel containing a razor-sharp display title with speed-line accents etched behind it; a dominant center-left 44% action panel holding the focal inked artwork of the subject mid-motion; a right-side 30% vertical strip of three stacked scoreboard-style stat boxes with hard-edged frames; and a bottom 26% band split into a two-column comparison panel and a horizontal timeline with tick markers. Use static screen-tone dot and line textures inside panel backgrounds at two densities for depth, drawing on classic serialized-comic framing grammar: rigid panel borders, deliberate page-flow reading order, and screentone vocabulary with disciplined dot-screen value steps. Lighting must be even and flat across the whole composition — emulate print, not cinema — with dramatic inked contrast inside the artwork only; keep data panels uniformly lit for broadcast legibility. Finish: crisp uniform ink line weights, matte paper grain inside gutters, sharp 90-degree panel corners, and subtle halftone screentone gradients within shapes. Palette confined to the locked background gradient, locked primary surface tone, locked accent hue, and typography tone with muted tonal steps; high-contrast light-on-dark hierarchy throughout. Typography: heavy angular display headline, clean condensed sans for panel captions, and tabular figures inside stat boxes with rule-separated rows so numbers scan instantly. English-only labels, all figures verbatim from the script with no rounding or invention. Keep every element inside the central 80% safe frame; the bottom 2% strip stays completely empty background for watermark crop. No logos, no emblems or seals, no channel watermarks, no photographic textures, no lens flares, no motion blur, no colors beyond the locked palette."
+    },
+    {
+      "id": "pixel-arcade-scoreboard",
+      "label": "Pixel Arcade Scoreboard",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Pop Art, Sticker & Graphic Novel",
+      "bg_tone": "dark",
+      "moods": [
+        "sport",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Gaming festivals, sports record-breakers, pop-culture anniversaries, and youth culture.",
+      "sources": [
+        {
+          "repo": "terkelg/awesome-creative-coding",
+          "url": "https://github.com/terkelg/awesome-creative-coding",
+          "stars": 15708,
+          "influence": "Crisp pixel-grid geometric aesthetics and modular arcade UI framing"
+        },
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Clean 16-bit sprite craft and crisp stepped-border styling"
+        }
+      ],
+      "bible": "Create a crisp high-res modern pixel-art scoreboard still infographic on a 16:9 dark-toned broadcast canvas. Zone the frame like an arcade UI: a top 20% marquee header strip with a stepped-border bezel holding an ultra-legible geometric pixel-inspired display title; a middle 48% showcase zone where the hero subject is rendered as a detailed 16-bit sprite scene with clean stepped outlines and subtle dither shading, framed by modular arcade cabinet-style side rails; the lower 32% splits into a retro-arcade stat-bar block with segmented fill bars, a high-score table with tabular figures and blinking-caret styling frozen static, and a small achievement-badge grid of pixel icons. Ground the construction in disciplined pixel-grid geometry: every element snapped to a visible unit grid, sprite clusters aligned to consistent tile counts, and classic 16-bit sprite craft vocabulary throughout. Lighting: even, uniform, screen-glow-free illumination — think flat CRT display with no bloom, no scanline flicker, no vignette — so every zone reads cleanly on broadcast. Finish: crisp hard-edged pixels with visible grid alignment, matte stepped borders, no anti-aliased soft edges on sprites, subtle dithered tonal transitions within the locked palette. Palette strictly the locked background gradient, locked primary surface tone, locked accent hue, and typography tone; high-contrast light-on-dark hierarchy. Typography: chunky pixel display caps for the marquee, small geometric sans for supporting captions, and monospaced tabular figures in the score table with even digit spacing for instant scanning. English-only labels; every stat quoted verbatim from the script — never rounded, never invented. Keep all text and data inside the central 80% safe frame, and leave the bottom 2% strip completely empty background-only for watermark crop. No logos, no seals or emblems, no channel watermarks, no lens flares, no motion blur, no hues outside the locked palette."
+    },
+    {
+      "id": "risograph-festival-flyer",
+      "label": "Risograph Festival Flyer",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Pop Art, Sticker & Graphic Novel",
+      "bg_tone": "light",
+      "moods": [
+        "celebration",
+        "culture",
+        "soft"
+      ],
+      "best_for": "Songkran, Loy Krathong, concerts, night markets, and city cultural celebrations.",
+      "sources": [
+        {
+          "repo": "gztchan/awesome-design",
+          "url": "https://github.com/gztchan/awesome-design",
+          "stars": 17877,
+          "influence": "Expressive festival-poster typographic energy and balanced flyer zoning"
+        },
+        {
+          "repo": "JimmyLv/awesome-nano-banana",
+          "url": "https://github.com/JimmyLv/awesome-nano-banana",
+          "stars": 8780,
+          "influence": "Structured celebratory poster prompt layout patterns"
+        }
+      ],
+      "bible": "Design a festive independent gig-poster still infographic on a 16:9 light-toned broadcast canvas styled as a cultural-festival flyer. Structure the frame into expressive yet disciplined zones: a top 28% headline band with a bold playful display title set on a gentle arc, flanked by geometric bunting triangles and radiating burst shapes; a center 38% hero zone featuring the festival subject illustrated in flat riso-print-inspired shapes with visible overprint layering and slight registration offsets; and a lower 34% area divided into a clean three-row schedule block, a chunky stamped circular date badge overlapping the hero edge, and a stat strip with tabular figures. Compositions should channel classic typographic festival-poster energy: bold arc-set headlines, mirrored bunting rhythms, and structured celebratory poster zoning with generous negative space between data blocks. Lighting must be even, flat, and print-like — uniform illumination across the whole sheet, no cast shadows, no cinematic falloff — so all data blocks stay broadcast-legible. Finish: uncoated paper grain with visible riso ink texture, slightly grainy fills, crisp die-stamped badge edges, and playful geometric confetti shapes confined to the header and margins. Palette strictly limited to the locked background gradient, locked primary surface tone, locked accent hue, and typography tone with muted tonal steps; high-contrast dark-on-light hierarchy. Typography: exuberant rounded display headline, mid-weight geometric sans for schedule rows, small caps for venue labels, and tabular figures for dates and stats with consistent digit widths. English-only labels; every time, date, and figure quoted verbatim from the script — no rounding, no invention. Keep all content inside the central 80% safe frame, with the bottom 2% strip completely empty background-only for watermark crop. No logos, no seals or emblems, no channel watermarks, no photographs, no lens flares, no motion blur, no colors outside the locked palette."
+    },
+    {
+      "id": "vintage-luggage-label-board",
+      "label": "Vintage Luggage Label Board",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Retro Ephemera, Miniature & Festival Craft",
+      "bg_tone": "light",
+      "moods": [
+        "soft",
+        "culture",
+        "celebration"
+      ],
+      "best_for": "Tourism records, heritage rail trips, island getaways, and seasonal travel features.",
+      "sources": [
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Mid-century ephemera, stamped-ticket borders, and vintage print finish"
+        },
+        {
+          "repo": "alchaincyf/huashu-design",
+          "url": "https://github.com/alchaincyf/huashu-design",
+          "stars": 31954,
+          "influence": "Tidy multi-card grid alignment for decorative editorial motifs"
+        }
+      ],
+      "bible": "Compose a 16:9 still broadcast infographic styled as a mid-century grand-hotel luggage label and railway-ticket collage board. Build a tidy editorial grid: top 18% headline zone with a scalloped decorative stamp-border banner holding a crisp retro condensed display headline; middle 52% subject zone featuring one hero illustrated luggage label or heritage-railway ticket collage with scalloped stamp frames, perforated ticket edges, and letterpress debossing; bottom 30% holding four tidy stat tickets in a neat row, each a small ticket card with punched corners and a verbatim figure. Style the surface like aged printed ephemera: visible paper grain, slight foxing texture, rubber-stamp ink impressions with halftone dot edges, classic mid-century ephemera stamp-and-ticket border finish, and strict grid alignment discipline. Lighting: soft, even, high-contrast dark-on-light hierarchy, like flatbed print reproduction, no shadows heavier than a subtle paper lift. Typography: retro slab-serif and condensed sans headline, small-caps uppercase labels, tabular lining figures inside each ticket so every digit aligns. Data modules use ticket-perforation separators and stamp-style callout circles; every number and label copied verbatim from the script, English-only, never invented or rounded. Keep all text and figures inside the central 80% safe frame; keep the bottom 2% strip completely empty background-only for watermark crop. Use only muted tonal steps of the locked palette, the locked background paper tone, the locked accent hue for stamp impressions, and the locked primary typography tone. Negative constraints: no logos, no government seals or emblems, no TV channel watermarks, no photographic people, no lens flares, no motion blur, no torn messy edges, no skewed collage chaos, no colors outside the locked palette."
+    },
+    {
+      "id": "knolling-flatlay-showcase",
+      "label": "Knolling Flat-Lay Showcase",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Retro Ephemera, Miniature & Festival Craft",
+      "bg_tone": "light",
+      "moods": [
+        "soft",
+        "culture",
+        "sport",
+        "celebration"
+      ],
+      "best_for": "Thai cuisine ingredients, festival kits, athlete gear breakdowns, and lifestyle roundups.",
+      "sources": [
+        {
+          "repo": "PicoTrex/Awesome-Nano-Banana-images",
+          "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+          "stars": 24197,
+          "influence": "Orthographic knolling flat-lay object-arrangement prompt grammar"
+        },
+        {
+          "repo": "JimmyLv/awesome-nano-banana",
+          "url": "https://github.com/JimmyLv/awesome-nano-banana",
+          "stars": 8780,
+          "influence": "Clean overhead catalog composition with structured text zones"
+        }
+      ],
+      "bible": "Compose a 16:9 still broadcast infographic as a top-down 90-degree orthographic knolling flat-lay of cleanly illustrated subject objects, using strict knolling grammar and overhead catalog composition. Layout: upper 16% headline zone with a crisp parallel header bar; middle 54% hero knolling zone where illustrated objects sit aligned at strict right angles on an invisible modular grid, grouped by category with equal gutters; lower 30% split into three parallel stat cards aligned to the same grid, each holding a verbatim figure, plus two slim label tags flanking the hero zone. Every object is evenly spaced, axis-locked, shot perfectly perpendicular to the canvas with zero perspective distortion. Style surfaces as clean matte illustration: flat fills from the locked palette, soft subtle drop shadows directly beneath each object at uniform offset and softness, faint fine grid texture on the locked background surface tone. Lighting: broad, even, shadowless studio softbox from directly above, high-contrast dark-on-light hierarchy, absolutely no directional streaking, no specular hotspots. Typography: bold geometric sans headers, mid-weight uppercase category labels, tabular lining figures with aligned decimal points in every stat card so columns of data read instantly on broadcast. Data modules are crisp rounded-corner cards with hairline outlines and small icon chips matching knolled object groups; all figures and labels verbatim from the script, English-only. Keep all text and data inside the central 80% safe frame; leave the bottom 2% strip completely empty background-only for watermark crop. Negative constraints: no logos, no government seals or emblems, no TV channel watermarks, no invented or rounded numbers, no overlapping cluttered objects, no diagonal placements, no lens flares, no motion blur, no colors outside the locked palette."
+    },
+    {
+      "id": "soft-vinyl-toy-plinth",
+      "label": "Soft Vinyl Toy Plinth",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Retro Ephemera, Miniature & Festival Craft",
+      "bg_tone": "light",
+      "moods": [
+        "soft",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Pop-culture collectibles, art-toy expos, family attractions, and lighthearted lifestyle stories.",
+      "sources": [
+        {
+          "repo": "JimmyLv/awesome-nano-banana",
+          "url": "https://github.com/JimmyLv/awesome-nano-banana",
+          "stars": 8780,
+          "influence": "Designer-toy matte vinyl material finish and clean studio lighting"
+        },
+        {
+          "repo": "alchaincyf/huashu-design",
+          "url": "https://github.com/alchaincyf/huashu-design",
+          "stars": 31954,
+          "influence": "Playful rounded-card UI rhythm paired with focal showcase zones"
+        }
+      ],
+      "bible": "Compose a 16:9 still broadcast infographic in a designer matte-vinyl collectible figure aesthetic, with studio-toy finish and playful rounded-card rhythm. Layout: left 46% showcase zone with one hero vinyl-style figure displayed on a clean modular plinth, subtle studio floor contact shadow, sculpted matte surfaces with soft spray-paint finish and tiny mold-parting seam detail for authenticity; right 54% content zone with a puffy rounded pill-card headline at top, then four chunky rounded stat cards in a soft two-by-two grid, plus one pill-shaped callout tag beneath the figure. Rounded corners carry generous radii; card edges get a soft plush two-tone raised edge like squishy vinyl. Lighting: bright, even three-point studio rig with a large wraparound key, gentle fill, and a very soft rim to lift the figure silhouette; high-contrast dark-on-light hierarchy, no harsh specular hotspots, matte reflections only. Typography: playful rounded bold sans-serif headline, friendly medium-weight labels with generous letter spacing, tabular lining figures large inside each pill card so every digit is broadcast-legible; numbers and labels verbatim from the script, English-only. Data modules use the puffy pill cards with slight dimensional lift shadow and small circular icon badges echoing the figure's proportions. Keep all text and figures inside the central 80% safe frame; keep the bottom 2% strip completely empty background-only for watermark crop. Use only the locked background surface tone, the locked primary surface tone for plinths and cards, the locked accent hue for icon badges, and the locked primary typography tone. Negative constraints: no logos, no government seals or emblems, no TV channel watermarks, no invented or rounded numbers, no glossy plastic sheen, no lens flares, no motion blur, no colors outside the locked palette."
+    },
+    {
+      "id": "stadium-pennant-banner",
+      "label": "Stadium Pennant Banner",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Retro Ephemera, Miniature & Festival Craft",
+      "bg_tone": "dark",
+      "moods": [
+        "sport",
+        "celebration"
+      ],
+      "best_for": "Medal hauls, league titles, marathon records, and national team celebrations.",
+      "sources": [
+        {
+          "repo": "willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "url": "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference",
+          "stars": 12328,
+          "influence": "Varsity felt texture, athletic block typography, and pennant badge craft"
+        },
+        {
+          "repo": "gztchan/awesome-design",
+          "url": "https://github.com/gztchan/awesome-design",
+          "stars": 17877,
+          "influence": "Symmetric sports-broadcast badge layout and scoreboard readability"
+        }
+      ],
+      "bible": "Compose a 16:9 still broadcast infographic as a classic varsity felt-pennant and championship banner graphic, with varsity felt texture and a symmetric sports-broadcast badge layout. Layout: top 20% headline zone as a wide championship banner with stitched edge trim and bold athletic block-letter headline; middle 50% subject zone split symmetrically, a central trophy or pennant badge flanked by mirrored bracket columns holding rank and title callouts; bottom 30% as a scoreboard strip of four stitched-border stat patches in a tight row, each patch with felt applique edges and a big verbatim numeral. Balance is strictly symmetric about the vertical center axis. Style surfaces as heavyweight athletic felt: visible fiber fuzz texture, chenille patch embroidery on badges, whipstitch borders on every pennant, screen-printed ink edges on lettering. Lighting: even stadium-style floodlight wash from above, high-contrast light-on-dark hierarchy, uniform exposure across every patch, no directional falloff, no glare glints on stitches. Typography: varsity block display numerals for stats, condensed athletic caps for labels, arched text on the pennant badge, tabular lining figures in the scoreboard strip so digits align in a broadcast-readable row; all figures and labels verbatim from the script, English-only. Data modules use felt patch framing with stitched separators; trophy badge holds the headline record. Keep all text and numerals inside the central 80% safe frame; keep the bottom 2% strip completely empty background-only for watermark crop. Use only the locked background gradient, the locked primary felt surface tone, the locked accent hue for pennant trim, and the locked primary typography tone. Negative constraints: no team logos, no government seals or emblems, no TV channel watermarks, no invented or rounded numbers, no photographic crowds, no lens flares, no motion blur, no colors outside the locked palette."
+    },
+    {
+      "id": "shadowbox-paper-theater",
+      "label": "Shadowbox Paper Theater",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Retro Ephemera, Miniature & Festival Craft",
+      "bg_tone": "dark",
+      "moods": [
+        "culture",
+        "celebration",
+        "soft"
+      ],
+      "best_for": "Lantern festivals, performing arts, cinema awards, temple fairs, and cultural milestones.",
+      "sources": [
+        {
+          "repo": "terkelg/awesome-creative-coding",
+          "url": "https://github.com/terkelg/awesome-creative-coding",
+          "stars": 15708,
+          "influence": "Layered depth-plane proscenium staging and backlit silhouette framing"
+        },
+        {
+          "repo": "PicoTrex/Awesome-Nano-Banana-images",
+          "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+          "stars": 24197,
+          "influence": "Layered papercraft stage lighting integrated with clean data panels"
+        }
+      ],
+      "bible": "Compose a 16:9 still broadcast infographic as a backlit theatrical paper-cut proscenium stage, using layered depth-plane staging drawn from generative papercraft scene construction and soft backlit cut-paper lighting with clean overlaid data panels. Layout: left 52% stage zone holding a multi-layer paper-cut proscenium arch with at least four depth planes, silhouette figures and lantern shapes cut with clean vector edges, backlit so each receding plane dims one tonal step into the locked background gradient; right 48% content zone with one translucent story-card headline panel at top, three stacked translucent data cards mid-frame, and one slim timeline card along the bottom edge of the zone. Layered paper shows crisp die-cut edges, subtle grain texture, and gentle glow bloom around the backlight source only. Lighting: theatrical back-rim from behind the deepest plane, plus an even frontal wash on the translucent cards, high-contrast light-on-dark hierarchy; cards stay fully legible with no spill from the stage glow. Typography: a refined modern sans-serif at generous size for the headline, clear medium-weight labels, tabular lining figures inside every translucent card with aligned digits for broadcast legibility; all numbers and labels verbatim from the script, English-only. Data modules use frosted translucent panels with hairline outlines, soft inner padding, and small cut-paper icon motifs echoing the stage silhouettes. Keep all text and figures inside the central 80% safe frame; keep the bottom 2% strip completely empty background-only for watermark crop. Use only the locked background gradient, the locked primary surface tone for paper layers, the locked accent hue for the backlight glow, and the locked primary typography tone. Negative constraints: no logos, no government seals or emblems, no TV channel watermarks, no invented or rounded numbers, no photographic actors, no lens flares, no motion blur, no colors outside the locked palette."
+    }
+  ]
+}

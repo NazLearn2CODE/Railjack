@@ -78,103 +78,92 @@ const renderRewritePreview = (text: string, seoBlock: string) => {
 const buildLoadText = (body: string, seoBlock: string, footage?: string) =>
   [footage?.trim(), body.trim(), seoBlock.trim()].filter(Boolean).join("\n\n");
 
-// ── INFOGRAPHICS ([inf]…[inf/] TV-safe PNG pipeline) — parity port of Somatic
-// fea25ee..58314bd. Option lists MIRROR the backend catalogs (newsroom.py
-// _INF_STYLES / _INF_MOTIONS) — keep in sync on any catalog edit.
-const INF_STYLE_OPTIONS = [
-  { id: "auto", label: "Auto (mood-matched)" },
-  { id: "flat-navy", label: "Flat Navy" },
-  { id: "editorial-print", label: "Editorial Print" },
-  { id: "swiss", label: "Swiss Grid" },
-  { id: "glass-panel", label: "Glass Panel" },
-  { id: "isometric", label: "Isometric" },
-  { id: "blueprint", label: "Blueprint" },
-  { id: "chalkboard", label: "Chalkboard" },
-  { id: "neon-data", label: "Neon Data" },
-  { id: "botanical", label: "Botanical Craft" },
-  { id: "line-art", label: "Line Art" },
-  { id: "mono-alert", label: "Mono Alert" },
-  { id: "papercut", label: "Papercut" },
-  { id: "retro-travel", label: "Retro Travel" },
-  { id: "brick-lab", label: "Brick Lab" },
-  { id: "anime-pop", label: "Anime Pop" },
-  { id: "kawaii", label: "Kawaii" },
-];
-
-// Mirrors backend _INF_MOTIONS (newsroom.py) — keep in sync on catalog edits.
-const INF_MOTION_OPTIONS = [
-  { id: "auto", label: "Auto (content+mood)" },
-  { id: "ticker", label: "Count-up ticker" },
-  { id: "bars-grow", label: "Sequential bar growth" },
-  { id: "chart-seq", label: "Guided chart sequence" },
-  { id: "pulse-points", label: "Pulsing data points" },
-  { id: "ring-fill", label: "Percentage ring fill" },
-  { id: "cycle-rotate", label: "Rotating cycle arc" },
-  { id: "connectors-draw", label: "Self-drawing connectors" },
-  { id: "step-cards", label: "Sequential step-card reveal" },
-  { id: "timeline-spine", label: "Timeline spine draw" },
-  { id: "cascade-build", label: "Cascade hierarchy build" },
-  { id: "arrow-flow", label: "Flowing chevrons" },
-  { id: "region-glow", label: "Region glow" },
-  { id: "route-draw", label: "Route draw" },
-  { id: "locator-pulse", label: "Locator pin pulse" },
-  { id: "parallax-drift", label: "2.5D parallax drift" },
-  { id: "cinemagraph", label: "Cinemagraph" },
-  { id: "grid-morph", label: "Grid morph" },
-  { id: "light-sweep", label: "Light sweep" },
-  { id: "float-bob", label: "Floating hero" },
-  { id: "breathing-glow", label: "Breathing glow" },
-  { id: "particles-drift", label: "Particle drift" },
-  { id: "cloud-drift", label: "Cloud shadow drift" },
-  { id: "water-ripple", label: "Water ripple" },
-  { id: "flag-wave", label: "Flag wave" },
-  { id: "steam-rise", label: "Steam and smoke" },
-  { id: "crowd-sway", label: "Crowd sway" },
-  { id: "traffic-flow", label: "Traffic flow" },
-  { id: "energy-pulse", label: "Energy pulse" },
-  { id: "weather-fall", label: "Rain and snow" },
-  { id: "day-night-shift", label: "Day-night light cycle" },
-  { id: "hologram-scan", label: "Hologram scanline" },
-  { id: "shimmer-detail", label: "Detail shimmer" },
-  { id: "archival-flicker", label: "Archival flicker" },
-  { id: "dust-motes", label: "Dust motes" },
-  { id: "ember-drift", label: "Ember drift" },
-  { id: "haze-drift", label: "Haze layers" },
-  { id: "light-rays", label: "Light rays" },
-  { id: "quote-reveal", label: "Quote word reveal" },
-  { id: "underline-sweep", label: "Underline sweep" },
-  { id: "headline-sheen", label: "Headline sheen" },
-];
-
-interface InfographicFile {
-  png: string;
-  loop_prompt: string;
-  filename?: string;
-  loop_filename?: string;
-  rel_png?: string;
-  rel_loop_prompt?: string;
-  motion?: {
-    id: string;
-    label: string;
-    kinds?: string[];
-    pick_source?: string;
-  };
+// ── INFOGRAPHICS ([inf]…[inf/] 4-prompt pack) — Somatic a136e68/96c495d port
+// (2026-12-16). Dropdowns load from GET /api/newsroom/infographic/catalog.
+interface InfCatalogStyle {
+  id: string;
+  label: string;
+  tone: "serious" | "not-so-serious";
+  sub_tier: "serious" | "editorial-expressive" | "playful";
+  cluster: string;
+  bg_tone: "dark" | "light";
+  moods: string[];
 }
 
-interface InfographicResult {
-  slug: string;
-  dir: string;
-  blocks: number;
-  style?: {
+interface InfCatalogMotion {
+  id: string;
+  label: string;
+  tone: "serious" | "not-so-serious";
+  sub_tier: "serious" | "editorial-expressive" | "playful";
+  cluster: string;
+  kinds: string[];
+  moods: string[];
+}
+
+interface InfographicMotionMeta {
+  id: string;
+  label: string;
+  tone?: string;
+  sub_tier?: string;
+  kinds?: string[];
+  pick_source?: string;
+}
+
+interface InfographicFile {
+  index?: number;
+  label?: string;
+  serious_still_prompt?: string;
+  lighter_still_prompt?: string;
+  serious_motion_prompt?: string;
+  lighter_motion_prompt?: string;
+  serious_motion?: InfographicMotionMeta;
+  lighter_motion?: InfographicMotionMeta;
+  image_prompt?: string;
+  loop_prompt_text?: string;
+  motion?: InfographicMotionMeta;
+  runtime?: InfographicRuntime;
+}
+
+interface InfographicRuntime {
+  seconds: string | null;
+  frames: number | null;
+  fps: number;
+  source: "default" | "explicit";
+  marker: string;
+  error: string | null;
+}
+
+interface ThreejsPromptResult {
+  block: number;
+  look: "serious" | "lighter";
+  filename: string;
+  content: string;
+  runtime: InfographicRuntime;
+  content_kind: string;
+  style: { id: string; label: string; source: string };
+  motion: { id: string; label: string; source: string; validated: boolean };
+  notes: string[];
+}
+
+interface InfographicMd {
+  path: string;
+  filename: string;
+  rel_path: string;
+  content: string;
+}
+
+interface InfographicLook {
+  style: {
     id: string;
     label: string;
-    preset?: string;
+    tone?: string;
+    sub_tier?: string;
+    cluster?: string;
+    bg_tone?: string;
     matched_moods?: string[];
-    mood_source?: string;
-    jev_model?: string | null;
     pick_source?: string;
   };
-  palette?: {
+  palette: {
     id: string;
     name: string;
     tone?: string;
@@ -182,8 +171,21 @@ interface InfographicResult {
     bg?: string[];
     pick_source?: string;
   };
+}
+
+interface InfographicResult {
+  runtimes?: InfographicRuntime[];
+  slug: string;
+  dir: string;
+  blocks: number;
+  style?: InfographicLook["style"] & { mood_source?: string; jev_model?: string | null };
+  palette?: InfographicLook["palette"];
+  looks?: {
+    serious: InfographicLook;
+    lighter: InfographicLook;
+  };
+  md?: InfographicMd;
   files: InfographicFile[];
-  notebook_deleted: boolean;
   errors: string[];
   warnings: string[];
 }
@@ -834,10 +836,39 @@ export default function NewsroomPanel({ module: _module }: { module: ModuleConfi
   const [copiedQueuePrompt, setCopiedQueuePrompt] = useState(false);
   const [infStyle, setInfStyle] = useState("auto");
   const [infMotion, setInfMotion] = useState("auto");
-  const [copiedLoop, setCopiedLoop] = useState<number | null>(null);
+  const [infCatalog, setInfCatalog] = useState<{ styles: InfCatalogStyle[]; motions: InfCatalogMotion[] }>({
+    styles: [],
+    motions: [],
+  });
+  const [copiedPromptKey, setCopiedPromptKey] = useState<string | null>(null);
+  const [copiedInfMd, setCopiedInfMd] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/newsroom/infographic/catalog")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && Array.isArray(data.styles) && Array.isArray(data.motions)) {
+          setInfCatalog({ styles: data.styles, motions: data.motions });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [infGenerating, setInfGenerating] = useState(false);
   const [infResult, setInfResult] = useState<InfographicResult | null>(null);
   const [copiedInfPath, setCopiedInfPath] = useState(false);
+  // 🧊 Three.js prompts (on demand, per block, no model) — ported from Somatic.
+  // Built from infSourceText (the text the result came from) so block
+  // numbering can't drift if the Script box is edited afterwards.
+  const [infSourceText, setInfSourceText] = useState("");
+  const [tjsLook, setTjsLook] = useState<Record<number, "serious" | "lighter">>({});
+  const [tjsResult, setTjsResult] = useState<Record<number, ThreejsPromptResult>>({});
+  const [tjsError, setTjsError] = useState<Record<number, string>>({});
+  const [tjsBusy, setTjsBusy] = useState<number | null>(null);
+  const [tjsCopied, setTjsCopied] = useState<number | null>(null);
+  const [tjsCustomMotion, setTjsCustomMotion] = useState("");
 
   // RADIO Document Generator state
   const now = new Date();
@@ -2332,7 +2363,7 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
     }
   };
 
-  // 🎨 INFOGRAPHICS — generate TV-safe motion infographic PNGs + loop prompts via NotebookLM CLI
+  // 🎨 INFOGRAPHICS — 4-prompt pack per [inf] block (still + motion, Serious + Lighter); no images
   const generateInfographics = async () => {
     if (!sendText.trim()) return;
     setInfGenerating(true);
@@ -2350,12 +2381,61 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
       } else {
         const d = await res.json();
         setInfResult(d);
+        setInfSourceText(sendText);
+        setTjsResult({});
+        setTjsError({});
       }
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setInfGenerating(false);
     }
+  };
+
+  // 🧊 THREE.JS — deterministic production prompt for one block/look. Style is
+  // always Auto here: the style/motion dropdowns use the legacy 16/40 catalog,
+  // the Three.js prompt uses Somatic's 60/60 catalog (tone-seeded random).
+  const buildThreejsPrompt = async (idx: number) => {
+    setTjsBusy(idx);
+    setTjsError((m) => {
+      const n = { ...m };
+      delete n[idx];
+      return n;
+    });
+    try {
+      const res = await fetch("/api/newsroom/infographic/threejs", {
+        method: "POST",
+        headers: CT,
+        body: JSON.stringify({
+          text: infSourceText,
+          block: idx + 1,
+          look: tjsLook[idx] || "serious",
+          style: "auto",
+          motion: tjsCustomMotion.trim() || "auto",
+        }),
+      });
+      const d = await res.json().catch(() => ({ detail: res.statusText }));
+      if (!res.ok) {
+        setTjsError((m) => ({ ...m, [idx]: typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail) }));
+      } else {
+        setTjsResult((m) => ({ ...m, [idx]: d as ThreejsPromptResult }));
+      }
+    } catch (e: unknown) {
+      setTjsError((m) => ({ ...m, [idx]: e instanceof Error ? e.message : String(e) }));
+    } finally {
+      setTjsBusy(null);
+    }
+  };
+
+  const downloadMd = (filename: string, content: string) => {
+    const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -2571,37 +2651,71 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
                       <div className="lane__row items-center gap-1">
                         <select
                           className="btn btn--compact"
-                          style={{ background: "var(--color-void)", color: "var(--color-phosphor)", padding: "2px 4px", fontSize: 11 }}
+                          style={{ background: "var(--color-void)", color: "var(--color-phosphor)", padding: "2px 4px", fontSize: 11, maxWidth: 195 }}
                           value={infStyle}
                           onChange={(e) => setInfStyle(e.target.value)}
                           disabled={infGenerating}
-                          title="Auto = one random style drawn from the article's mood pool, shared by all blocks. Pick a style to force it."
+                          title="Auto = emits both Serious + Lighter mood-matched styles per article. Pick any style to force its lane while keeping its companion auto-picked."
                         >
-                          {INF_STYLE_OPTIONS.map((opt) => (
-                            <option key={opt.id} value={opt.id}>
-                              {opt.label}
-                            </option>
-                          ))}
+                          <option value="auto">Auto (Serious + Lighter)</option>
+                          <optgroup label="Serious (36)">
+                            {infCatalog.styles.filter((s) => s.sub_tier === "serious").map((opt) => (
+                              <option key={opt.id} value={opt.id}>
+                                {opt.label} ({opt.bg_tone})
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Lighter · Editorial-Expressive (14)">
+                            {infCatalog.styles.filter((s) => s.sub_tier === "editorial-expressive").map((opt) => (
+                              <option key={opt.id} value={opt.id}>
+                                {opt.label} ({opt.bg_tone})
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Lighter · Playful / Culture·Soft·Sport (10)">
+                            {infCatalog.styles.filter((s) => s.sub_tier === "playful").map((opt) => (
+                              <option key={opt.id} value={opt.id}>
+                                {opt.label} ({opt.bg_tone})
+                              </option>
+                            ))}
+                          </optgroup>
                         </select>
                         <select
                           className="btn btn--compact"
-                          style={{ background: "var(--color-void)", color: "var(--color-signal)", padding: "2px 4px", fontSize: 11 }}
+                          style={{ background: "var(--color-void)", color: "var(--color-signal)", padding: "2px 4px", fontSize: 11, maxWidth: 195 }}
                           value={infMotion}
                           onChange={(e) => setInfMotion(e.target.value)}
                           disabled={infGenerating}
-                          title="Motion style for the Flow loop prompts. Auto = picked per block from its content type (stat / process / map / photo / typography) and mood."
+                          title="Gemini web app single-image loop motion. Auto = emits both Serious + Lighter motions per block by content kind and mood."
                         >
-                          {INF_MOTION_OPTIONS.map((opt) => (
-                            <option key={opt.id} value={opt.id}>
-                              {opt.label}
-                            </option>
-                          ))}
+                          <option value="auto">Auto Motion (Serious + Lighter)</option>
+                          <optgroup label="Serious Motion (36)">
+                            {infCatalog.motions.filter((m) => m.sub_tier === "serious").map((opt) => (
+                              <option key={opt.id} value={opt.id}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Lighter · Editorial-Expressive (14)">
+                            {infCatalog.motions.filter((m) => m.sub_tier === "editorial-expressive").map((opt) => (
+                              <option key={opt.id} value={opt.id}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label="Lighter · Playful / Culture·Soft·Sport (10)">
+                            {infCatalog.motions.filter((m) => m.sub_tier === "playful").map((opt) => (
+                              <option key={opt.id} value={opt.id}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </optgroup>
                         </select>
                         <button
                           className="btn btn--hazard"
                           onClick={() => void generateInfographics()}
                           disabled={infGenerating || !sendText.trim()}
-                          title="Generate TV-safe motion infographic PNGs and loop prompts for [inf]...[inf/] blocks"
+                          title="Build the 4-prompt pack (Serious/Lighter Still + Serious/Lighter Motion) for every [inf]...[inf/] block — no images are generated"
                         >
                           {infGenerating ? "GENERATING…" : "🎨 INFOGRAPHICS"}
                         </button>
@@ -2881,39 +2995,87 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
                     <div className="flex min-h-0 flex-col gap-2 border border-edge p-2" style={{ background: "var(--color-void)" }}>
                       <div className="flex items-center gap-2">
                         <span className="label">
-                          Infographics{infGenerating ? " — generating via NotebookLM…" : ""}
+                          Infographics{infGenerating ? " — writing prompt pack (.md)…" : ""}
                         </span>
-                        {infResult?.style && (
+                        {infResult?.looks ? (
                           <span
                             className="label"
                             style={{ color: "var(--color-muted)" }}
-                            title={`Preset: ${infResult.style.preset || "?"} · source: ${infResult.style.pick_source || "mood"}${infResult.palette?.bg ? ` · bg ${infResult.palette.bg.join(" → ")}` : ""}`}
+                            title={`Serious: ${infResult.looks.serious.style.id} (${infResult.looks.serious.palette.name}) · Lighter: ${infResult.looks.lighter.style.id} (${infResult.looks.lighter.palette.name})`}
+                          >
+                            🎨 Serious: {infResult.looks.serious.style.label} · {infResult.looks.serious.palette.name}
+                            {"  |  "}
+                            Lighter: {infResult.looks.lighter.style.label} · {infResult.looks.lighter.palette.name}
+                            {infResult.looks.serious.style.matched_moods && infResult.looks.serious.style.matched_moods.length > 0
+                              ? ` · [${infResult.looks.serious.style.matched_moods.join(" / ")}]`
+                              : ""}
+                            {infResult.style?.mood_source === "jev"
+                              ? ` · 🧠 ${infResult.style.jev_model || "jev"}`
+                              : infResult.style?.mood_source === "regex" ? " · regex" : ""}
+                          </span>
+                        ) : infResult?.style && (
+                          <span
+                            className="label"
+                            style={{ color: "var(--color-muted)" }}
+                            title={`Source: ${infResult.style.pick_source || "mood"}${infResult.palette?.bg ? ` · bg ${infResult.palette.bg.join(" → ")}` : ""}`}
                           >
                             🎨 {infResult.style.label}
                             {infResult.palette ? ` · ${infResult.palette.name}` : ""}
                             {infResult.style.matched_moods && infResult.style.matched_moods.length > 0
                               ? ` · ${infResult.style.matched_moods.join(" / ")}`
                               : ""}
-                            {infResult.style.mood_source === "jev"
-                              ? ` · 🧠 ${infResult.style.jev_model || "jev"}`
-                              : infResult.style.mood_source === "regex" ? " · regex" : ""}
                           </span>
                         )}
-                        {infResult?.dir && (
-                          <button
-                            className="btn btn--compact ml-auto"
-                            style={{ padding: "2px 8px", fontSize: 11 }}
-                            onClick={() => {
-                              void navigator.clipboard.writeText(infResult.dir);
-                              setCopiedInfPath(true);
-                              setTimeout(() => setCopiedInfPath(false), 2000);
-                            }}
-                            title="Copy output folder path"
-                          >
-                            {copiedInfPath ? "COPIED ✓" : "📁 copy path"}
-                          </button>
-                        )}
+                        <div className="ml-auto flex items-center gap-1">
+                          {infResult?.md?.content && (
+                            <button
+                              className="btn btn--compact btn--signal"
+                              style={{ padding: "2px 8px", fontSize: 11 }}
+                              onClick={() => {
+                                if (!infResult.md?.content) return;
+                                void navigator.clipboard.writeText(infResult.md.content);
+                                setCopiedInfMd(true);
+                                setTimeout(() => setCopiedInfMd(false), 2000);
+                              }}
+                              title="Copy the full Markdown dual-option prompt pack (4 prompts per block)"
+                            >
+                              {copiedInfMd ? "COPIED ✓" : "📋 copy .md"}
+                            </button>
+                          )}
+                          {infResult?.md?.rel_path && (
+                            <a
+                              className="btn btn--compact"
+                              style={{ padding: "2px 8px", fontSize: 11, textDecoration: "none" }}
+                              href={`/api/newsroom/infographic/file?f=${encodeURIComponent(infResult.md.rel_path)}`}
+                              download={infResult.md.filename}
+                              title={`Download ${infResult.md.filename}`}
+                            >
+                              ⬇ .md
+                            </a>
+                          )}
+                          {infResult?.dir && (
+                            <button
+                              className="btn btn--compact"
+                              style={{ padding: "2px 8px", fontSize: 11 }}
+                              onClick={() => {
+                                void navigator.clipboard.writeText(infResult.md?.path || infResult.dir);
+                                setCopiedInfPath(true);
+                                setTimeout(() => setCopiedInfPath(false), 2000);
+                              }}
+                              title="Copy saved .md file path"
+                            >
+                              {copiedInfPath ? "COPIED ✓" : "📁 copy path"}
+                            </button>
+                          )}
+                        </div>
                       </div>
+
+                      {infResult?.md?.filename && (
+                        <div className="flex items-center gap-2 mono text-xs" style={{ color: "var(--color-phosphor)" }}>
+                          <span>📝 {infResult.md.filename}</span>
+                          <span style={{ color: "var(--color-signal)" }}>✓ saved</span>
+                        </div>
+                      )}
 
                       {infResult?.warnings && infResult.warnings.length > 0 && (
                         <div className="flex flex-col gap-0.5 text-xs mono" style={{ color: "var(--color-hazard)" }}>
@@ -2933,60 +3095,181 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
                       {infResult?.files && infResult.files.length > 0 && (
                         <div className="flex flex-wrap gap-2 pt-1">
                           {infResult.files.map((f, idx) => {
-                            const rel = f.rel_png || (infResult.slug ? `${infResult.slug}/${f.filename || `inf${idx + 1}.png`}` : f.png);
+                            const copyPrompt = (key: string, text?: string) => {
+                              if (!text) return;
+                              void navigator.clipboard.writeText(text);
+                              setCopiedPromptKey(key);
+                              setTimeout(() => setCopiedPromptKey((cur) => (cur === key ? null : cur)), 1500);
+                            };
+                            const sStill = f.serious_still_prompt || f.image_prompt;
+                            const lStill = f.lighter_still_prompt;
+                            const sMot = f.serious_motion_prompt || f.loop_prompt_text;
+                            const lMot = f.lighter_motion_prompt;
                             return (
                               <div
                                 key={idx}
-                                className="flex flex-col items-center gap-1 border border-edge p-1"
-                                style={{ background: "#0b0f14", maxWidth: 220 }}
+                                className="flex flex-col gap-1.5 border border-edge p-2"
+                                style={{ background: "#0b0f14", minWidth: 270, maxWidth: 360 }}
                               >
-                                <img
-                                  src={`/api/newsroom/infographic/file?f=${encodeURIComponent(rel)}`}
-                                  alt={`Infographic ${idx + 1}`}
-                                  style={{ width: 200, height: "auto", aspectRatio: "16/9", objectFit: "cover", display: "block" }}
-                                  onError={(e) => {
-                                    (e.target as HTMLElement).style.display = "none";
-                                  }}
-                                />
-                                <div className="flex w-full items-center justify-between mono text-xs px-1">
-                                  <span className="truncate" style={{ color: "var(--color-phosphor)", maxWidth: 160 }} title={f.filename || `inf${idx + 1}.png`}>
-                                    {f.filename || `inf${idx + 1}.png`}
+                                <div className="flex w-full items-center justify-between mono text-xs">
+                                  <span className="truncate" style={{ color: "var(--color-phosphor)" }} title={f.label || `Block ${idx + 1}`}>
+                                    {f.label || `Block ${idx + 1}`}
                                   </span>
-                                  <span style={{ color: "var(--color-signal)" }}>✓</span>
+                                  <span style={{ color: "var(--color-signal)" }}>✓ 4 prompts</span>
                                 </div>
-                                {f.motion && (
-                                  <div className="flex w-full items-center justify-between mono px-1" style={{ fontSize: 9 }}>
-                                    <span
-                                      className="truncate"
-                                      style={{ color: "var(--color-signal)", opacity: 0.85, maxWidth: 150 }}
-                                      title={`Motion: ${f.motion.id} (${f.motion.pick_source}) — recommended animation style for this block`}
-                                    >
-                                      🎬 {f.motion.label}
-                                    </span>
-                                    <button
-                                      className="btn btn--compact"
-                                      style={{ padding: "0 4px", fontSize: 9 }}
-                                      onClick={async () => {
-                                        if (!f.rel_loop_prompt) return;
-                                        try {
-                                          const r = await fetch(`/api/newsroom/infographic/file?f=${encodeURIComponent(f.rel_loop_prompt)}`);
-                                          const txt = await r.text();
-                                          await navigator.clipboard.writeText(txt);
-                                          setCopiedLoop(idx);
-                                          setTimeout(() => setCopiedLoop(null), 1500);
-                                        } catch {
-                                          /* fetch or clipboard denied — leave button state */
-                                        }
-                                      }}
-                                      title="Copy the Flow loop prompt (Frames-to-Video, first = last frame)"
-                                    >
-                                      {copiedLoop === idx ? "✓ copied" : "📋 loop"}
-                                    </button>
+                                {(f.serious_motion || f.lighter_motion) && (
+                                  <div className="flex flex-col gap-0.5 mono" style={{ fontSize: 10, color: "var(--color-signal)", opacity: 0.88 }}>
+                                    {f.serious_motion && (
+                                      <span className="truncate" title={`Serious Motion: ${f.serious_motion.id} (${f.serious_motion.pick_source})`}>
+                                        🎬 Serious: {f.serious_motion.label}
+                                      </span>
+                                    )}
+                                    {f.lighter_motion && (
+                                      <span className="truncate" style={{ color: "var(--color-phosphor-dim)" }} title={`Lighter Motion: ${f.lighter_motion.id} (${f.lighter_motion.sub_tier}, ${f.lighter_motion.pick_source})`}>
+                                        ✨ Lighter: {f.lighter_motion.label}
+                                      </span>
+                                    )}
                                   </div>
                                 )}
+                                <div className="grid grid-cols-2 gap-1 pt-0.5">
+                                  {sStill && (
+                                    <button
+                                      className="btn btn--compact"
+                                      style={{ padding: "2px 6px", fontSize: 10 }}
+                                      onClick={() => copyPrompt(`${idx}-ss`, sStill)}
+                                      title="Copy Serious 16:9 still infographic prompt"
+                                    >
+                                      {copiedPromptKey === `${idx}-ss` ? "✓ copied" : "📋 Serious Still"}
+                                    </button>
+                                  )}
+                                  {lStill && (
+                                    <button
+                                      className="btn btn--compact"
+                                      style={{ padding: "2px 6px", fontSize: 10 }}
+                                      onClick={() => copyPrompt(`${idx}-ls`, lStill)}
+                                      title="Copy Lighter 16:9 still infographic prompt"
+                                    >
+                                      {copiedPromptKey === `${idx}-ls` ? "✓ copied" : "📋 Lighter Still"}
+                                    </button>
+                                  )}
+                                  {sMot && (
+                                    <button
+                                      className="btn btn--compact"
+                                      style={{ padding: "2px 6px", fontSize: 10 }}
+                                      onClick={() => copyPrompt(`${idx}-sm`, sMot)}
+                                      title={`Copy Serious Gemini web app loop motion prompt (${f.serious_motion?.label || ""})`}
+                                    >
+                                      {copiedPromptKey === `${idx}-sm` ? "✓ copied" : "🎬 Serious Motion"}
+                                    </button>
+                                  )}
+                                  {lMot && (
+                                    <button
+                                      className="btn btn--compact"
+                                      style={{ padding: "2px 6px", fontSize: 10 }}
+                                      onClick={() => copyPrompt(`${idx}-lm`, lMot)}
+                                      title={`Copy Lighter Gemini web app loop motion prompt (${f.lighter_motion?.label || ""})`}
+                                    >
+                                      {copiedPromptKey === `${idx}-lm` ? "✓ copied" : "🎬 Lighter Motion"}
+                                    </button>
+                                  )}
+                                </div>
                               </div>
                             );
                           })}
+                        </div>
+                      )}
+                      {infResult?.runtimes && infResult.runtimes.length > 0 && (
+                        <div className="flex flex-col gap-1 pt-1" style={{ borderTop: "1px solid var(--color-edge)" }}>
+                          <div className="flex items-center gap-1 mono" style={{ fontSize: 10 }}>
+                            <span style={{ color: "var(--color-phosphor)" }}>🧊 Three.js prompts</span>
+                            <span style={{ color: "var(--color-muted)" }} title="Deterministic prompt — no model call">· NO MODEL · paste into T3 Code / any IDE</span>
+                          </div>
+                          <div className="flex items-center gap-1 mono" style={{ fontSize: 10 }}>
+                            <span style={{ color: "var(--color-muted)" }}>custom motion (optional, unvalidated):</span>
+                            <input
+                              className="btn btn--compact"
+                              style={{ background: "var(--color-void)", padding: "1px 4px", fontSize: 10, minWidth: 260, textAlign: "left" }}
+                              maxLength={300}
+                              value={tjsCustomMotion}
+                              onChange={(e) => setTjsCustomMotion(e.target.value)}
+                              placeholder="blank = seeded Auto from the 60-motion catalog"
+                              title="Labelled CUSTOM/UNVALIDATED in the prompt; can't override the timing/safety contract."
+                            />
+                          </div>
+                          {infResult.runtimes.map((rt, idx) => (
+                            <div key={idx} className="flex flex-col gap-0.5">
+                              <div className="flex items-center gap-1 mono" style={{ fontSize: 10 }}>
+                                <span>block {idx + 1}</span>
+                                {rt.error ? (
+                                  <span style={{ color: "#ef4444" }} title={rt.error}>✕ invalid runtime {rt.marker}</span>
+                                ) : (
+                                  <span style={{ color: "var(--color-muted)" }} title={`marker ${rt.marker}`}>
+                                    {rt.seconds}s · {rt.frames}f @{rt.fps}{rt.source === "default" ? " (default)" : ""}
+                                  </span>
+                                )}
+                                <select
+                                  className="btn btn--compact"
+                                  style={{ background: "var(--color-void)", padding: "1px 4px", fontSize: 10 }}
+                                  value={tjsLook[idx] || "serious"}
+                                  onChange={(e) => setTjsLook((m) => ({ ...m, [idx]: e.target.value as "serious" | "lighter" }))}
+                                  title="One look per Three.js prompt"
+                                >
+                                  <option value="serious">Serious</option>
+                                  <option value="lighter">Lighter</option>
+                                </select>
+                                <button
+                                  className="btn btn--compact"
+                                  style={{ padding: "2px 6px", fontSize: 10 }}
+                                  onClick={() => void buildThreejsPrompt(idx)}
+                                  disabled={tjsBusy !== null || !!rt.error || !infSourceText}
+                                  title={rt.error ? `Blocked: ${rt.error}` : "Build a self-contained Three.js production prompt for this block"}
+                                >
+                                  {tjsBusy === idx ? "…" : "build prompt"}
+                                </button>
+                                {tjsResult[idx] && (
+                                  <>
+                                    <button
+                                      className="btn btn--compact"
+                                      style={{ padding: "2px 6px", fontSize: 10 }}
+                                      onClick={() => {
+                                        void navigator.clipboard.writeText(tjsResult[idx].content);
+                                        setTjsCopied(idx);
+                                        setTimeout(() => setTjsCopied(null), 1500);
+                                      }}
+                                      title={`Copy ${tjsResult[idx].filename}`}
+                                    >
+                                      {tjsCopied === idx ? "✓ copied" : "📋 copy"}
+                                    </button>
+                                    <button
+                                      className="btn btn--compact"
+                                      style={{ padding: "2px 6px", fontSize: 10 }}
+                                      onClick={() => downloadMd(tjsResult[idx].filename, tjsResult[idx].content)}
+                                      title={`Download ${tjsResult[idx].filename}`}
+                                    >
+                                      ⬇ .md
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                              {tjsResult[idx] && (
+                                <div
+                                  className="mono truncate"
+                                  style={{ fontSize: 10, color: "var(--color-muted)" }}
+                                  title={[
+                                    `style ${tjsResult[idx].style.id} (${tjsResult[idx].style.source})`,
+                                    `motion ${tjsResult[idx].motion.id} (${tjsResult[idx].motion.source}${tjsResult[idx].motion.validated ? "" : ", UNVALIDATED"})`,
+                                    ...tjsResult[idx].notes,
+                                  ].join("\n")}
+                                >
+                                  {tjsResult[idx].look} · {tjsResult[idx].style.label} · {tjsResult[idx].motion.label}
+                                  {tjsResult[idx].motion.validated ? "" : " ⚠ unvalidated"}
+                                </div>
+                              )}
+                              {tjsError[idx] && (
+                                <div className="mono" style={{ fontSize: 10, color: "#ef4444" }}>✕ {tjsError[idx]}</div>
+                              )}
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>

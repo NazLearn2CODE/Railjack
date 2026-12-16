@@ -1,0 +1,1986 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "generator_model": "glm-5.3",
+  "target": "gemini-web-single-image-loop",
+  "counts": {
+    "total": 60,
+    "serious": 36,
+    "not_so_serious": 24,
+    "editorial_expressive": 14,
+    "playful": 10
+  },
+  "motions": [
+    {
+      "id": "precision-bar-sweep",
+      "label": "Precision Bar Sweep",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Precision Data & Chart Choreography",
+      "kinds": [
+        "stat"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "science",
+        "general"
+      ],
+      "best_for": "Bar charts, budget breakdowns, sector comparisons, and quarterly figures.",
+      "sources": [
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "Precision stagger cadence and power3.out deceleration curves"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Broadcast-clean bar-series reveal and value-label synchronization"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 bar-chart infographic inside the Gemini web app. Open on the exact uploaded still frame with every bar at full printed height and every value label fully legible; hold this clean rest state for six frames. Lock the camera as a fixed tripod: zero zoom, pan, tilt, or drift; the outer layout grid, background, title block, and the bottom 2% strip remain 100% frozen for the entire cycle. Begin the primary beat: a sequential staggered luminance-and-thickness sweep travels left-to-right across the existing bar series, each bar receiving a brief subtle brighten-and-settle pulse with a decelerating power3.out ease, stagger intervals set to 12% of total duration so the wavefront reads as deliberate, broadcast-precise cadence rather than chaotic shimmer. Each pulse briefly lifts the bar's existing fill emphasis by roughly 8% of its own tone, then eases back — never altering bar geometry, printed numbers, or axis labels, which stay rock-steady and never re-render. After the sweep completes, execute a crisp readable hold: all bars rest at their exact printed heights with a gentle unified harmonic sine shimmer no brighter than 3% amplitude for eight frames, letting viewers absorb the figures. Then perform the symmetrical return: the staggered wave reverses right-to-left with mirrored power3.out deceleration, each pulse collapsing cleanly so the sequence reads as a smooth retraction back to the pristine full-height frame. Conclude with four stationary frames restoring the exact opening pose, positions, brightness, opacity, phase, and layout, guaranteeing the first frame and last frame are identical for a seamless loop. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos, no bottom 2% strip movement, no abrupt seam jump. Keep all motion strictly within existing artwork accents."
+    },
+    {
+      "id": "tabular-odometer-lock",
+      "label": "Tabular Odometer Lock",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Precision Data & Chart Choreography",
+      "kinds": [
+        "stat",
+        "type"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "tech",
+        "general"
+      ],
+      "best_for": "Hero economic stats, currency rates, vote totals, and headline percentages.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Controlled emphasis beats and readable hold durations for numeric data"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Precision numeric-card focus timing without altering printed figures"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 KPI infographic inside the Gemini web app. Open on the exact uploaded still frame with every printed numeral fully legible and static; hold this rest state for six frames. Lock the camera as a rigid tripod: zero zoom, pan, tilt, or drift; the layout grid, surrounding typography, background, and bottom 2% strip remain 100% frozen throughout. The primary beat is a mechanical split-flap-style emphasis cycle: a subtle luminous highlight band sweeps across each printed KPI numeral cluster in a controlled stepped frame rhythm — advancing one row or card every 10% of total duration with a critically-damped spring snap into place, evoking odometer precision without moving or altering any printed digit. Each numeral receives a brief accent underline pulse: a short existing-highlight stroke beneath the figures brightens by roughly 10% for six frames, then eases out with a clean decelerating ease-out over four frames. This is readable emphasis only — no counter ticking, no number substitution, no re-rendering of glyphs, and the printed figures stay rock-steady at all times. Insert a crisp readable hold: all numerals rest at their exact printed values with a barely perceptible 2% harmonic sine sheen so figures remain broadcast-legible. The symmetrical return reverses the sweep in mirrored order — the underline pulses retract and the luminous band settles back to the opening brightness — executed with the same stepped cadence so the sequence feels mechanically balanced. Close with four stationary frames restoring the exact opening pose, brightness, opacity, phase, and layout, guaranteeing first and last frames are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos, no bottom 2% strip movement, no abrupt seam jump. Stay strictly within existing artwork highlights."
+    },
+    {
+      "id": "sparkline-trace-return",
+      "label": "Sparkline Trace Return",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Precision Data & Chart Choreography",
+      "kinds": [
+        "stat"
+      ],
+      "moods": [
+        "business",
+        "science",
+        "tech",
+        "general"
+      ],
+      "best_for": "Time-series trends, inflation curves, climate trajectories, and market indices.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Path-length stroke interpolation and endpoint marker pacing"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Smooth motion-path traversal with controlled ease-in-out return"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 trend-line infographic inside the Gemini web app. Open on the exact uploaded still frame with every curve fully printed and every endpoint marker visible; hold this rest state for six frames. Lock the camera as a fixed tripod: zero zoom, pan, tilt, or drift; the chart frame, axes, gridlines, labels, background, and bottom 2% strip remain 100% frozen for the whole cycle. Primary beat: a single luminous tracer bead emerges at the chart origin, then glides along each existing trend-line curve using path-length interpolation — the bead's own glow briefly illuminating only the stroke segment it currently traverses, like a soft existing-accent highlight moving along the drawn path. Pace the traversal with a smooth ease-in-out over 55% of total duration, accelerating gently through mid-curve and decelerating as it approaches each peak. Upon reaching the endpoint, the bead pauses for a crisp readable hold of eight frames, gently flaring the endpoint data marker's existing emphasis by roughly 12% so the final value reads clearly — never shifting the marker, its label, or any axis figure, which stay rock-steady and never re-render. Secondary micro-motion: a faint trailing luminance tail behind the bead fades within 15% of path distance, staying strictly within the printed stroke. The symmetrical return: the bead retraces the curve back to origin with a mirrored ease-in-out, its glow and the marker flare smoothly decaying to zero, leaving the artwork pristine. Close with four stationary frames restoring the exact opening pose, brightness, opacity, phase, and layout, guaranteeing identical first and last frames for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "radial-gauge-calibrator",
+      "label": "Radial Gauge Calibrator",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Precision Data & Chart Choreography",
+      "kinds": [
+        "stat"
+      ],
+      "moods": [
+        "science",
+        "business",
+        "tech",
+        "sport"
+      ],
+      "best_for": "Target completion dials, renewable shares, approval ratings, and donut/ring charts.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Arc-sweep easing discipline and zero-overshoot radial settling"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "stars": 67911,
+          "influence": "Gauge needle/arc synchronization and tick-mark illumination"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 radial gauge or donut-chart infographic inside the Gemini web app. Open on the exact uploaded still frame with every arc at its printed angle, every tick and label fully legible; hold this rest state for six frames. Lock the camera as a rigid tripod: zero zoom, pan, tilt, or drift; the dial housing, tick marks, center label, background, and bottom 2% strip remain 100% frozen for the entire cycle. Primary beat: a calibrated angular breathing sweep — a subtle luminance glint travels around each arc's printed circumference, sweeping from the arc's base angle to its final printed angle and back, with a critically-damped, zero-overshoot radial settling so the glint never passes beyond the arc's true end. Time the sweep over 50% of total duration with a decelerating ease-out so the glint arrives softly at the terminal angle. At each arc's endpoint, execute a crisp readable hold: the terminal segment's existing highlight brightens by roughly 10% for eight frames, synchronized with a brief illumination pass across the nearest tick marks — flickering them gently at no more than 4% amplitude, like a calibrator confirming each reading. Every printed percentage, label, and figure remains rock-steady, never morphing, never re-rendering. Secondary micro-motion: a faint specular glint, no wider than 3% of the ring radius, orbits once around the circumference during the hold, staying strictly within the drawn arc. Symmetrical return: the glint retraces the sweep in mirrored decelerating order, all illumination decaying smoothly to the opening brightness. Close with four stationary frames restoring the exact starting angle, pose, brightness, opacity, phase, and layout, guaranteeing identical first and last frames for seamless looping. No camera drift, no text or number morphing, no invented elements, no logos, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "matrix-cell-cascade",
+      "label": "Matrix Cell Cascade",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Precision Data & Chart Choreography",
+      "kinds": [
+        "stat"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "science",
+        "general"
+      ],
+      "best_for": "Dot-matrix polls, treemaps, small-multiples grids, and multi-row financial tables.",
+      "sources": [
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "2D grid stagger choreography with smooth wave propagation"
+        },
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Synchronized multi-cell visual emphasis without shifting geometry"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 matrix infographic — dot grid, treemap, or table — inside the Gemini web app. Open on the exact uploaded still frame with every cell, tile, dot, and row fully printed and legible; hold this rest state for six frames. Lock the camera as a static tripod: zero zoom, pan, tilt, or drift; the container frame, headers, column labels, background, and bottom 2% strip remain 100% frozen. Primary beat: an ordered diagonal luminance wave sweeps across the grid one column at a time, propagating top-left to bottom-right. Each cell receives a brief accent pulse of roughly 10% above its own existing tone, staggered so the wavefront advances one column per 8% of total duration, each pulse easing in over two frames and out over four with a decelerating ease-out, so the wave reads as disciplined data choreography, not flicker. Geometry never moves: no dot, tile, or row shifts position, resizes, or re-renders; every printed word and verbatim figure stays rock-steady. Once the wavefront exits the final column, execute a crisp readable hold for eight frames: the grid rests at its printed state with a barely perceptible 2% harmonic sine shimmer across populated cells, keeping data legible. Symmetrical return: the wave recedes in mirrored reverse order, column by column from bottom-right to top-left, each pulse collapsing with the same staggered decelerating cadence until every cell returns to its exact opening tone. Close with four stationary frames restoring the exact opening pose, positions, lighting, level, opacity, phase, and layout, guaranteeing identical first and last frames for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos, no bottom 2% strip movement, no abrupt seam jump. Stay strictly within existing artwork accents."
+    },
+    {
+      "id": "delta-bracket-pulse",
+      "label": "Delta Bracket Pulse",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Precision Data & Chart Choreography",
+      "kinds": [
+        "stat",
+        "process"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Slopegraphs, year-over-year comparisons, policy before/after boards, and scorecards.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Directional eye-guidance choreography and calm analytical hold"
+        },
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Broadcast data-callout emphasis without layout jitter"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 before-and-after comparison infographic inside the Gemini web app. Begin on the exact uploaded still frame with a locked 16:9 static tripod composition: zero camera zoom, pan, tilt, or drift, frozen outer layout grid, and a completely motionless bottom 2% strip. Hold this calm analytical rest for a full beat so viewers register the baseline state. Then run the primary motion: a smooth directional brightness impulse travels from the baseline side across the comparison connectors and delta arrows, arriving at the outcome side, using a decelerating ease-out curve grounded in LottieFiles motion-design-skill directional eye-guidage choreography. Let each connector receive the impulse with a stagger interval of roughly 150 to 250 milliseconds, following iart-ai motion-skills broadcast data-callout emphasis so emphasis lands without any layout jitter. Crisply brighten the existing delta arrowheads and bracket tips only, never re-rendering or morphing any printed word or verbatim figure. Add subtle secondary micro-motion: a faint shimmer confined strictly inside the existing highlight fills of the outcome column, oscillating on a harmonic sine at very low amplitude so all text stays rock-steady. Keep every printed label, number, axis, and background layer 100% locked and pixel-stable; only the connectors, delta arrows, and existing highlight fills animate. After a clean readable hold of about one second at peak emphasis, execute a symmetrical return: reverse the impulse at matching duration and easing so brightness, opacity, phase, and layout restore exactly. Conclude with the identical first-and-last frame contract: the final frame must match the opening frame exactly for seamless looping. Prohibit camera drift, text or number morphing, invented labels, icons, logos, watermarks, bottom 2% strip movement, and any abrupt seam jump."
+    },
+    {
+      "id": "manim-vector-trace",
+      "label": "Manim Vector Trace",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Procedural Flow & System Diagrams",
+      "kinds": [
+        "process",
+        "stat"
+      ],
+      "moods": [
+        "science",
+        "tech",
+        "business",
+        "general"
+      ],
+      "best_for": "Scientific explanations, technical architectures, mathematical models, and policy mechanisms.",
+      "sources": [
+        {
+          "repo": "3b1b/manim",
+          "url": "https://github.com/3b1b/manim",
+          "stars": 97513,
+          "influence": "Signature ShowPassingFlash and crisp mathematical stroke-tracing rhythm"
+        },
+        {
+          "repo": "adithya-s-k/manim_skill",
+          "url": "https://github.com/adithya-s-k/manim_skill",
+          "stars": 1427,
+          "influence": "Explanatory visual pacing and clean analytical focus shifts"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 technical diagram image inside the Gemini web app. Open cleanly on the exact uploaded still frame with a strict camera lock: static 16:9 tripod framing, zero zoom, pan, tilt, or drift, frozen outer grid, and a motionless bottom 2% strip. Rest one beat on the untouched artwork. Primary motion: a luminous stroke-trace glides along the geometric connectors and diagram outlines in crisp analytical sequence, replicating 3b1b manim ShowPassingFlash behavior — a short bright segment travels each path at constant velocity, leaving the ink beneath fully intact and never thickening or re-drawing any line. Order the traces following the diagram's reading logic, left to right or input to output, with adithya-s-k manim_skill explanatory pacing: each trace holds a clean focus beat of 400 to 600 milliseconds before the next path lights, using stepped frame rhythm with sharp onset and decelerating ease-out tail. Secondary micro-motion: a barely perceptible breathing shimmer across the existing equation or figure outlines on a harmonic sine at low amplitude, strictly within existing artwork. Depth discipline: animate only the connector strokes and outline luminance; keep every node glyph, printed label, formula, verbatim number, background plane, and legend 100% locked and rock-steady. After the final path trace completes, hold the fully readable state briefly, then dissolve the luminous trace smoothly with a symmetric ease so all strokes, luminance, opacity, phase, and layout return to exact frame-one ink. Guarantee the identical first-and-last frame contract: the closing frame is pixel-identical to the opening for seamless looping. Never introduce camera drift, text or number morphing, re-rendered glyphs, invented elements, icons, logos, watermarks, bottom 2% strip movement, or an abrupt seam jump."
+    },
+    {
+      "id": "sankey-stream-current",
+      "label": "Sankey Stream Current",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Procedural Flow & System Diagrams",
+      "kinds": [
+        "process",
+        "stat"
+      ],
+      "moods": [
+        "business",
+        "science",
+        "tech",
+        "general"
+      ],
+      "best_for": "Budget flows, energy mixes, trade pipelines, and resource allocation diagrams.",
+      "sources": [
+        {
+          "repo": "motion-canvas/motion-canvas",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "stars": 20843,
+          "influence": "Procedural flow-signal interpolation and seamless phase wrapping"
+        },
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Continuous ribbon-stream flow directionality"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 Sankey flow diagram image inside the Gemini web app. Begin on the exact uploaded still frame under strict camera lock: locked 16:9 static tripod frame, zero zoom, pan, tilt, or drift, frozen outer layout grid, and a fully static bottom 2% strip. Hold a calm opening rest for one beat. Primary motion: subtle translucent current bands glide seamlessly along the existing Sankey flow ribbons, moving from the left source nodes toward the right destination totals, echoing motion-canvas procedural flow-signal interpolation and d3 continuous ribbon-stream directionality. Each band is a soft localized brightening traveling inside a ribbon at constant speed, never widening, bending, or altering the ribbon geometry. Introduce per-ribbon phase offsets so tributaries feed the main streams in a plausible convergent rhythm, with stagger intervals around 200 milliseconds between adjacent ribbons. Keep amplitude low: the artwork's structure must always dominate. Secondary micro-motion: a faint standing shimmer on the existing node totals at the destination side, oscillating on a gentle harmonic sine, strictly within existing shapes. Depth discipline: animate only luminance traveling inside the pre-existing ribbons and node fills; keep every printed figure, node label, ribbon boundary, background, and caption 100% locked and pixel-steady. Wrap each band's phase continuously and periodically so traversal never produces a visible reset pop, and conclude the cycle with a symmetrical fade of all traveling bands so brightness, opacity, phase, and layout restore exactly. Enforce the identical first-and-last frame contract: the final frame is pixel-identical to the opening for seamless looping. Absolutely no camera drift, text or number morphing, invented labels, icons, elements, logos, watermarks, bottom 2% strip movement, or abrupt seam jump."
+    },
+    {
+      "id": "milestone-spine-relay",
+      "label": "Milestone Spine Relay",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Procedural Flow & System Diagrams",
+      "kinds": [
+        "process"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "culture",
+        "general"
+      ],
+      "best_for": "Policy roadmaps, election schedules, project phases, and historical chronologies.",
+      "sources": [
+        {
+          "repo": "motion-canvas/motion-canvas",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "stars": 20843,
+          "influence": "Sequential node-by-node timeline baton choreography"
+        },
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "Timed timeline-label synchronization and clean return-to-rest"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 timeline infographic inside the Gemini web app. Open on the exact uploaded still frame with a strict camera lock: locked 16:9 static tripod composition, zero zoom, pan, tilt, or drift, frozen outer layout grid, and a completely motionless bottom 2% strip. Hold a calm opening rest so the full chronology registers. Primary motion, following motion-canvas sequential node-by-node baton choreography: a clean accent beacon travels along the timeline spine from milestone 1 to the final phase, moving at constant speed between nodes, then dwelling softly on each date node for roughly 500 to 700 milliseconds as a soft spotlight brightens only that node and its existing marker. Use greensock gsap-style timeline-label synchronization: each dwell is a labeled beat with a critically-damped spring onset and decelerating ease-out release, so emphasis arrives firmly without overshoot or layout jitter. Secondary micro-motion: a faint traveling glow just ahead of the beacon along the spine segment currently in transit, strictly within the existing spine artwork, on a low-amplitude harmonic sine. Depth discipline: animate only the beacon luminance, node markers, and existing highlight fills tied to each milestone; keep every printed date, phase title, caption, axis, background, and decorative layer 100% locked and rock-steady. After the final milestone dwell, execute a clean symmetrical return: extinguish the beacon and spotlight in reverse order with matched easing so all luminance, opacity, phase, and layout restore precisely. Enforce the identical first-and-last frame contract: the closing frame is pixel-identical to the opening still for seamless looping. Prohibit camera drift, text or number morphing, re-rendered labels, invented icons, elements, logos, watermarks, bottom 2% strip movement, and any abrupt seam jump."
+    },
+    {
+      "id": "circuit-bus-packet",
+      "label": "Circuit Bus Packet",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Procedural Flow & System Diagrams",
+      "kinds": [
+        "process",
+        "hero"
+      ],
+      "moods": [
+        "tech",
+        "science",
+        "business"
+      ],
+      "best_for": "AI infrastructure, telecom networks, payment rails, and smart-grid diagrams.",
+      "sources": [
+        {
+          "repo": "helblazer811/ManimML",
+          "url": "https://github.com/helblazer811/ManimML",
+          "stars": 3534,
+          "influence": "Neural/system signal propagation packets between architecture layers"
+        },
+        {
+          "repo": "ManimCommunity/manim",
+          "url": "https://github.com/ManimCommunity/manim",
+          "stars": 43754,
+          "influence": "Deterministic periodic signal timing along vector edges"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 architecture diagram inside the Gemini web app. Begin cleanly on the exact uploaded still frame under strict camera lock: locked 16:9 static tripod framing, zero camera zoom, pan, tilt, or drift, frozen outer layout grid, and a fully frozen bottom 2% strip. Rest one beat on the untouched system blocks. Primary motion, modeled on ManimML neural signal propagation packets and ManimCommunity deterministic periodic signal timing: crisp micro-pulses of light travel at constant speed along the existing orthogonal bus lines between system blocks. Each pulse is a short bright segment confined strictly to its line, launching from a source block, traversing corners without slowing, and absorbing into the destination block with a decelerating ease-out arrival and a brief soft bloom of that block's existing border highlight. Launch pulses on deterministic periodic timers with stagger intervals of roughly 300 milliseconds across parallel buses, so traffic feels live yet orderly, never chaotic. Secondary micro-motion: a barely perceptible breathing of the existing block accent fills on a low-amplitude harmonic sine, strictly inside pre-existing shapes. Depth and layering discipline: animate only pulse luminance along the drawn bus lines and the existing block border highlights; every block glyph, printed name, verbatim number, bus geometry, legend, and background plane remains 100% locked and pixel-steady. Let every pulse's phase wrap periodically with no visible reset pop, then bring the cycle home: symmetrically extinguish all pulses and blooms so luminance, opacity, phase, and layout restore exactly. Enforce the identical first-and-last frame contract: the final frame is pixel-identical to frame one for seamless looping. Never allow camera drift, text or number morphing, invented labels, icons, elements, logos, watermarks, bottom 2% strip movement, or an abrupt seam jump."
+    },
+    {
+      "id": "stage-gate-spotlight",
+      "label": "Stage Gate Spotlight",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Procedural Flow & System Diagrams",
+      "kinds": [
+        "process"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "science",
+        "general"
+      ],
+      "best_for": "How-to procedures, legal workflows, regulatory approval stages, and multi-card explainers.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Clear sequential attention routing with generous visual rest"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Staggered border/glow emphasis with symmetrical reverse settle"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app with a locked static tripod frame: zero zoom, pan, tilt, or drift, outer layout grid frozen, and the bottom 2% strip completely still. Open on the exact uploaded still frame and let it rest for roughly one beat so viewers register the neutral state. Then run one calm sequential border-luminescence pass: the Step 1 card's existing border accents brighten softly, hold briefly for a crisp readable beat, then ease back toward neutral as the Step 2 border rises, continuing card by card to the final step. Use staggered intervals and a decelerating ease-out feel grounded in GSAP-style staggered glow emphasis, with critically-damped settle so each highlight lands without overshoot. When the last card completes, briefly illuminate all card borders together in a single unified hold, then perform a symmetrical reverse settle returning every border, accent, and highlight to exact frame-one brightness and opacity. Secondary micro-motion stays strictly inside existing artwork: a faint breathing of existing connector arrows or arrowheads between cards, phase-offset so it never competes with the primary pass, and a barely perceptible shimmer along existing dividers. Every printed word, verbatim figure, icon, and label stays rock-steady, never morphing or re-rendering. Depth discipline: only the card border and existing accent layers animate; background, texture, watermark zones, and all data layers stay 100% locked. The animation must complete one disciplined cycle and cleanly restore the exact opening pose, positions, lighting, brightness, opacity, phase, and layout before the final frame so the first frame and last frame are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "orbital-cycle-sweep",
+      "label": "Orbital Cycle Sweep",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Procedural Flow & System Diagrams",
+      "kinds": [
+        "process",
+        "hero"
+      ],
+      "moods": [
+        "science",
+        "tech",
+        "business",
+        "general"
+      ],
+      "best_for": "Circular economy models, orbital/space graphics, feedback loops, and seasonal cycles.",
+      "sources": [
+        {
+          "repo": "ManimCommunity/manim",
+          "url": "https://github.com/ManimCommunity/manim",
+          "stars": 43754,
+          "influence": "Exact 360-degree angular phase closure for seamless circular loops"
+        },
+        {
+          "repo": "3b1b/manim",
+          "url": "https://github.com/3b1b/manim",
+          "stars": 97513,
+          "influence": "Smooth constant-angular-velocity orbital motion around anchored geometry"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app with a strict locked tripod frame: zero camera zoom, pan, tilt, or drift, the outer layout grid and bottom 2% strip frozen solid. Open cleanly on the exact uploaded still frame with the orbital marker resting at its starting degree, holding briefly so the neutral state registers. Then move an existing indicator ring or orbital marker through exactly one 360-degree revolution around the circular diagram at constant angular velocity, in the smooth anchored-geometry motion style of manim orbital choreography. As the marker passes each perimeter node, that node's existing highlight gently brightens, peaks in a crisp readable hold, then decays with a decelerating ease-out curve while the marker continues, creating a trailing wake of illumination that resolves node by node. Secondary micro-motion stays strictly within existing artwork: a faint harmonic sine pulse on the central hub's existing accents, phase-locked to the sweep so it breathes without leading the eye, plus a barely perceptible rotation-glint on existing ring tick marks. Depth discipline: only the orbital marker, perimeter node highlights, and hub accent layers animate; all printed words, verbatim figures, labels, connectors, and background layers stay 100% locked and never re-render. As the marker approaches 360 degrees, ease it onto its exact starting degree with a critically-damped landing and allow all node glows to decay fully to frame-one brightness. The animation must complete one disciplined cycle and cleanly restore the exact opening pose, positions, lighting, brightness, opacity, phase, and layout before the final frame so the first frame and last frame are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "corridor-arc-transit",
+      "label": "Corridor Arc Transit",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Geospatial & Tactical Telemetry",
+      "kinds": [
+        "map"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "tech",
+        "general"
+      ],
+      "best_for": "Trade routes, flight corridors, high-speed rail lines, and maritime shipping.",
+      "sources": [
+        {
+          "repo": "remotion-dev/remotion",
+          "url": "https://github.com/remotion-dev/remotion",
+          "stars": 78526,
+          "influence": "Frame-accurate periodic path-offset cycling for seamless map routes"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Smooth dashed-stroke offset and hub-arrival pulse coordination"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app with a locked static tripod frame: zero zoom, pan, tilt, or drift; the outer map border, layout grid, and bottom 2% strip completely frozen. Open cleanly on the exact uploaded still frame with all route arcs resting at their neutral dashed state, holding one calm beat. Then set the directional dashes along each map route arc flowing steadily from the origin hub toward the destination hub, driven by a frame-accurate periodic path-offset cycle using deterministic loop math, so dash gaps glide along the arc without the arc itself changing. Coordinate hub-arrival pulses: as the dash front reaches the destination hub, its existing marker emits one soft arrival pulse, a short crisp hold, then a decelerating ease-out decay back to neutral. Keep dash velocity steady and harmonic, with staggered arc departures of a few frames so corridors feel alive yet orderly. Secondary micro-motion stays strictly within existing artwork: a faint breathing shimmer on existing hub markers, phase-offset per hub, and a barely perceptible glint along existing coastline or region strokes. Depth discipline: only the dash offsets, direction glints, and hub pulse layers animate; every printed word, verbatim figure, place label, legend entry, and background landmass layer stays 100% locked and never re-renders. As the cycle closes, ease all dash offsets and pulse glows symmetrically back so every arc returns to its exact frame-one dash phase. The animation must complete one disciplined cycle and cleanly restore the exact opening pose, positions, lighting, level, opacity, phase, and layout before the final frame so the first and last frames are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "radar-azimuth-sweep",
+      "label": "Radar Azimuth Sweep",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Geospatial & Tactical Telemetry",
+      "kinds": [
+        "map",
+        "hero"
+      ],
+      "moods": [
+        "hard-news",
+        "science",
+        "tech"
+      ],
+      "best_for": "Storm/typhoon paths, maritime surveillance, aviation zones, and emergency alerts.",
+      "sources": [
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Precision broadcast tactical radar sweep and clean decay trails"
+        },
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Synced angular sweep and secondary marker decay curves"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app with a strict locked tripod frame: zero camera zoom, pan, tilt, or drift; the outer layout grid and bottom 2% strip frozen solid. Open cleanly on the exact uploaded still frame with the translucent sweep arm resting precisely at its starting azimuth, holding one calm beat so the neutral polar grid registers. Then rotate the sweep arm through exactly 360 degrees at constant angular velocity in the precision tactical style of broadcast radar choreography, its translucent leading edge intensifying faintly as it travels. When the arm's wake passes each detected marker on the circular map or polar grid, that marker's existing highlight flares briefly in a crisp readable beat, then decays along a decelerating ease-out curve, with a clean fading trail behind the arm, synced as matched sweep and marker decay. Secondary micro-motion stays strictly within existing artwork: a barely perceptible harmonic sine breathing on the center origin's existing accents, phase-locked to the sweep, and a faint shimmer on existing grid rings. Depth discipline: only the sweep arm, its translucent wedge, marker highlights, and decay trails animate; every printed word, verbatim figure, zone label, coastline stroke, and background grid stays 100% locked and never re-renders. As the arm approaches 360 degrees, apply a critically-damped landing onto the exact starting azimuth and let all marker glows and trail remnants fade fully to frame-one intensity and opacity. Complete one disciplined cycle, restoring the exact opening pose, positions, lighting, level, opacity, phase, and layout before the final frame so the first and last frames are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "epicenter-ring-echo",
+      "label": "Epicenter Ring Echo",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Geospatial & Tactical Telemetry",
+      "kinds": [
+        "map"
+      ],
+      "moods": [
+        "hard-news",
+        "science",
+        "general"
+      ],
+      "best_for": "Earthquake/flood locations, key cities, infrastructure sites, and regional alerts.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Phase-locked concentric ripple cycling with smooth alpha decay"
+        },
+        {
+          "repo": "remotion-dev/skills",
+          "url": "https://github.com/remotion-dev/skills",
+          "stars": 9036,
+          "influence": "Deterministic seamless-loop frame math for repeating ring emissions"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app with a locked static tripod frame: zero zoom, pan, tilt, or drift; the outer map border, layout grid, and bottom 2% strip completely frozen. Open cleanly on the exact uploaded still frame with all locator pins resting at neutral, holding one calm beat. Then emit crisp concentric signal rings from each anchored locator pin: rings expand smoothly outward with steady radial velocity, hold a brief readable moment at mid-radius, then fade evenly to zero opacity with a smooth decelerating ease-out alpha decay, in a phase-locked ripple cycling style. Use deterministic seamless-loop frame math so each pin emits rings on a fixed schedule, with staggered emission offsets of several frames between pins so the field feels alive but never chaotic. Each pin repeats its emission at a constant period, so a new ring rises exactly as the previous one finishes fading, producing continuous phase-locked breathing across the map. Secondary micro-motion stays strictly within existing artwork: a faint synchronized glint on each pin's existing marker core at the moment of emission, and a barely perceptible shimmer on existing region boundaries. Depth discipline: only the expanding rings and pin glints animate; every coastline, landmass fill, printed word, verbatim figure, city label, legend entry, and background layer stays 100% locked and never re-renders. As the cycle closes, let the final ring set complete its full fade so every ring returns to zero opacity. Complete one disciplined cycle, restoring the exact opening pose, positions, lighting, level, opacity, phase, and layout before the final frame so the first and last frames are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "province-choropleth-relay",
+      "label": "Province Choropleth Relay",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Geospatial & Tactical Telemetry",
+      "kinds": [
+        "map",
+        "stat"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Provincial statistics, election maps, regional tourism, and agricultural output maps.",
+      "sources": [
+        {
+          "repo": "d3/d3",
+          "url": "https://github.com/d3/d3",
+          "stars": 114115,
+          "influence": "Choropleth regional emphasis while keeping geographic boundaries static"
+        },
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "Sequential region-highlight stagger and unified reset settle"
+        }
+      ],
+      "bible": "Animate one uploaded 16:9 provincial statistics infographic inside the Gemini web app. Open on the exact uploaded still frame and hold it as a locked static tripod composition: zero camera zoom, pan, tilt, or drift; the outer layout grid, legend, and bottom 2% strip remain frozen. Begin with a calm two-beat rest so viewers register the full ranked map. Primary motion: each highlighted province or regional zone, in strict ranked order from highest to lowest value, brightens gently, its fill luminance easing upward roughly 12% with a critically-damped spring feel and a subtle crisp border-glow emphasis along its pre-existing boundary, exactly as disciplined data-visualization emphasis keeps geography static. Stagger each region by 700 milliseconds, using standard professional timeline stagger discipline, so the relay reads as a deliberate descending cascade. Every boundary line, coastline, label, and printed figure stays 100% locked and rock-steady; nothing re-renders or morphs. Secondary micro-motion: untouched neighboring regions breathe only 2% luminance in harmonic sine phase so the surface feels alive without inventing elements. After the final region settles, hold the fully emphasized map for a crisp readable beat of one second. Symmetrical return: all regions release together in a unified ease-out settle, decelerating smoothly back to exact frame-one tonal balance and opacity. Before the final frame, restore every fill level, glow, boundary emphasis, brightness, and layout precisely so the first frame and last frame are identical for seamless looping. No camera drift, no text or number morphing, no invented icons, labels, or regions, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "isoline-contour-breathe",
+      "label": "Isoline Contour Breathe",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Geospatial & Tactical Telemetry",
+      "kinds": [
+        "map",
+        "hero"
+      ],
+      "moods": [
+        "science",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Weather systems, watershed/flood plains, air-quality plumes, and terrain briefings.",
+      "sources": [
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Layered opacity wave modulation across concentric contour lines"
+        },
+        {
+          "repo": "remotion-dev/remotion",
+          "url": "https://github.com/remotion-dev/remotion",
+          "stars": 78526,
+          "influence": "Loop-safe sinusoidal phase return across static vector contours"
+        }
+      ],
+      "bible": "Animate one uploaded 16:9 topographic or weather-contour infographic inside the Gemini web app. Open cleanly on the exact uploaded still frame and lock the camera as a rigid tripod: zero zoom, pan, tilt, or drift; the outer layout grid, title block, and bottom 2% strip stay frozen throughout. Begin with a calm opening rest of two beats so the full terrain registers. Primary motion: the pre-existing isoline contours ripple softly in luminous contrast, an opacity wave modulating outward from the innermost elevation or pressure ring toward the outer rings, using keyframed cinematic stage timing; each ring lifts roughly 10% in contrast with a harmonic sine phase offset of about 90 degrees from its neighbor, producing a slow luminous breath across the concentric set. Terrain geometry, contour positions, and every printed label, value, and coordinate stay 100% locked; no line shifts, bends, or re-renders. Secondary micro-motion: the innermost two rings carry a barely perceptible 2% brightness shimmer in loop-safe sinusoidal phase so the field feels atmospherically alive without inventing weather symbols. Hold the fully breathed field for one crisp readable beat at peak ripple. Symmetrical return: the wave reverses inward, each ring decelerating through a smooth ease-out back to its exact opening contrast and opacity. Before the final frame, restore all ring luminance, phase, brightness, and layout precisely, guaranteeing the first frame and last frame are identical for seamless looping. No camera drift, no contour or terrain movement, no text or number morphing, no invented icons, arrows, or plume elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "callout-leader-lock",
+      "label": "Callout Leader Lock",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Geospatial & Tactical Telemetry",
+      "kinds": [
+        "map",
+        "process"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Multi-site project maps, border checkpoints, port hubs, and annotated site plans.",
+      "sources": [
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Clean broadcast pointer-callout sequencing and controlled eye-path"
+        },
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Disciplined map-to-card attention choreography"
+        }
+      ],
+      "bible": "Animate one uploaded 16:9 annotated site-plan or multi-site map infographic inside the Gemini web app. Open cleanly on the exact uploaded still frame and hold it under a locked static tripod frame: zero camera zoom, pan, tilt, or drift; the outer layout grid, map frame, and bottom 2% strip remain frozen. Begin with a calm two-beat rest so the full pin-and-card structure registers. Primary motion: each pre-existing leader line linking a map pin to its sidebar fact card illuminates in calm clockwise sequence, following video-shotcraft broadcast pointer-callout discipline; a subtle glint travels along each leader from pin to card over roughly 800 milliseconds with a decelerating ease-out arrival, briefly lifting that line's luminance about 15% while its destination card gains a restrained edge emphasis. Stagger each callout by 600 milliseconds, echoing iart-ai motion-skills map-to-card attention choreography, so the eye follows one disciplined clockwise path. Pins, leader line geometry, cards, and every printed coordinate, figure, and word stay 100% locked and rock-steady. Secondary micro-motion: unlit leader lines breathe 2% in harmonic sine so the diagram feels live without inventing elements. After the final callout, hold the fully sequenced board for one crisp readable beat. Symmetrical return: each glint and card emphasis releases in the same clockwise order through a smooth ease-out, restoring exact opening luminance and opacity. Before the final frame, restore all glints, emphases, brightness, and layout precisely so the first frame and last frame are identical for seamless looping. No camera drift, no text or number morphing, no invented pins, lines, or icons, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "editorial-rule-sweep",
+      "label": "Editorial Rule Sweep",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Editorial Typography & Ticker Cadence",
+      "kinds": [
+        "type",
+        "stat"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "general"
+      ],
+      "best_for": "Breaking news statements, verdicts, policy announcements, and executive quotes.",
+      "sources": [
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Snap-settle editorial rule sweeps and calibrated deceleration curves"
+        },
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Broadcast lower-third and headline accent-bar discipline"
+        }
+      ],
+      "bible": "Animate one uploaded 16:9 headline or verdict infographic inside the Gemini web app. Open cleanly on the exact uploaded still frame and lock the camera as an unyielding tripod: zero zoom, pan, tilt, or drift; the outer layout grid, margins, and bottom 2% strip stay frozen for the entire cycle. Begin with a calm opening rest of two beats so the primary headline and its key verdict line settle in the viewer's eye. Primary motion: the pre-existing accent rule bar beneath the headline glides smoothly left-to-right in one disciplined sweep, extending to its full resting geometry over roughly 900 milliseconds with the calibrated deceleration curve of motionmaxxing snap-settle sweeps, so it arrives with crisp broadcast authority and a barely-there single overshoot of 3% before damping to rest. The rule's existing accent emphasis intensifies gently during the sweep, roughly 10% in luminance, then settles. Every printed word, letter, figure, and numeral in the layout stays 100% locked and rock-steady; nothing re-renders, reflows, or morphs. Secondary micro-motion: the headline's own baseline rule and surrounding layout accents breathe only 2% in harmonic sine so the frame feels alive without inventing elements. Hold the fully swept rule with crisp visual authority for one full second, letting the verdict land. Symmetrical return: the rule retracts smoothly along its original path through a mirrored ease-out, decelerating back to its exact initial resting geometry and luminance. Before the final frame, restore the rule's position, emphasis, brightness, opacity, and layout precisely so the first frame and last frame are identical for seamless looping. No camera drift, no text or number morphing, no invented bars, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "key-phrase-focus-band",
+      "label": "Key Phrase Focus Band",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Editorial Typography & Ticker Cadence",
+      "kinds": [
+        "type"
+      ],
+      "moods": [
+        "hard-news",
+        "culture",
+        "business",
+        "general"
+      ],
+      "best_for": "Direct quotes, official clauses, parliamentary bills, and headline pull-quotes.",
+      "sources": [
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Typographic focus bands with zero letter jitter and crisp easing"
+        },
+        {
+          "repo": "basementstudio/scrollytelling",
+          "url": "https://github.com/basementstudio/scrollytelling",
+          "stars": 1704,
+          "influence": "Editorial text-highlight pacing for documentary comprehension"
+        }
+      ],
+      "bible": "Animate one uploaded 16:9 quoted-clause or pull-quote infographic inside the Gemini web app. Open cleanly on the exact uploaded still frame and hold it under a locked static tripod composition: zero camera zoom, pan, tilt, or drift; the outer layout grid, quote marks, attribution line, and bottom 2% strip remain frozen throughout. Begin with a calm two-beat rest so the full quote and its key clause register. Primary motion: a translucent highlighter band already suggested by the artwork's own emphasis treatment slides cleanly in from the left, gliding behind the quoted key clause over roughly 850 milliseconds with motionmaxxing-typical crisp easing, a decelerating ease-out with zero overshoot and zero letter jitter; the band's opacity eases to roughly 70% so the clause underneath remains fully legible. Every letter, word, punctuation mark, and printed figure stays 100% locked and rock-steady; the text never re-renders, shifts, or reflows. Secondary micro-motion: the band's edges carry a barely perceptible 2% luminous breathing in harmonic sine, and adjacent layout accents breathe in scrollytelling-style documentary pacing cues so the frame feels alive without inventing elements. Hold the band behind the clause for one full second of crisp reading clarity, exactly as editorial text-highlight pacing supports comprehension. Symmetrical return: the band glides back out along its entry path through a mirrored ease-out, decelerating smoothly to its exact starting position and opacity. Before the final frame, restore the band's position, emphasis, brightness, opacity, and layout precisely so the first frame and last frame are identical for seamless looping. No camera drift, no text or number morphing, no invented bands, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "cursor-dispatch-blink",
+      "label": "Cursor Dispatch Blink",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Editorial Typography & Ticker Cadence",
+      "kinds": [
+        "type",
+        "stat"
+      ],
+      "moods": [
+        "hard-news",
+        "tech",
+        "business"
+      ],
+      "best_for": "Wire alerts, cybersecurity advisories, tech dispatches, and live market briefs.",
+      "sources": [
+        {
+          "repo": "remotion-dev/remotion",
+          "url": "https://github.com/remotion-dev/remotion",
+          "stars": 78526,
+          "influence": "Exact integer-cycle blink timing for clean loop closure"
+        },
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Restrained monospace terminal craft without gimmicky typing chaos"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic inside the Gemini web app as a wire-service terminal dispatch. Open on the exact uploaded still frame: a locked static tripod view with zero camera zoom, pan, tilt, or drift; freeze the outer layout grid, all printed words, every verbatim figure, and the bottom 2% strip completely. Hold this calm rest pose for roughly one second so the viewer registers the composed terminal state. Primary motion: the crisp vertical indicator bar beside the header category tag blinks at a calm, rhythmic cadence using exact integer-cycle frame timing — fully on, brief off, fully on — repeated at an even, disciplined 1.2-second cycle with hard step transitions and no soft fades between states, keeping the loop mathematically clean and deterministic. Follow restrained monospace terminal craft throughout: no typing chaos, no character scrambling, no letter jitters. Secondary micro-motion: a faint micro-sheen, barely brighter than the artwork, passes once across the top horizontal rule each cycle using a masked linear sweep with a decelerating ease-out entry and ease-in exit; it must never cross any text glyph. Every headline, timestamp, ticker row, and figure remains rock-steady at full opacity; only the indicator bar and the top-rule sheen animate. After the disciplined cycle completes, restore the exact opening pose, positions, luminance, opacity, and phase so the first frame and the final frame are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, elements, watermarks, or logos, no bottom 2% strip movement, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "clause-index-cadence",
+      "label": "Clause Index Cadence",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Editorial Typography & Ticker Cadence",
+      "kinds": [
+        "type",
+        "process"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "general"
+      ],
+      "best_for": "Multi-point policy summaries, court rulings, summit pledges, and numbered fact sheets.",
+      "sources": [
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Readable reading-order pacing for broadcast text graphics"
+        },
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Calm staggered attention beats respecting viewer reading speed"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic inside the Gemini web app as a numbered multi-point editorial summary. Open on the exact uploaded still frame with a locked static 16:9 tripod composition: zero camera zoom, pan, tilt, or drift; the outer layout grid, every printed word, and the bottom 2% strip stay 100 percent frozen. Rest in this calm opening pose for about 0.8 seconds so the viewer begins reading naturally. Primary motion, using disciplined reading-order pacing: the numbered point badges 01, 02, 03 pulse gently in strict top-to-bottom reading order, each badge receiving a soft scale pulse of no more than four percent with a critically-damped spring ease, immediately accompanied by a crisp accent border flash around its corresponding text row — a brief brightening of the existing artwork's own highlight treatment, never a new hue. Follow calm staggered attention beats: allow roughly 1.6 seconds between beats so viewers can read each clause fully, never rushing. After the final beat, hold a crisp readable state for one second, then perform a symmetrical return in reverse order, easing each badge and border back with matched damping. The digits inside the badges and every line of text remain rock-steady, fully opaque, and never re-render. On completion, restore the exact opening pose, positions, brightness, opacity, phase, and layout so the first and final frames are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "broadsheet-column-sheen",
+      "label": "Broadsheet Column Sheen",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Editorial Typography & Ticker Cadence",
+      "kinds": [
+        "type",
+        "hero"
+      ],
+      "moods": [
+        "business",
+        "culture",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Newspaper-style spreads, diplomatic placards, annual reports, and special-report openers.",
+      "sources": [
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Subtle specular typography polish without compromising sharpness"
+        },
+        {
+          "repo": "remotion-dev/skills",
+          "url": "https://github.com/remotion-dev/skills",
+          "stars": 9036,
+          "influence": "Smooth linear-masked sheen sweep returning to exact unlit frame zero"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic inside the Gemini web app as a broadsheet special-report plate. Open on the exact uploaded still frame under a locked static 16:9 tripod view: zero camera zoom, pan, tilt, or drift; the outer layout grid, the editorial display headline, every glyph, every verbatim figure, and the bottom 2% strip remain 100 percent frozen. Hold this calm unlit rest pose for roughly one second so the crisp typography reads clearly. Primary motion, grounded in broadcast specular-polish craft: a single soft diagonal studio light-bar, a gentle luminance lift drawn only from the artwork's existing tonal range, glides once across the display headline and the hairline divider rules. Execute a smooth linear-masked sweep with a decelerating ease-out entry as the bar enters the left edge, constant graceful travel across the composition, and an ease-in exit at the right edge, completing in about 2.5 seconds. The sheen must pass over glyphs like light on printed paper, never blurring, scaling, or re-rendering a single character; sharpness stays absolute. Secondary micro-motion: the hairline rules brighten subtly by a few luminance points as the bar crosses them, then settle back with critically-damped timing. After the single pass, hold the crisp unlit state for one full second so the eye rests. By definition of the masked sweep, the frame has already returned to exact unlit frame zero. Loop contract: the opening pose, positions, brightness, opacity, phase, and layout are fully restored so the first and final frames are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "kicker-tag-breathe",
+      "label": "Kicker Tag Breathe",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Editorial Typography & Ticker Cadence",
+      "kinds": [
+        "type",
+        "stat"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Urgent bulletins, clinical advisories, financial summaries, and executive scorecards.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Subtle living-UI breathing tempo tailored for serious broadcast graphics"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Smooth sine-wave opacity modulation with exact cycle closure"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic inside the Gemini web app as a dignified live bulletin graphic. Open on the exact uploaded still frame with a strict locked 16:9 static tripod composition: zero camera zoom, pan, tilt, or drift; the outer layout grid, every printed word, every verbatim statistic, and the bottom 2% strip stay completely frozen. Rest in this calm opening state for about one second so the kicker badge and primary stat card register at their baseline luminance. Primary motion, grounded in living-UI breathing tempo: the category kicker badge and the primary stat card carry a slow, dignified luminance breath — a gentle rise and fall of roughly six percent in brightness and a whisper of opacity lift, executed as smooth sine-wave modulation with exact cycle closure, completing one full inhale-exhale in four seconds. The breathing of badge and stat card is synchronized, sharing a single harmonic phase so the pair feels like one organism, never out of step. Secondary micro-motion: a fine hairline progress tick creeps along the existing header border in stepped quarter-second increments, advancing across the breath cycle and dissolving back precisely as the exhale completes. Depth discipline: all text, digits, labels, and surrounding panels remain rock-steady at full opacity; only the badge, stat card luminance, and header tick animate. After the single disciplined cycle, execute a symmetrical return that restores the exact opening luminance, opacity, positions, tick phase, and layout so the first and final frames are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "micro-depth-parallax",
+      "label": "Micro-Depth Parallax",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Documentary Stills & Forensic Optics",
+      "kinds": [
+        "photo",
+        "hero"
+      ],
+      "moods": [
+        "hard-news",
+        "culture",
+        "science",
+        "general"
+      ],
+      "best_for": "Documentary stills, architectural plates, heritage sites, and visual-essay panels.",
+      "sources": [
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Controlled micro-parallax plane separation inside framed shots"
+        },
+        {
+          "repo": "heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "stars": 97677,
+          "influence": "Broadcast-safe photo-plate depth motion with anchored UI overlays"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic inside the Gemini web app as a documentary still plate with forensic depth. Open on the exact uploaded still frame under a strict locked 16:9 static tripod view: zero camera zoom, pan, tilt, or drift; the outer broadcast grid, every printed word, caption, verbatim figure, and the bottom 2% strip remain 100 percent frozen and fully opaque. Hold this calm aligned rest pose for roughly one second so the viewer locks onto the subject. Primary motion, grounded in controlled plane-separation craft: inside the subject visual panel only, execute an ultra-subtle internal 2.5D parallax in which the pre-existing foreground plane drifts a few pixels opposite the midground plane, producing gentle depth breathing across about three seconds with a decelerating ease-out entry, a slow harmonic midsection, and a critically-damped settle. The total displacement must stay under one percent of frame width so the photograph never feels manipulated. Follow broadcast-safe practice: the panel's inner crop edges never reveal empty space, and all UI overlays and text sit anchored above the plate, untouched. Depth discipline: no new elements, cutouts, or synthetic layers are invented; only existing visual planes move, and every printed word and verbatim figure stays rock-steady. After the depth excursion, perform a symmetrical return, easing both planes smoothly back with matched critically-damped timing to their exact original alignment. Restore the exact opening pose, positions, crop, brightness, opacity, phase, and layout so the first and final frames are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "forensic-reticle-scan",
+      "label": "Forensic Reticle Scan",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Documentary Stills & Forensic Optics",
+      "kinds": [
+        "photo",
+        "hero"
+      ],
+      "moods": [
+        "hard-news",
+        "science",
+        "tech"
+      ],
+      "best_for": "Investigative forensics, satellite/infrastructure inspection, medical scans, and tech hardware.",
+      "sources": [
+        {
+          "repo": "OpenMontageInc/OpenMontage",
+          "url": "https://github.com/OpenMontageInc/OpenMontage",
+          "stars": 86478,
+          "influence": "Documentary inspection-frame scan passes and clean reticle timing"
+        },
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Precision keyframed scan-line pass with clean opacity fade-in/out"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app as a locked forensic inspection pass. Open on the exact uploaded still frame: camera on a strict static tripod, zero zoom, pan, tilt, or drift; the outer layout grid, margins, and bottom 2% strip remain frozen for the entire cycle. Begin with a calm two-second rest on the pristine still so the eye registers the evidence. Then execute the primary beat: one razor-thin analytical scan line materializes with an ease-out opacity fade, sweeps top-to-bottom across the framed subject diagram or photo zone exactly once over roughly four seconds, following a decelerating ease-out curve so travel slows near mid-subject for legibility. As the line crosses each pre-existing callout reticle, those existing tick marks momentarily sharpen: local contrast and edge crispness briefly intensify with a critically-damped spring settle, then relax. Stagger each reticle emphasis 400ms apart, grounded in inspection-pass timing rhythm. Secondary micro-motion: the scan line carries an extremely subtle luminance falloff ahead of its leading edge, never touching adjacent data panels. Depth discipline: only the scan line and reticle sharpness animate; every printed word, verbatim figure, label, chart bar, and annotation stays 100% locked and rock-steady. Any existing artwork highlights may glow faintly but never re-render. After the sweep completes, execute a symmetrical return: the line exits the lower frame edge with a clean ease-out fade, reticles settle back to their exact opening sharpness, and local contrast restores. Hold one second of disciplined stillness. Contract: before the final frame, restore the exact opening brightness, opacity, phase, sharpness, and layout so the first frame and last frame are identical for a seamless loop. Negatives: no camera drift, no text or number morphing, no invented reticles, labels, or icons, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "archival-plate-luminance",
+      "label": "Archival Plate Luminance",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Documentary Stills & Forensic Optics",
+      "kinds": [
+        "photo",
+        "hero"
+      ],
+      "moods": [
+        "hard-news",
+        "culture",
+        "general"
+      ],
+      "best_for": "Historical retrospectives, archival reports, cultural heritage, and solemn briefings.",
+      "sources": [
+        {
+          "repo": "heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "stars": 97677,
+          "influence": "Restrained documentary tone modulation within framed media panels"
+        },
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Cinematic stillness discipline for serious newsroom stills"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic as a museum-grade archival plate. Open on the exact uploaded still frame: strict static tripod lock, zero zoom, pan, tilt, or drift; outer layout grid and bottom 2% strip frozen throughout. Begin with a calm three-second rest at the plate's native exposure, letting the archival subject breathe in stillness per video-shotcraft discipline. Primary beat: a gentle luminance breathing cycle restricted strictly to the framed archival image or specimen plate — overall exposure within the plate rises smoothly by a barely perceptible amount over roughly three seconds on a soft harmonic sine curve, holds one second at the gentle peak, then descends symmetrically back over three seconds, evoking quiet documentary gravitas in the hyperframes restrained-tone style. The modulation must be global to the plate only, never localized hotspotting, never clipping existing highlights into bloom. Secondary micro-motion: any pre-existing texture or grain within the plate modulates a fraction in density with the exposure, staying strictly inside the existing artwork. Depth discipline: all typography, captions, data panels, charts, and verbatim figures outside — and any labels printed on — the plate stay 100% locked at razor-crisp native brightness; only the plate's photographic luminance animates. No layer introduces new edges, shadows, or vignettes. After the descending phase completes, hold a final two seconds of exact opening stillness. Contract: before the final frame, restore the exact opening exposure, contrast, grain density, opacity, and layout so the first frame and last frame are identical for seamless looping. Negatives: no camera drift, no text or number morphing or flicker, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump, no strobing exposure steps."
+    },
+    {
+      "id": "callout-pin-focus-shift",
+      "label": "Callout Pin Focus Shift",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Documentary Stills & Forensic Optics",
+      "kinds": [
+        "photo",
+        "process",
+        "hero"
+      ],
+      "moods": [
+        "science",
+        "hard-news",
+        "tech",
+        "general"
+      ],
+      "best_for": "Cross-section schematics, forensic evidence boards, specimen plates, and hardware breakdowns.",
+      "sources": [
+        {
+          "repo": "OpenMontageInc/OpenMontage",
+          "url": "https://github.com/OpenMontageInc/OpenMontage",
+          "stars": 86478,
+          "influence": "Sequential visual-callout guidance across multi-part diagrams"
+        },
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Smooth attention handoff between numbered diagram markers"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with a disciplined callout attention handoff. Open on the exact uploaded still frame: strict static tripod lock, zero zoom, pan, tilt, or drift; outer layout grid and bottom 2% strip frozen for the whole cycle. Begin with a calm two-second rest in the uniform opening state, all callout pins equally quiet. Primary beat: sequential spotlight emphasis shifts cleanly between the two to four pre-existing annotated callout pins on the diagram or cutaway plate, following a numbered guidance order — top-left to bottom-right, or the artwork's own numbered order if markers exist. For each pin: the existing target ring gains a soft emphasis via a smooth ease-out lift of local brightness and a faint expansion pulse on any pre-existing ring stroke, peaking roughly 300ms after an 800ms approach, holding a crisp readable beat for one full second, then releasing with a decelerating ease-out back to rest. Move to the next pin with a 400ms stagger overlap so attention hands off smoothly, never two pins emphasized simultaneously. Secondary micro-motion: a whisper of luminous lift on each pin's existing connector line, strictly within existing artwork. Depth discipline: only pin rings, their existing leader lines, and local emphasis animate; every printed word, verbatim figure, numbered label, chart, and panel stays 100% locked and rock-steady. After the final pin releases, execute a symmetrical return: all emphasis decays together to the uniform opening state, then hold two seconds of stillness. Contract: before the final frame, restore the exact opening brightness, ring scale, opacity, phase, and layout so the first and last frames are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented pins, rings, labels, or icons, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "atmospheric-veil-drift",
+      "label": "Atmospheric Veil Drift",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Documentary Stills & Forensic Optics",
+      "kinds": [
+        "photo",
+        "hero"
+      ],
+      "moods": [
+        "hard-news",
+        "science",
+        "culture",
+        "general"
+      ],
+      "best_for": "Climate/pollution coverage, disaster briefings, landscape stories, and environmental science.",
+      "sources": [
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Seamless periodic drift layers confined strictly to visual plates"
+        },
+        {
+          "repo": "heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "stars": 97677,
+          "influence": "Subtle environmental atmosphere that never obscures data typography"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with an ultra-subtle atmospheric drift. Open on the exact uploaded still frame: strict static tripod lock, zero zoom, pan, tilt, or drift; outer layout grid and bottom 2% strip frozen throughout. Begin with a calm two-second rest so the subject plate reads clearly before any movement registers. Primary beat: an extremely subtle translucent atmospheric veil — a soft haze or high-altitude cloud-light texture — drifts slowly and imperceptibly across the subject visual backdrop strictly inside its own frame boundary, entering from one side over roughly six seconds on a continuous harmonic sine velocity curve, never accelerating or jerking, in the theatre-js seamless periodic drift style. The veil's opacity must stay low enough that all underlying subject detail remains fully legible at every moment, peaking gently mid-transit and tapering softly at both entry and exit via smooth sinusoidal opacity envelopes so the wrap is invisible. Secondary micro-motion: the veil carries a barely perceptible internal texture parallax, two offset layers drifting at slightly different slow rates, both confined strictly to the visual plate. Depth discipline: only the veil layers animate within the framed backdrop; every printed word, verbatim figure, data panel, chart, annotation, and frame edge stays 100% locked at full clarity, per hyperframes discipline — the atmosphere never crosses over or obscures typography. No new horizon, object, or particle may be invented. When the veil fully exits, hold two seconds of clean stillness. Contract: before the final frame, restore the exact opening opacity, position, phase, and layout so the first frame and last frame are identical for seamless looping. Negatives: no camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "specimen-lens-glint",
+      "label": "Specimen Lens Glint",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Documentary Stills & Forensic Optics",
+      "kinds": [
+        "photo",
+        "hero"
+      ],
+      "moods": [
+        "science",
+        "tech",
+        "culture",
+        "general"
+      ],
+      "best_for": "Scientific instruments, industrial machinery, museum artifacts, and architectural renders.",
+      "sources": [
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Controlled studio specular sweeps on static hero subjects"
+        },
+        {
+          "repo": "alchaincyf/huashu-motion",
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "stars": 3552,
+          "influence": "Commercial-grade subtle lighting pass discipline"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic inside the Gemini web app with a calm studio specular pass. Open on the exact uploaded still frame: strict static tripod lock, zero zoom, pan, tilt, or drift; outer layout grid and bottom 2% strip frozen for the entire cycle. Begin with a calm two-second rest at the plate's exact opening illumination. Primary beat: one slow diagonal specular glint — a soft, elongated studio reflection band — traverses the glass, metallic, or diagram surfaces inside the subject plate over roughly five seconds, entering at the upper-left region of the framed subject and exiting lower-right, following a controlled linear-travel path with a smooth ease-in then ease-out velocity envelope so it arrives and departs gently. The glint brightens only existing reflective surfaces: pre-existing highlights, glass edges, metal contours, or accent strokes lift luminance as the band passes, then settle with a critically-damped decay. Peak intensity stays restrained, never blooming over detail or washing existing texture. Secondary micro-motion: a whisper of specular shimmer rides the band's leading edge, strictly within existing artwork surfaces. Depth discipline: only the specular band and existing reflective surfaces animate; every printed word, verbatim figure, data panel, chart, label, and frame edge stays locked and rock-steady — typography never glints. No new reflections, shadows, or light sources may be invented. After the band exits lower-right, execute a symmetrical return: touched surface luminance settles back precisely to opening values, then hold two seconds of stillness. Restore the exact opening illumination, brightness, opacity, phase, and layout before the final frame so the first and last frames are identical for seamless looping. No camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "grid-intersection-shimmer",
+      "label": "Grid Intersection Shimmer",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Ambient & Precision Optics",
+      "kinds": [
+        "hero",
+        "stat"
+      ],
+      "moods": [
+        "tech",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Carbon grids, telemetry control decks, CAD schematics, and tech/economic dashboards.",
+      "sources": [
+        {
+          "repo": "alchaincyf/huashu-motion",
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "stars": 3552,
+          "influence": "Subtle background-grid telemetry pulse keeping foreground graphics rock-solid"
+        },
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Smooth harmonic timing across micro-grid nodes"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with a restrained telemetry-grade diagonal shimmer. Opening state: the camera is a locked 16:9 static tripod; zero zoom, pan, tilt, or drift for the entire duration; the outer layout grid, panel boundaries, and the bottom 2% strip remain frozen. The animation begins cleanly on the exact uploaded still frame, everything at frame-one luminance. Motion beats, in strict order: a two-second calm opening rest on the untouched frame; then a faint diagonal ripple softly illuminating hairline background-grid crosshairs, traveling from the upper-left region toward lower-right over roughly four seconds, each intersection brightening only a few perceptible steps above its resting level before settling; then a crisp, readable hold of at least two seconds where all foreground data cards, labels, and figures sit rock-steady; then a symmetrical return where the ripple retracts along the same diagonal path, extinguishing each crosshair smoothly. Timing and tempo: use smooth harmonic sine easing with disciplined oscillator-like rhythm; stagger each intersection roughly 80 milliseconds apart so the wave reads as one disciplined telemetry sweep. Primary animated elements are only the background hairline crosshairs. Secondary micro-motion: a barely perceptible breathing of the existing artwork's accent highlight where it overlaps a crosshair, never exceeding a two-percent luminance shift, strictly within existing artwork. Depth and layering: foreground cards, printed words, verbatim figures, and any plotted values stay 100 percent locked at their original layer and opacity; only the background grid layer breathes. Frame contract: before the final frame, every crosshair, luminance value, phase, and layout element returns exactly to the opening pose so the first and last frames are identical for a seamless loop. Negatives: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "border-filament-trace",
+      "label": "Border Filament Trace",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Ambient & Precision Optics",
+      "kinds": [
+        "hero",
+        "stat",
+        "process"
+      ],
+      "moods": [
+        "business",
+        "tech",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Executive bento briefs, live-desk HUDs, wireframe glass panels, and market terminals.",
+      "sources": [
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "Clean perimeter stroke-dash travel with exact start-end closure"
+        },
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Restrained luminous border craft avoiding gaudy neon flicker"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with one disciplined perimeter filament pass. Opening state: locked 16:9 static tripod frame, zero zoom, pan, tilt, or drift throughout; outer layout margins, corner geometry, and the bottom 2% strip are frozen. Begin cleanly on the exact uploaded still frame with the panel's hairline border at resting weight and luminance. Motion beats, in strict order: a two-second calm opening rest; then the primary progression — a delicate single-pixel luminous filament emerges from a corner of the hero panel and glides once around the full perimeter, following the existing border geometry exactly, taking roughly six seconds for a complete circuit; then a crisp, readable two-second hold where the panel contents sit perfectly steady; then a symmetrical return where the filament's leading glow dissolves back into the original hairline rule at the starting corner. Timing and tempo: use perimeter stroke-tracing craft — constant linear perimeter speed with decelerating ease-out at emergence and closure, so start and end points meet with exact geometric closure. Keep it restrained: a soft luminous presence, no gaudy flicker, no strobing, no bloom spreading beyond a few pixels of the existing rule. Primary animated element is only the border filament. Secondary micro-motion: a faint trailing glow along the filament path, staying strictly within the existing border stroke. Depth and layering: every printed word, number, icon, and interior panel stays 100 percent locked; only the perimeter hairline layer animates. Frame contract: before the final frame, border weight, luminance, and layout restore exactly to frame one so first and last frames are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented elements or labels, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "studio-light-curtain",
+      "label": "Studio Light Curtain",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Ambient & Precision Optics",
+      "kinds": [
+        "hero",
+        "stat"
+      ],
+      "moods": [
+        "business",
+        "hard-news",
+        "culture",
+        "general"
+      ],
+      "best_for": "Monolith dark editorials, diplomatic placards, corporate reports, and studio wall stills.",
+      "sources": [
+        {
+          "repo": "alchaincyf/huashu-motion",
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "stars": 3552,
+          "influence": "Soft studio-lighting background drift with locked foreground typography"
+        },
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Smooth sinusoidal ambient lighting curves for zero-seam looping"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with a soft studio-light curtain sweep. Opening state: a locked 16:9 static tripod frame with zero zoom, pan, tilt, or drift for the full duration; the outer layout grid, panel edges, and bottom 2% strip stay frozen. Begin cleanly on the exact uploaded still frame with background luminance at frame-one level. Motion beats, in strict order: a two-and-a-half-second calm opening rest on the untouched frame; then the primary progression — a wide, soft architectural light gradient glides gently across the background canvas from left edge to right edge over roughly five seconds, its leading edge broad and feathered, lifting background tones only subtly while foreground panels stay completely static; then a crisp, readable two-second hold at the sweep's natural resting luminance; then a symmetrical return where the gradient exits smoothly and background luminance eases back to the exact opening value. Timing and tempo: use smooth zero-seam sinusoidal ambient curves — a gentle sine acceleration into the sweep, a sustained mid-tempo glide, and a decelerating ease-out on exit, following soft studio-lighting drift discipline with locked foreground typography. Primary animated element is only the background light gradient. Secondary micro-motion: an imperceptible half-step brightening of existing artwork highlight edges as the curtain passes behind them, strictly within existing artwork. Depth and layering: all foreground panels, typography, verbatim figures, charts, and placards stay 100 percent locked at original opacity; only the background canvas layer receives light. Frame contract: before the final frame, luminance, phase, brightness, opacity, and layout return exactly to the opening state so first and last frames are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, or light fixtures, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "data-node-constellation",
+      "label": "Data Node Constellation",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Ambient & Precision Optics",
+      "kinds": [
+        "hero",
+        "stat",
+        "map"
+      ],
+      "moods": [
+        "science",
+        "tech",
+        "business",
+        "general"
+      ],
+      "best_for": "Network diagrams, trade ecosystems, AI models, and scientific/orbital infographics.",
+      "sources": [
+        {
+          "repo": "academa-labs/manimgx",
+          "url": "https://github.com/academa-labs/manimgx",
+          "stars": 3047,
+          "influence": "Synchronized geometric node-graph pulse waves"
+        },
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Harmonic phase-offset oscillation returning cleanly to origin"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with a staggered harmonic node pulse. Opening state: a locked 16:9 static tripod frame, zero zoom, pan, tilt, or drift throughout; the outer layout grid, legend areas, and bottom 2% strip remain frozen. Begin cleanly on the exact uploaded still frame with every node at frame-one size and brightness. Motion beats, in strict order: a two-second calm opening rest; then the primary progression — key geometric nodes and connecting vertices inside the subject diagram gently pulse outward in staggered harmonic waves over roughly five seconds, each node swelling no more than a few percent of resting scale while its connecting lines brighten softly in sympathy, all coordinates staying anchored so no endpoint ever shifts position; then a crisp, readable two-second hold where every label and figure sits steady; then a symmetrical return where each node contracts back to exact resting scale and brightness in reverse stagger order. Timing and tempo: use concentric phase relationships with each node offset by roughly one tenth of the cycle; apply harmonic phase-offset oscillation that returns cleanly to origin, a critically-damped sine that peaks once and decays to rest rather than bouncing. Primary animated elements are the diagram's existing nodes and connecting vertices only. Secondary micro-motion: a faint sympathetic shimmer along adjacent edges, strictly within existing artwork linework. Depth and layering: every printed word, verbatim figure, coordinate label, and background region stays locked; only the node layer breathes. Frame contract: before the final frame, every node's scale, brightness, phase, and position restores exactly to frame one so first and last frames are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented nodes, edges, or labels, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "precision-tick-metronome",
+      "label": "Precision Tick Metronome",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Ambient & Precision Optics",
+      "kinds": [
+        "hero",
+        "process",
+        "stat"
+      ],
+      "moods": [
+        "hard-news",
+        "business",
+        "science",
+        "sport"
+      ],
+      "best_for": "Laboratory figures, CAD blueprints, sports benchmarks, and live operational boards.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Measured mechanical tick cadence and precision visual rhythm"
+        },
+        {
+          "repo": "academa-labs/manimgx",
+          "url": "https://github.com/academa-labs/manimgx",
+          "stars": 3047,
+          "influence": "Crisp mathematical ruler/tick progression"
+        }
+      ],
+      "bible": "Animate the single uploaded 16:9 infographic with a measured clockwork tick wave. Opening state: a locked 16:9 static tripod frame, zero zoom, pan, tilt, or drift for the whole duration; the outer layout frame, plot area, and bottom 2% strip are frozen. Begin cleanly on the exact uploaded still frame with all graduated ticks at uniform opening luminance. Motion beats, in strict order: a two-second calm opening rest; then the primary progression — fine graduated scale ticks along the chart axis or framing ruler illuminate in a crisp, measured clockwork wave over roughly four seconds, each tick brightening in strict sequential order with a stepped, metronome-like cadence built on precision rhythm timing and ruler-progression mathematics; each tick snaps to its illuminated level with a short decelerating ease-out over roughly 200 milliseconds; then a crisp, readable two-second hold where the axis reads as a fully lit instrument face; then a symmetrical return where the ticks extinguish in the same sequential order, easing smoothly back to uniform opening luminance. Primary animated elements are only the graduated ticks and ruler marks. Secondary micro-motion: a barely perceptible sympathetic brightening of the nearest existing axis baseline as the wave passes, strictly within existing artwork. Depth and layering: every chart series, printed word, verbatim figure, gridline, and panel stays 100 percent locked; only the tick marks breathe in luminance. Frame contract: before the final frame, every tick, baseline, phase, and layout element returns exactly to the frame-one state so the first and last frames are identical for a seamless loop. Negatives: no camera drift, no text or number morphing or re-rendering, no invented ticks, gauges, or labels, no logos or watermarks, no bottom 2% strip movement, no strobing or flicker, no abrupt seam jump."
+    },
+    {
+      "id": "hydro-current-laminar",
+      "label": "Hydro Current Laminar",
+      "tone": "serious",
+      "sub_tier": "serious",
+      "cluster": "Broadcast Ambient & Precision Optics",
+      "kinds": [
+        "hero",
+        "map",
+        "process"
+      ],
+      "moods": [
+        "science",
+        "hard-news",
+        "business",
+        "general"
+      ],
+      "best_for": "Flood management, coastal/marine science, wind/hydro energy, and climate infrastructure.",
+      "sources": [
+        {
+          "repo": "motion-canvas/motion-canvas",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "stars": 20843,
+          "influence": "Laminar flow-field wrapping for exact seamless loop closure"
+        },
+        {
+          "repo": "OpenMontageInc/OpenMontage",
+          "url": "https://github.com/OpenMontageInc/OpenMontage",
+          "stars": 86478,
+          "influence": "Localized natural-physics ambient motion inside static explainer plates"
+        }
+      ],
+      "bible": "Begin the animation on the exact uploaded 16:9 infographic still, perfectly clean and unmodified. Lock the camera as a rigid static tripod frame: no zoom, pan, tilt, or drift for the entire cycle; freeze the outer layout grid and the bottom 2% strip. Motion beats: open with a two-second calm rest on the untouched still; then let only the illustrated stream lines, ripple surfaces, and flow arrows inside existing water, airflow, or renewable-energy zones glide forward in one continuous laminar progression, with each line's head advancing and its tail replenishing at exactly matching speed so the field reads as seamless flow rather than travel; hold a crisp readable beat where the flow peaks visibly but legibly; then decelerate symmetrically so every current slows, and the phase of each ripple returns to its opening alignment. Use harmonic sine easing with critically-damped edges, a measured 2.4-second primary wave, and staggered offsets of 120 milliseconds between adjacent stream lines, following laminar flow-field loop-closure timing and localized ambient-physics pacing. Primary animated elements: the pre-existing current lines, ripple contours, and directional arrows only. Secondary micro-motion: a barely-perceptible sub-pixel shimmer on existing water-zone texture, strictly inside the artwork. Depth discipline: all shorelines, structures, printed words, verbatim figures, and labels remain 100 percent locked and rock-steady; nothing re-renders. Identical first-and-last frame return contract: before the final frame, restore the exact opening pose, positions, phase, lighting, brightness, opacity, and layout of every element so the first frame and the final frame are identical, guaranteeing a seamless loop. Negatives: no camera drift, no text or number morphing, no invented elements or icons, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "tactile-risograph-boil",
+      "label": "Tactile Risograph Boil",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "hero",
+        "type",
+        "photo"
+      ],
+      "moods": [
+        "culture",
+        "soft",
+        "science",
+        "business",
+        "general"
+      ],
+      "best_for": "Risograph zines, linocut spreads, field journals, and handcrafted editorial features.",
+      "sources": [
+        {
+          "repo": "airbnb/lottie-web",
+          "url": "https://github.com/airbnb/lottie-web",
+          "stars": 32854,
+          "influence": "Stepped keyframe posterization and crisp editorial boil cadence"
+        },
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Restrained tactile print motion preserving full typographic legibility"
+        }
+      ],
+      "bible": "Start the animation on the exact uploaded 16:9 still frame, byte-for-byte unmodified, as the clean opening pose. Lock the camera completely: a fixed 16:9 static tripod composition with zero zoom, pan, tilt, or drift throughout; the outer layout grid and bottom 2% strip stay frozen. Motion beats: open with a one-second calm rest on the pristine still; then apply a subtle hand-printed line-boil exclusively to the decorative ink borders, halftone-dot areas, and illustration accents, cycling their registration offsets in a stepped 10fps posterized rhythm where each boil cycle jitters the existing ink edges by one to two millimeters and swaps back, giving living risograph texture; hold a crisp readable midpoint where the boil is fully alive yet every printed number and core text remains razor-sharp and completely still; then step the boil cadence symmetrically back down until the final boil cycle lands on the exact frame-one registration. Easing is stepped frame rhythm with crisp hold intervals, using stepped keyframe posterization and restrained tactile motion-design discipline, with a 1.6-second boil cycle and 80-millisecond stagger between decorative zones. Primary animated elements: only existing decorative borders, stippled shading, and illustration flourishes. Secondary micro-motion: faint grain-density flicker inside existing printed textures, using only the locked palette already in the artwork. Depth discipline: all core text, verbatim figures, and photographic subjects stay 100% locked. Return contract: before the final frame, restore exact opening registration, ink weight, lighting, brightness, opacity, and layout so the first frame and last frame are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented icons, labels, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "ink-nib-callout-trace",
+      "label": "Ink Nib Callout Trace",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "process",
+        "type"
+      ],
+      "moods": [
+        "culture",
+        "science",
+        "business",
+        "soft",
+        "general"
+      ],
+      "best_for": "Ligne Claire explainers, chalk field journals, letterpress plates, and how-it-works stories.",
+      "sources": [
+        {
+          "repo": "diffusionstudio/lottie",
+          "url": "https://github.com/diffusionstudio/lottie",
+          "stars": 5888,
+          "influence": "Organic trim-path ink-stroke animation with clean easing"
+        },
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Editorial explainer annotation flow"
+        }
+      ],
+      "bible": "Open the animation on the exact uploaded 16:9 infographic still, perfectly pristine, as the clean first frame. Lock the camera as an immovable static tripod: zero zoom, pan, tilt, or drift across the whole cycle; the outer layout grid and bottom 2% strip remain frozen. Motion beats: begin with a calm one-second rest on the untouched still; then animate the pre-existing hand-drawn arrows, underlines, and leader lines with an organic ink-stroke pulse, each stroke drawing from its start point to its tip using trim-path progression that mimics a nib laying wet ink, with a slight pressure-weight swell at the midpoint and taper at the tip; hold a crisp readable beat where every annotation sits fully drawn and legible for roughly two seconds; then reverse with a smooth decelerating ease-out so each stroke un-traces back to its frame-one ink weight and path position. Easing: organic ease-in-out with a critically-damped finish, strokes staggered by 200 milliseconds in reading order, total trace sequence 2.5 seconds, grounded in organic trim-path ink-stroke easing and editorial annotation-flow pacing drawn from professional motion-design practice. Primary animated elements: only the existing arrows, underlines, brackets, and leader lines. Secondary micro-motion: a faint one-millimeter breathing waver on already-traced strokes, staying strictly within the original artwork and its locked palette. Depth discipline: every printed word, verbatim figure, diagram body, and label remains 100% locked and never re-renders. Return contract: before the final frame, restore exact frame-one stroke positions, ink weight, lighting, brightness, opacity, and layout so the first frame and last frame are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented elements, icons, or labels, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "paper-layer-breathe",
+      "label": "Paper Layer Breathe",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "hero",
+        "photo"
+      ],
+      "moods": [
+        "culture",
+        "soft",
+        "business",
+        "science",
+        "general"
+      ],
+      "best_for": "Architectural vellum layers, folded origami diagrams, editorial collages, and craft layouts.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Physical depth-and-shadow coupling with smooth natural deceleration"
+        },
+        {
+          "repo": "airbnb/lottie-web",
+          "url": "https://github.com/airbnb/lottie-web",
+          "stars": 32854,
+          "influence": "Layered Z-depth shadow choreography for tactile paper graphics"
+        }
+      ],
+      "bible": "Begin the animation on the exact uploaded 16:9 image, completely unmodified, as the clean opening state. Lock the camera as a strict static 16:9 tripod frame: no zoom, pan, tilt, or drift whatsoever during the cycle; the outer layout grid and bottom 2% strip stay frozen. Motion beats: open with a 1.5-second calm rest on the pristine still; then lift the pre-existing stacked paper, vellum, or origami illustration planes subtly upward in depth by a few millimeters each, starting from the topmost sheet and cascading downward, with each layer's soft drop-shadow expanding and softening in synchronized proportion to its lift, as if the sheets separate gently in air; hold a crisp readable apex beat of one second where layer separation reads clearly but composition stays intact; then settle every plane back down with smooth natural deceleration onto exact frame-one contact, the top sheet touching down last with a critically-damped finish and its shadow tightening to the original crispness. Easing: decelerating ease-out on the rise, critically-damped settle on the descent, 3.2-second full cycle, 150-millisecond stagger per layer, following coupled depth-and-shadow timing and layered Z-depth shadow choreography from professional motion-design practice. Primary animated elements: the existing layered planes and their cast shadows only. Secondary micro-motion: a whisper-faint edge flutter on the lifted top sheet, strictly within the artwork and its locked palette. Depth discipline: all printed words, verbatim figures, and background layers remain 100% locked. Return contract: before the final frame, restore exact frame-one contact, shadow size, lighting, brightness, opacity, and layout so the first frame and last frame are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented elements, icons, or labels, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "stamp-impression-settle",
+      "label": "Stamp Impression Settle",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "stat",
+        "type"
+      ],
+      "moods": [
+        "business",
+        "culture",
+        "hard-news",
+        "general"
+      ],
+      "best_for": "Letterpress plates, screenprint posters, editorial fact-cards, and cultural rankings.",
+      "sources": [
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Crisp weighted press-and-settle timing without cartoonish wobble"
+        },
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Anticipation and tactile settle micro-principles for print-style UI"
+        }
+      ],
+      "bible": "Start the animation on the exact uploaded 16:9 still frame, perfectly clean and untouched, as the opening pose. Lock the camera as a rigid static tripod: absolutely no zoom, pan, tilt, or drift through the entire cycle; the outer layout grid and bottom 2% strip remain frozen. Motion beats: open with a calm one-second rest on the pristine still; then perform a tactile letterpress micro-press on the pre-existing stat badges and category seals: each seal anticipates with a barely-perceptible lift of one percent scale for 120 milliseconds, then presses down with a brief two percent scale compression and matching shadow tightening, as if physically stamped into the stock; hold a crisp readable beat of 1.5 seconds where every badge sits freshly impressed with its subtle depth shadow reading clearly; then decompress symmetrically with a weighted critically-damped settle back to exact frame-one scale and shadow, easing out with a soft, overshoot-free final micro-settle. Easing: weighted press-and-settle timing with a crisp snap on contact and critically-damped return, badges staggered by 180 milliseconds in reading order, total sequence 2.4 seconds, following press-and-settle discipline and anticipation micro-principles from professional motion-design practice. Primary animated elements: only the existing stat badges, seals, and their cast shadows. Secondary micro-motion: a faint paper-texture densification directly beneath each pressed seal, strictly inside the artwork and its locked palette. Depth discipline: all printed words, verbatim figures, and surrounding layout remain 100 percent locked and never re-render. Return contract: before the final frame, restore exact frame-one scale, rotation, shadow, lighting, brightness, opacity, and layout so the first frame and last frame are identical for seamless looping. Negatives: no camera drift, no text or number morphing or re-rendering, no invented elements, icons, or labels, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "cutaway-callout-walk",
+      "label": "Cutaway Callout Walk",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "process",
+        "hero"
+      ],
+      "moods": [
+        "tech",
+        "science",
+        "business",
+        "general"
+      ],
+      "best_for": "Cutaway mechanical folios, EV/tech explainers, green buildings, and illustrated science.",
+      "sources": [
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Step-by-step illustrated explainer callout choreography"
+        },
+        {
+          "repo": "diffusionstudio/lottie",
+          "url": "https://github.com/diffusionstudio/lottie",
+          "stars": 5888,
+          "influence": "Coordinated micro-part cycle plus numbered marker emphasis"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 cutaway infographic inside the Gemini web app as one seamless loop. OPENING STATE: begin on the exact uploaded still, every numbered marker seated in place, all mechanical accents at rest, in a locked static tripod frame — zero zoom, pan, tilt, or drift; freeze the outer layout grid, all verbatim captions, and the bottom 2% strip. MOTION BEATS: (1) a calm two-second rest on frame one; (2) numbered part markers lift one by one in the reading order, each rising a few pixels with a soft shadow bloom and a brief emphasis pulse on its printed numeral ring, held crisply for a full readable beat; (3) the tiny mechanical accents already drawn in the artwork — gear teeth, piston ticks, flow arrows — cycle gently in place; (4) a symmetrical return: markers descend in reverse order, accents settle, and shadows fade back to nothing. TIMING AND EASING: each lift uses a decelerating ease-out of roughly 0.6 seconds, staggered at 0.8-second intervals, with marker emphasis following a crisp stepped frame cadence like classic callout choreography; accent cycles follow a coordinated, harmonic micro-part rhythm that stays quiet and continuous. LAYERING: only pre-existing markers, rings, and mechanical accents animate; every printed word, verbatim figure, body of the cutaway, and background stays one hundred percent locked and rock-steady. FIRST-LAST FRAME CONTRACT: before the final frame, restore the exact opening pose, positions, brightness, opacity, phase, shadow, and layout so frame one and the last frame are pixel-identical for a seamless loop. NEGATIVES: no camera drift, no morphing or re-rendering of any text or number, no invented labels, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "halftone-shimmer-drift",
+      "label": "Halftone Shimmer Drift",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "hero",
+        "stat"
+      ],
+      "moods": [
+        "culture",
+        "business",
+        "soft",
+        "general"
+      ],
+      "best_for": "Risograph zines, screenprint posters, ceramic-tile boards, and magazine spreads.",
+      "sources": [
+        {
+          "repo": "airbnb/lottie-web",
+          "url": "https://github.com/airbnb/lottie-web",
+          "stars": 32854,
+          "influence": "Subtle dot-pattern phase modulation for tactile editorial depth"
+        },
+        {
+          "repo": "Tejashmakwana/motionmaxxing",
+          "url": "https://github.com/Tejashmakwana/motionmaxxing",
+          "stars": 2045,
+          "influence": "Restrained texture life that preserves crisp typography"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 editorial infographic inside the Gemini web app as one invisible seamless loop. OPENING STATE: begin cleanly on the exact uploaded still — halftone dot field at frame-one density, editorial cards seated flat, vector art crisp — inside a locked static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all printed typography, and the bottom 2% strip. MOTION BEATS: (1) two seconds of calm rest on the exact opening frame; (2) a slow velvety tonal wave travels across the background stipple, modulating dot phase and apparent density so clusters gently glimmer like ink catching light, never changing artwork geometry; (3) a crisp readable hold where foreground cards and vector art sit completely untouched; (4) a symmetrical return as the wave completes its full cycle and dot density settles back to the exact frame-one state. TIMING AND EASING: the wave uses a low-frequency harmonic sine, one full period across roughly eight seconds, with smooth, continuous dot-pattern phase modulation — no stepping, no quantized jumps — executed with restrained texture life so typography remains crisp, legible, and untouchable throughout. LAYERING: only the pre-existing stipple and halftone dot fields animate in phase and apparent density; every printed word, headline, stat figure, card edge, vector shape, and accent highlight stays one hundred percent locked. FIRST-LAST FRAME CONTRACT: before the final frame, restore exact opening dot density, phase, brightness, opacity, positions, and layout so frame one and the last frame are pixel-identical for seamless looping. NEGATIVES: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, dots, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump, no smearing of printed edges."
+    },
+    {
+      "id": "almanac-compass-drift",
+      "label": "Almanac Compass Drift",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Tactile Print & Stop-Frame Cadence",
+      "kinds": [
+        "map",
+        "hero"
+      ],
+      "moods": [
+        "culture",
+        "science",
+        "soft",
+        "general"
+      ],
+      "best_for": "Engraved almanacs, illustrated maps, travel/heritage geography, and climate stories.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Pendulum-smooth harmonic oscillation with exact zero-velocity return"
+        },
+        {
+          "repo": "diffusionstudio/lottie",
+          "url": "https://github.com/diffusionstudio/lottie",
+          "stars": 5888,
+          "influence": "Vector compass and route-dash dual-layer synchronization"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 engraved map infographic inside the Gemini web app as one graceful seamless loop. OPENING STATE: begin on the exact uploaded still — the printed compass emblem at its frame-one heading, route dashes at their frame-one offset — inside a locked static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all engraved captions, and the bottom 2% strip. MOTION BEATS: (1) two seconds of calm rest on exact frame one; (2) the decorative compass pointer needle oscillates gently through a small arc of a few degrees, pendulum-smooth, while the delicate map-route dashes glide forward along their pre-existing paths at a matched walking pace; (3) a crisp readable hold where the needle pauses near its extremity and the dash flow reads clearly; (4) a symmetrical return — the needle swings back with zero terminal velocity and route dashes complete an exact integer count of their pattern so the pattern phase lands home. TIMING AND EASING: the needle follows a damped harmonic pendulum oscillation, one to two soft cycles over six seconds, returning with exact zero velocity; dash glide and needle arc synchronize as coordinated dual layers, with the dash period dividing evenly into the total loop. LAYERING: only the pre-existing needle, compass emblem, and route dash strokes animate; every printed word, verbatim figure, coastline, terrain engraving, and label stays one hundred percent locked. FIRST-LAST FRAME CONTRACT: before the final frame, restore the exact frame-one heading, needle angle, dash phase, brightness, opacity, and layout so frame one and the last frame are pixel-identical for seamless looping. NEGATIVES: no camera drift, no text or number morphing or re-rendering, no invented labels, icons, routes, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "spring-card-elevation",
+      "label": "Spring Card Elevation",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "stat",
+        "process"
+      ],
+      "moods": [
+        "business",
+        "tech",
+        "culture",
+        "soft",
+        "general"
+      ],
+      "best_for": "Ceramic-tile boards, flat editorial collages, multi-KPI bento cards, and consumer updates.",
+      "sources": [
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Critically-damped spring elevation physics without sloppy bounce"
+        },
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "Staggered card focus wave with symmetrical rest return"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 bento or tile-board infographic inside the Gemini web app as one seamless loop. OPENING STATE: begin cleanly on the exact uploaded still — every tile seated flush in its printed position — inside a locked static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all printed words, and the bottom 2% strip. MOTION BEATS: (1) two seconds of calm rest on exact frame one; (2) modular tiles elevate one after another in a diagonal focus wave, each rising a few pixels with a soft shadow bloom blooming beneath it, its printed stat receiving a subtle emphasis through light and shadow only; (3) a crisp readable hold where every elevated card settles and its figures remain fully legible; (4) a symmetrical return — tiles descend in reverse stagger order, shadows dissolve completely, and the board lies perfectly flat again. TIMING AND EASING: each elevation uses a critically-damped spring with a refined settle — no sloppy bounce or overshoot — roughly 0.7 seconds per card, staggered at 0.45-second intervals in a diagonal focus wave, with the return path mirrored exactly for a symmetrical rest. LAYERING: only pre-existing tile or card layers animate in elevation and shadow; every printed word, verbatim number, chart, icon, accent highlight, and background stays one hundred percent rock-steady. FIRST-LAST FRAME CONTRACT: before the final frame, restore the exact frame-one alignment, elevation, shadow strength, brightness, opacity, phase, and layout so frame one and the last frame are pixel-identical for seamless looping. NEGATIVES: no camera drift, no text or number morphing or re-rendering, no invented cards, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump, no bounce wobble that breaks the flat-grid feel."
+    },
+    {
+      "id": "vector-scene-living-still",
+      "label": "Vector Scene Living Still",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "hero",
+        "photo"
+      ],
+      "moods": [
+        "science",
+        "culture",
+        "soft",
+        "business",
+        "general"
+      ],
+      "best_for": "Luminous vector explainers, Ligne Claire cityscapes, energy/nature stories, and lifestyle.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Secondary ambient life principles anchored around static focal information"
+        },
+        {
+          "repo": "alchaincyf/huashu-motion",
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "stars": 3552,
+          "influence": "Editorial living-illustration restraint and loop continuity"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 illustrated explainer scene inside the Gemini web app as one calm seamless loop. OPENING STATE: begin cleanly on the exact uploaded still — foliage at rest, turbines still, clouds at frame-one position — inside a locked static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all data zones, and the bottom 2% strip. MOTION BEATS: (1) two seconds of calm rest on exact frame one; (2) two or three small ambient motifs already drawn in the artwork come alive: foliage sways a few degrees, a turbine silhouette rotates slowly, a cloud shape drifts a short distance along its pre-existing contour; (3) a crisp readable hold where all charts, figures, and focal information sit untouched while ambient life breathes quietly; (4) a symmetrical return — each motif completes an integer number of its natural cycle so every phase lands home. TIMING AND EASING: foliage sway follows a low-frequency harmonic sine of roughly five-second period; turbine rotation is linear and slow; cloud drift uses a decelerating ease-out there and an ease-in return, applying proven secondary ambient-life motion principles with living-illustration restraint and strict loop continuity. LAYERING: only pre-existing ambient motif layers animate; every printed word, verbatim figure, chart, diagram line, character, and accent highlight stays one hundred percent rock-solid. FIRST-LAST FRAME CONTRACT: before the final frame, restore exact frame-one positions, rotation angles, sway phase, brightness, opacity, and layout so frame one and the last frame are pixel-identical for seamless looping. NEGATIVES: no camera drift, no parallax on data zones, no text or number morphing or re-rendering, no invented motifs, icons, or elements, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "ribbon-path-glider",
+      "label": "Ribbon Path Glider",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "process",
+        "map"
+      ],
+      "moods": [
+        "business",
+        "tech",
+        "culture",
+        "soft",
+        "general"
+      ],
+      "best_for": "Consumer journeys, transit explainers, supply-chain stories, and step-by-step guides.",
+      "sources": [
+        {
+          "repo": "motion-canvas/motion-canvas",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "stars": 20843,
+          "influence": "Spline-path traveler interpolation and waypoint trigger sync"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "MotionPath-style smooth curve tracking with seamless loop return"
+        }
+      ],
+      "bible": "Begin on the exact uploaded 16:9 infographic still, camera locked to a rigid static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all printed words, verbatim figures, icons, and the bottom 2% strip completely. Open with a calm two-beat rest so viewers register the full route diagram untouched. Then launch the primary motion: the crisp directional marker already present in the artwork glides along the illustrated curved pathway using MotionPath-style smooth spline tracking, matching motion-canvas waypoint trigger sync so each waypoint icon it passes receives a brief luminous pulse drawn only from the artwork's existing highlights. Keep momentum graceful: ease-in on departure, harmonic ease-in-out through mid-curve, decelerating ease-out on arrival, with a subtle stagger of roughly 300 milliseconds between waypoint illuminations. The marker never grows, rotates off-path, or detaches from its printed route line. Secondary micro-motion stays strictly inside existing artwork: gentle shimmer along pathway accents and a faint breathing of the marker's own fill, never re-rendering or morphing any printed label or number. After a crisp readable hold of one full second on the final illuminated waypoint, execute a symmetrical return: the marker retraces the curve in reverse with matched easing while every waypoint pulse fades in reverse order, restoring exact original opacity, phase, brightness, and layout before the final frame. The animation must complete one disciplined cycle and cleanly restore the exact opening pose so the first frame and last frame are identical for a seamless loop. Negative constraints: no camera drift, no text or number morphing, no invented labels, icons, or elements, no logos or watermarks, no movement in the bottom 2% strip, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "scrolly-stage-pan",
+      "label": "Scrolly Stage Pan",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "photo",
+        "hero",
+        "process"
+      ],
+      "moods": [
+        "culture",
+        "science",
+        "business",
+        "general"
+      ],
+      "best_for": "Visual essays, flat editorial collages, urban features, and illustrated storytelling.",
+      "sources": [
+        {
+          "repo": "basementstudio/scrollytelling",
+          "url": "https://github.com/basementstudio/scrollytelling",
+          "stars": 1704,
+          "influence": "Multi-plane parallax depth ratios and velvety ease-in-out reversal"
+        },
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Smooth scroll-like continuous depth coupling within a fixed viewport"
+        }
+      ],
+      "bible": "Open the animation on the exact uploaded 16:9 editorial image, camera locked in a strict static frame with zero zoom, pan, tilt, or drift; keep the outer layout grid, all typography, verbatim captions, and the bottom 2% strip fully frozen. Hold a calm one-beat rest so the layered collage registers clearly. Primary motion: within the central subject window only, pre-existing foreground planes drift laterally up to four pixels while background planes counter-drift up to four pixels in the opposite direction, a multi-plane depth ratio inspired by basementstudio scrollytelling, producing a silky parallax breath rather than a scroll simulation. Use velvety ease-in-out with a symmetric reversal so the couple feels like continuous depth coupling in a fixed viewport, never a hard scroll tick. Every printed word, headline, and figure stays rock-steady at 100% lock; only illustration planes with no verbatim content move. Secondary micro-motion remains strictly inside existing artwork: a whisper-scale float on mid-ground accent shapes, offset half a cycle from the foreground so the counter-drift reads as live depth. Then a crisp readable hold lets the composition settle. Finally, execute the symmetrical return: foreground and background planes glide back in mirrored easing order, restoring exact opening registration, scale, opacity, and brightness before the final frame so the first frame and last frame are identical for seamless looping. The animation completes exactly one disciplined cycle. Negative constraints: no camera drift, no text or number morphing or re-rendering, no invented elements, icons, or labels, no logos or watermarks, no movement in the bottom 2% strip, no plane exceeding the four-pixel travel budget, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "kinetic-stat-breathe",
+      "label": "Kinetic Stat Breathe",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "stat",
+        "type"
+      ],
+      "moods": [
+        "business",
+        "science",
+        "culture",
+        "soft",
+        "general"
+      ],
+      "best_for": "Feature-story KPIs, lifestyle rankings, sustainability metrics, and tech adoption numbers.",
+      "sources": [
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Refined micro-scale spring breathing without layout reflow"
+        },
+        {
+          "repo": "alchaincyf/huashu-motion",
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "stars": 3552,
+          "influence": "Balanced editorial metric emphasis for broadcast legibility"
+        }
+      ],
+      "bible": "Start the animation on the exact uploaded 16:9 infographic still, camera locked to a strict static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, every printed label, verbatim figure, axis, and the bottom 2% strip at full lock. Open with a calm two-beat rest so the hero metric numerals read clearly at rest. Primary motion: the hero numerals and their adjacent icon badges, both already present in the artwork, perform a subtle scale-and-glow exhale capped at three percent, using a refined critically-damped spring so no layout reflow occurs and neighboring elements never shift, echoing motion division micro-scale spring discipline. Sequence the exhale in staggered order: badge first at roughly 200 milliseconds offset, numerals second, sub-metric accents third, each rising and settling like a balanced editorial emphasis pass in the huashu-motion broadcast-legibility spirit. Ease feel: soft ease-out rise, gentle harmonic hold at peak, decelerating ease-out return; the glow must borrow only luminosity from the artwork's existing highlight treatment, never adding new shapes. Secondary micro-motion stays strictly within existing artwork: a faint breathing shimmer on the badge outline and a whisper-level pulse on the underline accent, half-cycle offset. Every printed digit remains pixel-identical throughout, never re-rendered or morphed. After a crisp readable one-second hold at rest, the stagger reverses symmetrically, restoring exact original scale, opacity, brightness, and phase before the final frame so the first frame and last frame are identical for a seamless loop. Negative constraints: no camera drift, no text or number morphing, no invented icons or labels, no logos or watermarks, no bottom 2% strip movement, no scale beyond three percent, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "accordion-bar-elastic",
+      "label": "Accordion Bar Elastic",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "stat"
+      ],
+      "moods": [
+        "business",
+        "sport",
+        "culture",
+        "soft",
+        "general"
+      ],
+      "best_for": "Consumer surveys, ranking lists, sports comparisons, and feature-story charts.",
+      "sources": [
+        {
+          "repo": "greensock/gsap-skills",
+          "url": "https://github.com/greensock/gsap-skills",
+          "stars": 19713,
+          "influence": "Controlled elastic-out micro-settle for editorial dataviz"
+        },
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Spring-damped bar emphasis preserving verbatim printed labels"
+        }
+      ],
+      "bible": "Begin on the exact uploaded 16:9 infographic still, camera locked to a rigid static 16:9 tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all chart axes, category labels, verbatim figures, and the bottom 2% strip completely. Open with a calm two-beat rest so the comparison bars register at their true printed lengths. Primary motion: the illustrated bars and progress pills already present in the artwork stretch subtly outward along their own orientation with a controlled elastic-out micro-settle in the gsap-skills editorial dataviz spirit, a single gentle overshoot and quick dampened settle, never exceeding a few percent of each bar's original dimension. Sequence the stretches in a top-to-bottom stagger of roughly 250 milliseconds so the ranking reads rhythmically. As each bar settles, a luminous edge pass sweeps once along its existing outline highlight, borrowing brightness only from artwork accents. Every printed label and number stays verbatim and rock-steady, and bar endpoints never touch or cross neighboring artwork. Use spring-damped emphasis per motion division so label positions never reflow. Secondary micro-motion stays strictly inside existing artwork: a faint shimmer along axis accents, half-cycle offset from the bar rhythm. After a crisp readable hold of one second at full extension, execute the symmetrical retract: each bar returns in reverse stagger order with matched mirrored easing and zero overshoot drift, restoring exact frame-one dimensions, opacity, and brightness before the final frame so the first frame and last frame are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing, no invented bars, icons, or elements, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "glass-prism-refraction",
+      "label": "Glass Prism Refraction",
+      "tone": "not-so-serious",
+      "sub_tier": "editorial-expressive",
+      "cluster": "Elastic Editorial & Layered Parallax",
+      "kinds": [
+        "hero",
+        "stat"
+      ],
+      "moods": [
+        "tech",
+        "business",
+        "science",
+        "culture",
+        "general"
+      ],
+      "best_for": "Architectural wireframe glass, smart-city explainers, fintech launches, and design features.",
+      "sources": [
+        {
+          "repo": "alchaincyf/huashu-motion",
+          "url": "https://github.com/alchaincyf/huashu-motion",
+          "stars": 3552,
+          "influence": "Sleek frosted-glass specular glide with zero text distortion"
+        },
+        {
+          "repo": "motion-canvas/motion-canvas",
+          "url": "https://github.com/motion-canvas/motion-canvas",
+          "stars": 20843,
+          "influence": "Synchronized edge-highlight passes across modular panels"
+        }
+      ],
+      "bible": "Open on the exact uploaded 16:9 infographic still, camera locked to a strict static tripod frame with zero zoom, pan, tilt, or drift; freeze the outer layout grid, all typography, verbatim figures, panel labels, and the bottom 2% strip at full lock. Begin with a calm two-beat rest so the frosted panels and wireframe edges register at their exact printed clarity. Primary motion: a soft angled light-sheen, invisible at rest, glides diagonally across the translucent panels already present in the artwork, in the sleek specular style of huashu-motion, illuminating bevel highlights in sequence from the leading panel to the trailing panel with roughly 300 millisecond stagger, synced like motion-canvas edge-highlight passes across modular panels. The sheen is a luminosity-only treatment: it lifts existing highlights and frosted texture, never distorting, blurring, or re-rendering any printed word, digit, or wireframe line beneath. Ease feel: smooth harmonic sine travel with a decelerating ease-out as the sheen exits each panel, and a gentle ease-in on approach. Secondary micro-motion stays strictly inside existing artwork: a whisper-level shimmer traveling along crisp wireframe edges, offset half a cycle behind the sheen, plus a faint breathing of one panel's frosted fill, capped so text contrast never shifts. After a crisp readable one-second hold at rest, run the symmetrical return: the sheen retraces in reverse with mirrored easing while edge highlights fade in reverse order, restoring exact original clarity, opacity, brightness, and phase before the final frame so the first frame and last frame are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing, no invented panels or icons, no logos or watermarks, no bottom 2% strip movement, and no abrupt seam jump at the loop point."
+    },
+    {
+      "id": "sticker-pop-bob",
+      "label": "Sticker Pop Bob",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Bouncy Pop, Sticker & Arcade Physics",
+      "kinds": [
+        "hero",
+        "stat"
+      ],
+      "moods": [
+        "soft",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Die-cut sticker sheets, street-food guides, festival lineups, and cheerful lifestyle stats.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Playful squash-and-settle anticipation with clean loop return"
+        },
+        {
+          "repo": "airbnb/lottie-web",
+          "url": "https://github.com/airbnb/lottie-web",
+          "stars": 32854,
+          "influence": "Staggered icon-badge spring-bob choreography"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic as a playful sticker-pop loop inside the Gemini web app. Open on the exact uploaded still frame with the camera locked on a rigid static 16:9 tripod: zero zoom, pan, tilt, or drift, the outer layout grid frozen, and the bottom 2% strip completely static. Beat one is a calm rest of roughly one second so viewers register the sheet. Beat two, the primary motion: every die-cut sticker icon and stat badge performs a staggered spring-bob, lifting a few pixels vertically then settling with squash-and-stretch anticipation, using a critically-damped spring settle that lands without overshoot oscillation. Stagger each badge's bob start by a short fixed interval in reading order so the sheet reads left-to-right, top-to-bottom. Each bob pairs with a tiny two-degree tilt wave that rocks the badge and returns it upright. Beat three is a crisp readable hold where all badges sit aligned so every printed word and verbatim figure stays legible. Beat four is the symmetrical return: each badge eases back down a mirrored spring path to its exact starting coordinates, rotation, scale, and opacity. Secondary micro-motion stays strictly within existing artwork: existing highlight marks on badges shimmer faintly; nothing is invented. Depth discipline: only the sticker and badge layers animate; backgrounds, dividers, all text, all numbers, and the frame border remain one hundred percent locked. The identical first-and-last frame contract is absolute: the loop begins on the exact uploaded still frame, completes one disciplined cycle, and restores exact opening pose, position, scale, phase, lighting, brightness, and layout before the final frame so frame one and the final frame are identical. No palette shifts, no text or number re-rendering, no invented labels, icons, or logos, no watermarks, no bottom 2% strip movement, and no abrupt seam jump."
+    },
+    {
+      "id": "comic-halftone-zing",
+      "label": "Comic Halftone Zing",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Bouncy Pop, Sticker & Arcade Physics",
+      "kinds": [
+        "type",
+        "hero",
+        "stat"
+      ],
+      "moods": [
+        "sport",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Neo-pop halftone cards, manga action grids, esports victories, and award announcements.",
+      "sources": [
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Punchy comic/pop-art stepped-frame timing and crisp accent bursts"
+        },
+        {
+          "repo": "diffusionstudio/lottie",
+          "url": "https://github.com/diffusionstudio/lottie",
+          "stars": 5888,
+          "influence": "Snappy pop-art accent-line cycles returning to exact origin"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic as a comic halftone zing loop inside the Gemini web app. Open on the exact uploaded still with the camera locked to a strict static 16:9 tripod: zero zoom, pan, tilt, or drift, the outer layout grid frozen, and the bottom 2% strip fully static. Beat one: a calm opening rest of about three-quarters of a second. Beat two, the primary motion: graphic-novel burst accents and halftone frame borders pulse with punchy two-beat stepped comic timing — a quick accent pop, a hard hold, then a snap back. Use a crisp stepped cadence with snappy ease-out on each pop and a hard deceleration hold, never smooth gliding. Burst accents scale slightly from their own centers and flicker once; halftone border dots pulse one step in luminance and back, keyed to existing artwork highlights only. Meanwhile the focal hero artwork breathes gently, scaling a couple of percent up and down in place. Beat three: a crisp readable hold where all bursts rest and every printed word and verbatim figure reads cleanly. Beat four, the symmetrical return: bursts, borders, and focal artwork snap back along mirrored paths to exact opening scale, opacity, phase, and position. Secondary micro-motion stays within existing artwork: existing action lines flicker once mid-cycle. Depth discipline: only burst accents, halftone borders, and the focal hero layer animate; all text, numbers, grid, and background stay locked. The identical first-and-last frame contract is absolute: begin on the exact uploaded still, complete one disciplined cycle, and restore exact pose, position, lighting, brightness, opacity, phase, and layout before the final frame so frame one equals the final frame for seamless looping. No camera drift, no palette shifts, no text or number morphing, no invented elements, no logos, no bottom 2% strip movement, no abrupt seam jump."
+    },
+    {
+      "id": "arcade-pixel-pulse",
+      "label": "Arcade Pixel Pulse",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Bouncy Pop, Sticker & Arcade Physics",
+      "kinds": [
+        "stat",
+        "process"
+      ],
+      "moods": [
+        "sport",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Pixel arcade scoreboards, gaming festivals, sports records, and pop-culture stats.",
+      "sources": [
+        {
+          "repo": "airbnb/lottie-web",
+          "url": "https://github.com/airbnb/lottie-web",
+          "stars": 32854,
+          "influence": "Discrete stepped-frame cycling for crisp pixel-grid integrity"
+        },
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Phase-locked looping arcade bar and border-chase timing"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic as an arcade pixel pulse loop inside the Gemini web app. Open on the exact uploaded still with the camera locked to a rigid static 16:9 tripod: zero zoom, pan, tilt, or drift, outer layout grid frozen, and bottom 2% strip completely static. Beat one holds a calm opening rest of about one second. Beat two delivers crisp stepped pixel-art motion only — every change snaps cleanly between whole pixel-grid steps with zero interpolation blur, preserving pixel-grid integrity throughout. Segmented arcade energy bars blink up one notch in reading order, hold briefly, then blink back down, staggered by one step on a periodic cycle dividing the loop evenly. Pixel icons perform an in-place two-step hop up and two-step drop with a crisp apex hold, while border pixels chase continuously around the frame perimeter in a periodic one-notch cycle. Beat three holds a clean readable beat at frame-one bar levels so every printed word and verbatim figure reads effortlessly. Beat four completes the symmetrical return: every bar, icon, and perimeter chase step resolves to its exact opening position, phase, and luminance via mirrored steps. Secondary micro-motion stays strictly within existing artwork as highlight pixels flicker once at midpoint. Depth discipline: only bar segments, pixel icons, and perimeter pixels animate; all text, numbers, background, and grid stay locked. The identical first-and-last frame contract is absolute: restore exact opening pose, phase, brightness, opacity, and layout before the final frame so frame one equals the final frame seamlessly. No camera drift, no palette shifts, no text or number re-rendering, no invented icons, no logos or watermarks, no bottom 2% strip movement, no seam jump."
+    },
+    {
+      "id": "vinyl-plinth-bounce",
+      "label": "Vinyl Plinth Bounce",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Bouncy Pop, Sticker & Arcade Physics",
+      "kinds": [
+        "hero",
+        "photo"
+      ],
+      "moods": [
+        "soft",
+        "celebration",
+        "culture"
+      ],
+      "best_for": "Soft vinyl toy plinths, pop-culture collectibles, attractions, and whimsical features.",
+      "sources": [
+        {
+          "repo": "LottieFiles/motion-design-skill",
+          "url": "https://github.com/LottieFiles/motion-design-skill",
+          "stars": 4315,
+          "influence": "Buoyant follow-through and shadow-scale coupling"
+        },
+        {
+          "repo": "motiondivision/motion",
+          "url": "https://github.com/motiondivision/motion",
+          "stars": 36223,
+          "influence": "Playful harmonic spring-float returning cleanly to resting contact"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic as a vinyl plinth bounce loop inside the Gemini web app. Open on the exact uploaded still with the camera locked to a rigid static 16:9 tripod: zero zoom, pan, tilt, or drift, outer layout grid frozen, and bottom 2% strip static. Beat one holds a calm one-second opening rest with the collectible figure seated at its exact uploaded contact point on the plinth. Beat two drives the primary motion: the figure performs a buoyant micro-levitation bob, rising a few pixels above the plinth in a smooth harmonic sine float, hanging briefly, then descending with subtle squash-on-contact and a critically-damped spring settle. Its contact shadow couples tightly to the lift, softening and expanding at apex before tightening and deepening on landing. A gentle two-degree sway and tiny scale breath peak smoothly at the top of the arc. Beat three provides a crisp readable hold with the figure fully seated so every printed word and verbatim figure reads cleanly. Beat four completes the symmetrical return along a mirrored spring path back to exact opening position, rotation, scale, opacity, and frame-one contact shadow shape. Secondary micro-motion stays strictly within existing artwork as highlight glints on the figure twinkle once at apex. Depth discipline: only the figure and its contact shadow animate; plinth, background, all text, numbers, and borders remain 100% locked. The identical first-and-last frame contract is absolute: restore exact opening pose, position, lighting, brightness, phase, and layout before the final frame so first and last frames match seamlessly. No camera drift, no text or number morphing, no invented elements, no logos or watermarks, no bottom 2% strip movement, no seam jump."
+    },
+    {
+      "id": "pennant-victory-ripple",
+      "label": "Pennant Victory Ripple",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Bouncy Pop, Sticker & Arcade Physics",
+      "kinds": [
+        "hero",
+        "type",
+        "stat"
+      ],
+      "moods": [
+        "sport",
+        "celebration"
+      ],
+      "best_for": "Stadium pennant banners, gold-medal hauls, tournament champions, and national milestones.",
+      "sources": [
+        {
+          "repo": "iart-ai/motion-skills",
+          "url": "https://github.com/iart-ai/motion-skills",
+          "stars": 2818,
+          "influence": "Sports-broadcast celebratory pennant ripple and medal glint timing"
+        },
+        {
+          "repo": "diffusionstudio/lottie",
+          "url": "https://github.com/diffusionstudio/lottie",
+          "stars": 5888,
+          "influence": "Seamless periodic cloth-wave phase closure"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic as a pennant victory ripple loop inside the Gemini web app. Open on the exact uploaded still with the camera locked to a rigid static 16:9 tripod: zero zoom, pan, tilt, or drift, outer layout grid frozen, and bottom 2% strip static. Beat one holds a calm opening rest of roughly three-quarters of a second with all pennant banners hanging at their exact uploaded fabric phase. Beat two drives the primary motion: banners ripple smoothly in a steady breeze, each carrying a gentle transverse cloth wave from hoist to tail, staggered slightly between pennants as one celebratory gust. Use a smooth harmonic sine cadence with soft ease-in and ease-out and exact periodic phase closure so waves complete whole cycles only; keep wave amplitude subtle so every printed word remains sharp. Simultaneously, trophy and medal highlights catch one soft specular sweep glint per cycle within the artwork's existing luminance range. Beat three holds a crisp readable beat as the banners relax and the glint resolves. Beat four completes the symmetrical return: each banner advances through exactly one full wave period to settle back on exact frame-one shape, position, and phase while the glint fades cleanly. Secondary micro-motion stays strictly within existing artwork as trim fringes sway faintly with the wave. Depth discipline: only pennant fabric, fringes, and highlight layers animate; all text, numbers, background, and grid stay locked. The identical first-and-last frame contract is absolute: restore exact opening pose, phase, lighting, brightness, opacity, and layout before the final frame so first and last frames match identically. No camera drift, no text or number morphing, no invented elements, no logos or watermarks, no bottom 2% strip movement, no seam jump."
+    },
+    {
+      "id": "festival-confetti-drift",
+      "label": "Festival Confetti Drift",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Festive Craft, Vintage Reel & Kinetic Play",
+      "kinds": [
+        "hero",
+        "type"
+      ],
+      "moods": [
+        "celebration",
+        "culture",
+        "soft"
+      ],
+      "best_for": "Risograph festival flyers, New Year/Songkran specials, grand openings, and award wins.",
+      "sources": [
+        {
+          "repo": "remotion-dev/skills",
+          "url": "https://github.com/remotion-dev/skills",
+          "stars": 9036,
+          "influence": "Periodic wrap-around particle field math ensuring pixel-identical start/end"
+        },
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Layered background-only celebratory drift keeping text untouched"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 infographic inside the Gemini web app with a celebratory confetti drift that loops with a pixel-identical first and last frame. Open on the exact uploaded still at rest: camera locked on a rigid static 16:9 tripod, zero zoom, pan, tilt, or drift, outer layout grid and bottom 2% strip completely frozen. Hold the opening pose for a calm rest beat so viewers register the poster. Primary motion: geometric confetti and petal flecks already present in the artwork drift gently downward behind the foreground layer inside a periodic wrap-around field aligned to one exact cycle duration, so particles exiting the bottom seamlessly re-enter at the top with no seam jump. Use randomized phase offsets, slow harmonic sine lateral sway, gentle decelerating vertical ease-out, and 80 to 140 millisecond staggers across clusters, alternating soft motion surges with a crisp readable hold. Layering discipline: confetti moves strictly behind foreground cards; every headline, date, label, and verbatim figure remains 100% locked, rock-steady, never re-rendered or morphed. Secondary micro-motion stays strictly within existing artwork as individual flecks rotate at half-cycle period and existing accent shapes breathe within a 4% opacity band. The symmetrical return is absolute: every particle lands on its exact opening position, phase, rotation, opacity, and luminance before the final frame, restoring the uploaded lighting, brightness, and layout so first and last frames match identically for seamless looping. No camera movement, no text or number morphing, no invented particles, labels, or icons, no logos or watermarks, no bottom 2% strip motion, no abrupt seam jump."
+    },
+    {
+      "id": "knolling-tidy-wiggle",
+      "label": "Knolling Tidy Wiggle",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Festive Craft, Vintage Reel & Kinetic Play",
+      "kinds": [
+        "photo",
+        "process",
+        "hero"
+      ],
+      "moods": [
+        "soft",
+        "culture",
+        "sport",
+        "celebration"
+      ],
+      "best_for": "Knolling flat-lay showcases, Thai food ingredients, athlete gear kits, and travel checklists.",
+      "sources": [
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Playful sequential flat-lay object choreography with crisp grid snap"
+        },
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Staggered object lift-and-settle timing curves"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 knolling flat-lay inside the Gemini web app with a playful one-by-one tidy wiggle that closes identically on frame one. Open on the exact uploaded still: overhead camera locked rigidly on a static 16:9 tripod with zero zoom, pan, tilt, or drift; outer layout grid and bottom 2% strip frozen. Hold the opening arrangement for a calm rest beat so viewers register the layout. Primary motion: neatly aligned objects perform a charming 1-by-1 micro-lift, each rising a few pixels on a critically-damped spring, holding briefly in crisp readability, then settling back into its exact grid slot with a clean alignment snap. Stagger objects in strict reading order — left to right, top to bottom — at roughly 600 millisecond intervals so the eye follows a tidy domino cadence. Each lift adds a subtle micro-rotation of a few degrees and soft contact-shadow expansion beneath the object, staying strictly within existing artwork. Beat flow moves from calm rest through sequential lifts and brief holds into a symmetrical mirrored return as each object settles cleanly along its reverse spring path. Depth discipline: only illustrated objects animate; background surface, printed labels, verbatim figures, and annotations remain 100% locked, never re-rendered, morphed, or relit. Finish with one quiet hold beat where every object sits in its exact opening pose, position, rotation, shadow density, brightness, and opacity before the final frame so first and last frames match identically for seamless looping. No camera drift, no displaced objects, no text or number morphing, no invented props, logos, or watermarks, no bottom 2% strip movement, no seam jump."
+    },
+    {
+      "id": "shadowbox-lantern-glow",
+      "label": "Shadowbox Lantern Glow",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Festive Craft, Vintage Reel & Kinetic Play",
+      "kinds": [
+        "hero",
+        "photo"
+      ],
+      "moods": [
+        "culture",
+        "celebration",
+        "soft"
+      ],
+      "best_for": "Shadowbox paper theaters, Loy Krathong, temple fairs, performing arts, and cinema awards.",
+      "sources": [
+        {
+          "repo": "heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "stars": 97677,
+          "influence": "Layered backlit silhouette glow and serene ambient particle wrap"
+        },
+        {
+          "repo": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "stars": 13282,
+          "influence": "Synced multi-plane backlight breathing curves"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 shadowbox paper-theater image inside the Gemini web app with a breathing backlit glow and drifting lantern sparks that loop with an identical first and last frame. Open on the exact uploaded still: camera locked on a rigid tripod, zero zoom, pan, tilt, or drift, the outer layout grid and bottom 2% strip completely frozen. Rest on that clean frame for a calm beat so the layered cutout scene reads fully. Primary motion: a soft backlit glow behind the paper-theater cutouts breathes gently, luminosity rising and falling in one slow synchronized multi-plane breathing curve, with layered silhouette planes inheriting the glow at depth-scaled amplitude — nearer cutouts breathe marginally more, deeper cutouts barely — creating paper-theater depth without touching any printed word. Secondary motion: tiny floating lantern sparks, only those already existing in the artwork, drift serenely upward with serene ambient particle wrap, each spark following a periodic cycle so sparks exiting the top re-enter at the bottom with pixel-exact phase alignment. Use harmonic sine easing on the glow and a soft decelerating ease-out on spark ascent, with staggered phase offsets so the field never feels mechanical. Layering discipline: foreground figures, captions, credits, and verbatim figures remain 100% locked and rock-steady; only the backlight intensity band and spark particles animate, brightness never exceeding 8% above or below the opening value. Every spark returns to its exact opening position, and glow luminosity returns to its exact frame-one level before the final frame, guaranteeing the first and last frames are identical for seamless looping. Negative constraints: no camera movement, no text or number morphing, no invented sparks, cutouts, labels, or icons, no logos or watermarks, no bottom 2% strip motion, no abrupt seam jump. Keep the mood serene, ceremonial, and softly celebratory."
+    },
+    {
+      "id": "luggage-stamp-route",
+      "label": "Luggage Stamp Route",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Festive Craft, Vintage Reel & Kinetic Play",
+      "kinds": [
+        "map",
+        "process"
+      ],
+      "moods": [
+        "soft",
+        "culture",
+        "celebration"
+      ],
+      "best_for": "Vintage luggage-label boards, tourism itineraries, island-hopping routes, and heritage trains.",
+      "sources": [
+        {
+          "repo": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "stars": 32055,
+          "influence": "Marching dashed-path loop synchronization with badge emphasis"
+        },
+        {
+          "repo": "remotion-dev/skills",
+          "url": "https://github.com/remotion-dev/skills",
+          "stars": 9036,
+          "influence": "Exact dash-period loop wrapping for playful travel graphics"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 vintage travel map inside the Gemini web app with a marching dashed route and popping destination stamps that close seamlessly on exact frame-one positioning. Open on the exact uploaded still: camera locked on a rigid tripod frame, zero zoom, pan, tilt, or drift, the outer layout grid and bottom 2% strip completely frozen. Rest on the intact opening board for a calm beat. Primary motion: the pre-existing dashed travel lines march cleanly along their drawn paths between stamped destination badges, with the dash offset advancing by exactly one whole dash period per cycle so the line pattern returns pixel-identical at cycle end with zero seam jump. The dash tempo is steady and playful, roughly one dash period per 1.5 seconds, with a linear stepped rhythm that evokes a heritage train chugging between stops. Secondary motion: each postcard stamp badge gently pops in sequence along the route order — a quick scale pop of 4% with a critically-damped spring settle, staggered about 700 milliseconds apart, each returning to its exact original size, position, and shadow weight, as playful sequential choreography. Layering discipline: place names, dates, verbatim figures, and all printed map labels stay 100% locked, rock-steady, never re-rendered or morphed; only the dash offsets and stamp emphasis animate, strictly within existing artwork. After the final stamp settles, hold one quiet beat where every dash, stamp, and line sits exactly in its opening state, restoring the exact uploaded frame before the final frame so first and last frames are identical for seamless looping. Negative constraints: no camera movement, no text or number morphing, no invented routes, badges, labels, or icons, no logos or watermarks, no bottom 2% strip motion, no abrupt seam jump. Keep the tone nostalgic, cheerful, and collectible-stamp playful."
+    },
+    {
+      "id": "kinetic-bunting-sway",
+      "label": "Kinetic Bunting Sway",
+      "tone": "not-so-serious",
+      "sub_tier": "playful",
+      "cluster": "Festive Craft, Vintage Reel & Kinetic Play",
+      "kinds": [
+        "hero",
+        "process",
+        "type"
+      ],
+      "moods": [
+        "celebration",
+        "culture",
+        "soft",
+        "sport"
+      ],
+      "best_for": "Festival flyers, jubilee celebrations, night-market spotlights, and cheerful cultural roundups.",
+      "sources": [
+        {
+          "repo": "Vincentwei1021/video-shotcraft",
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "stars": 25953,
+          "influence": "Festive decorative-border sway decoupled from locked foreground copy"
+        },
+        {
+          "repo": "heygen-com/hyperframes",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "stars": 97677,
+          "influence": "Harmonic sinusoidal pennant/garland motion with exact cycle closure"
+        }
+      ],
+      "bible": "Animate this single uploaded 16:9 festive infographic inside the Gemini web app with synchronized bunting sway that returns identically to frame one. Open on the exact uploaded still: camera locked on a rigid tripod, zero zoom, pan, tilt, or drift; the outer layout grid and the bottom 2% strip completely frozen. Hold the clean opening pose for a calm beat. Primary motion: the festive geometric bunting garlands, decorative ribbons, and retro emblem flourishes already in the artwork sway in a gentle synchronized sinusoidal wave, each pennant following its neighbor with a small phase delay for harmonic pennant motion with exact cycle closure. The sway is a soft harmonic sine with a full period of roughly 3 seconds, amplitude of only a few degrees of rotation and a few pixels of vertical offset, so the celebration reads as a breeze, never a storm. Use decoupled decorative-border motion, with festive border sway fully separated from locked foreground copy, and a 60-millisecond stagger traveling left to right along each garland like a wave passing through string lights. Secondary micro-motion: existing ribbon tails flutter at half the primary amplitude with quarter-period phase offset, and emblem flourishes breathe scale within a 3% band, all strictly inside existing artwork. Depth discipline: central event stats, headline type, dates, and verbatim figures stay 100% locked and rock-steady, never re-rendered or morphed; only the decorative garland layer animates. Every pennant, ribbon, and flourish must return to its exact opening position, rotation, phase, scale, and opacity before the final frame, guaranteeing the first and last frames are identical for seamless looping. Negative constraints: no camera drift, no text or number morphing, no invented flags, ribbons, labels, or icons, no logos or watermarks, no bottom 2% strip movement, no abrupt seam jump. Keep the mood jubilant, cultural, and softly cheerful throughout."
+    }
+  ]
+}
