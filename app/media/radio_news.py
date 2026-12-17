@@ -17,6 +17,8 @@ from pathlib import Path
 
 from fastapi import APIRouter, Body, HTTPException
 
+from app.platform.agy import AGY_MODEL
+
 router = APIRouter()
 
 SCRIPTS = Path.home() / ".claude" / "skills" / "newsroom" / "scripts"
@@ -43,7 +45,14 @@ async def _run(argv: list[str], timeout: float = 90,
                      "DOC_FORMAT_GEM": str(FORMAT_GEM),
                      # Hydrogen-first (agy, AI-Pro sub) w/ GLM fallback; kill
                      # switch: RAILJACK_HYDROGEN_DEFAULT=0 → GLM only.
-                     "NEWSROOM_HYDROGEN": os.environ.get("RAILJACK_HYDROGEN_DEFAULT", "1")}
+                     "NEWSROOM_HYDROGEN": os.environ.get("RAILJACK_HYDROGEN_DEFAULT", "1"),
+                     # Model id follows the single agy constant; no silent
+                     # GLM/z.ai fallback — fill fails fast (doc untouched),
+                     # format degrades to dates-only; finish via IDE FALLBACK
+                     # (Somatic b240f7a port). RAILJACK_ZAI_FALLBACK_DISABLED=0
+                     # re-enables the gateway fallback.
+                     "NEWSROOM_HYDROGEN_MODEL": AGY_MODEL,
+                     "NEWSROOM_NO_ZAI_FALLBACK": os.environ.get("RAILJACK_ZAI_FALLBACK_DISABLED", "1")}
     proc = await asyncio.create_subprocess_exec(*argv, **kwargs)
     try:
         out, err = await asyncio.wait_for(proc.communicate(stdin), timeout=timeout)
@@ -150,6 +159,16 @@ async def fill_explicit(
 
 
 # ---------------------------------------------------------------- docs / report
+
+
+def zai_fallback_disabled() -> bool:
+    return os.environ.get("RAILJACK_ZAI_FALLBACK_DISABLED", "1").strip().lower() in ("1", "true", "on")
+
+
+@router.get("/api/newsroom/radio/model")
+def api_radio_model() -> dict:
+    """RADIO default model badge: one agy constant, z.ai fallback state."""
+    return {"model": AGY_MODEL, "zai_fallback": not zai_fallback_disabled()}
 
 
 @router.get("/api/newsroom/radio/news/docs")

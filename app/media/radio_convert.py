@@ -42,6 +42,8 @@ CACHE_DIR = Path.home() / ".config" / "railjack" / "radio_converted"
 # Gemini 4 Hydrogen via agy (AI-Pro sub) — Naz 2026-12-16. naz-backup → glm-5.2
 # burned the whole token budget on thinking and returned 1-word bodies.
 CONVERT_MODEL = AGY_MODEL
+NO_FALLBACK_HINT = (f"Default model ({AGY_MODEL}) unavailable or empty — z.ai fallback disabled. "
+                    "Use 'IDE FALLBACK PROMPT' to finish the piece(s) in any IDE.")
 
 
 async def _llm(prompt: str, *, system: str | None = None, model: str | None = CONVERT_MODEL,
@@ -51,7 +53,11 @@ async def _llm(prompt: str, *, system: str | None = None, model: str | None = CO
     if not model or model == AGY_MODEL:
         from app.thailand_now.scout import _agy_complete
         full = f"{system}\n\n{prompt}" if system else prompt
-        return (await _agy_complete(full, model=AGY_MODEL, timeout=max(timeout, 300.0)) or "").strip()
+        out = (await _agy_complete(full, model=AGY_MODEL, timeout=max(timeout, 300.0)) or "").strip()
+        if not out:
+            # No silent z.ai/GLM fallback (Somatic b240f7a port, 2026-12-17).
+            raise HTTPException(502, NO_FALLBACK_HINT)
+        return out
     return await zai.zai_message(prompt, system=system, max_tokens=max_tokens, model=model, timeout=timeout)
 
 # Title lint thresholds — radio headlines are short slug lines, never sentences.

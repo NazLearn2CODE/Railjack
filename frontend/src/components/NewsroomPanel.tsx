@@ -995,6 +995,15 @@ export default function NewsroomPanel({ module: _module }: { module: ModuleConfi
   // IDE SCOUT label flash (Naz 2026-09-10): "Copied HH:MM" for 5 s after a
   // click, then back to "IDE SCOUT" — the indicator lives ON the button.
   const [ideCopiedAt, setIdeCopiedAt] = useState<string | null>(null);
+  // IDE FALLBACK (Somatic b240f7a port): copied flash + RADIO default-model badge.
+  const [copiedRadioFallback, setCopiedRadioFallback] = useState<boolean>(false);
+  const [radioModel, setRadioModel] = useState<{ model: string; zai_fallback: boolean } | null>(null);
+  useEffect(() => {
+    fetch("/api/newsroom/radio/model")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setRadioModel(d && typeof d.model === "string" ? d : null))
+      .catch(() => {});
+  }, []);
   const [newsReportLoading, setNewsReportLoading] = useState<boolean>(false);
   const [newsReport, setNewsReport] = useState<NewsReportResponse | null>(null);
   const [selectedArticles, setSelectedArticles] = useState<NewsArticle[]>([]);
@@ -2020,6 +2029,85 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
       await post("/api/newsroom/radio/scout-mark", { lane: newsCategory });
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : "Failed to copy prompt");
+    }
+  };
+
+  // IDE FALLBACK PROMPT (Somatic b240f7a port, 2026-12-17): paste into ANY IDE
+  // (Antigravity, Claude Code, Codex, Cursor) when the default agy model is
+  // down/retired, or to finish failed/ticked RADIO pieces by hand — replaces
+  // the silent z.ai/GLM fallback. Scope: failed pieces > ticked > loaded pool.
+  const handleCopyRadioFallbackPrompt = async () => {
+    const kind = selectedDoc?.kind ?? "weekday";
+    const docDesc = selectedDoc ? `${selectedDoc.name} (id: ${selectedDoc.id})` : "(not picked yet)";
+    const failedUrls = new Set<string>(
+      (convertJob?.pieces || []).filter((p) => p.state === "failed").map((p) => p.url),
+    );
+    // streaming-fill rows carry the index into the pieces sent (= orderedSelected).
+    for (const p of radioLoop?.pieces || []) {
+      if ((p.state === "failed" || p.state === "failsafe") && orderedSelected[p.index]) {
+        failedUrls.add(orderedSelected[p.index].url);
+      }
+    }
+    const poolByUrl = new Map((newsReport?.results || []).map((a) => [a.url, a]));
+    const selectedByUrl = new Map(orderedSelected.map((a) => [a.url, a]));
+    let targetPieces: NewsArticle[] = [];
+    let scopeLabel = "all raw pieces in `/tmp/railjack-radio-news/latest.json`";
+    if (failedUrls.size > 0) {
+      targetPieces = Array.from(failedUrls)
+        .map((u) => selectedByUrl.get(u) || poolByUrl.get(u))
+        .filter((x): x is NewsArticle => Boolean(x));
+      scopeLabel = `the ${targetPieces.length || failedUrls.size} failed piece(s) below`;
+    } else if (orderedSelected.length > 0) {
+      targetPieces = orderedSelected;
+      scopeLabel = `the ${orderedSelected.length} ticked piece(s) below (keep their exact order)`;
+    } else if ((newsReport?.results || []).length > 0) {
+      targetPieces = newsReport?.results || [];
+      scopeLabel = `the ${targetPieces.length} loaded pool piece(s) below`;
+    }
+
+    const piecesBlock = targetPieces.length > 0
+      ? targetPieces.map((a, i) => [
+          `### Piece ${i + 1}${a.region ? ` [${a.region}]` : ""}`,
+          `- Title: ${a.title}`,
+          `- URL: ${a.url}`,
+          `- Source: ${a.source || "unknown"} | words: ${a.words}`,
+          a.content ? `- Source text:\n${a.content}` : "- Source text: (read from `/tmp/railjack-radio-news/latest.json` by URL)",
+        ].join("\n")).join("\n\n")
+      : "(No pieces loaded in the panel yet — read `/tmp/railjack-radio-news/latest.json` directly.)";
+
+    const promptText = `Read these FOUR files — ABSOLUTE paths, valid from any workspace. If any is missing or unreadable, STOP and say so — do not improvise the JSON shape or skip a pass:
+1. \`/home/naz6395/Cephalon/10-knowledge/radio-news-antigravity-handoff.md\` — the handoff JSON contract
+2. \`/home/naz6395/Cephalon/10-knowledge/newsroom-rewrite-antigravity-handoff.md\` — Ben's radio writing rules
+3. \`/home/naz6395/.claude/skills/humanizer/SKILL.md\` — humanizer pass (mandatory)
+4. \`/home/naz6395/.claude/skills/unslop/SKILL.md\` — unslop checklist (applied with 3)
+
+Context:
+- Lane: RADIO fallback (hub default model unavailable / manual IDE finish — no z.ai)
+- Category: \`${newsCategory}\` | Kind: \`${kind}\` | Target Doc: ${docDesc}
+- Scope: convert ${scopeLabel}
+
+Task:
+1. Read \`/tmp/railjack-radio-news/latest.json\` (if it exists) so you preserve its top-level schema and any other pieces already marked \`"rewritten": true\`.
+2. For each piece in scope, REWRITE in the radio shape per contract 2:
+   - ONE fresh broadcast headline ≤ ~12 words as \`title\` (no "HEADLINE:" prefix, never the intro sentence, no EN/TH pair).
+   - Body: 2–4 paragraphs within \`[word_floor, 250]\` words (word_floor = the piece's own, else 180) as \`content\`, separated by \`\\n\\n\`.
+   - No \`~~date~~\` markers, no \`**bold**\`, no SEO block.
+   - Keep EVERY fact, name, number, and date EXACTLY as the source states them.
+   - PARAPHRASE ALL DIRECT QUOTES into regular reported sentences — ZERO quotation marks anywhere.
+3. HUMANIZE + UNSLOP every rewritten piece per files 3 and 4: strip AI tells, vary sentence rhythm, cut filler/adjective stacks/"not just X but Y", write percentages as "percent" (never "per cent"), keep facts/figures exact.
+4. Set \`"rewritten": true\` on every finished piece and write the updated JSON to \`/tmp/railjack-radio-news/latest.json\`.
+5. Do NOT touch any Google Doc — after you finish, I will click CONVERT (reload the pool) → tick → CONFIRM & APPLY TO DOC in Railjack; the streaming fill writes \`rewritten: true\` pieces verbatim with zero hub LLM passes.
+
+## Pieces to convert
+${piecesBlock}`;
+
+    try {
+      await navigator.clipboard.writeText(promptText);
+      setCopiedRadioFallback(true);
+      setTimeout(() => setCopiedRadioFallback(false), 2000);
+      setError(null);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Failed to copy IDE fallback prompt");
     }
   };
 
@@ -3932,6 +4020,20 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
                   <span style={{ color: "var(--color-muted)" }}>
                     {newsCategory} · {selectedDoc?.kind ?? "weekday"} · {cheapCounts.N}/{cheapCounts.M} SEA → IDE
                   </span>
+                  <button
+                    className="btn btn--compact"
+                    onClick={() => void handleCopyRadioFallbackPrompt()}
+                    title="Copy a self-contained fallback prompt for ANY IDE (Antigravity, Claude Code, Codex, Cursor) to convert failed/ticked pieces with zero z.ai or hub LLM calls"
+                  >
+                    {copiedRadioFallback ? "COPIED ✓" : "📋 IDE FALLBACK"}
+                  </button>
+                  <span
+                    className="mono text-xs ml-auto"
+                    style={{ color: "var(--color-muted)" }}
+                    title="RADIO runs on the single agy model (app/platform/agy.py AGY_MODEL). Silent z.ai fallback is off — use IDE FALLBACK if it is unavailable."
+                  >
+                    DEFAULT: {radioModel?.model ?? "?"} · {radioModel?.zai_fallback ? "Z.AI FALLBACK ON" : "NO Z.AI"}
+                  </span>
                 </div>
               </div>
             </div>
@@ -4068,6 +4170,16 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
 
             {/* News Fill Content Area (Checklist & Results) */}
             <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto border border-edge p-2" style={{ background: "var(--color-void)" }}>
+              {((convertJob?.failed ?? 0) > 0 || (radioLoop?.failed ?? 0) > 0) && (
+                <div className="flex items-center gap-2 py-0.5">
+                  <span className="mono text-xs" style={{ color: "var(--color-hazard)" }}>
+                    Default model failed (z.ai fallback off) — finish the failed piece(s) in any IDE:
+                  </span>
+                  <button className="btn btn--compact" onClick={() => void handleCopyRadioFallbackPrompt()}>
+                    {copiedRadioFallback ? "COPIED ✓" : "📋 COPY IDE FALLBACK PROMPT"}
+                  </button>
+                </div>
+              )}
               {radioLoop && (
                 <div className="flex flex-col gap-1.5 border border-edge p-2 mono text-xs" style={{ background: "var(--color-panel-2)" }}>
                   <div className="flex items-center justify-between">
