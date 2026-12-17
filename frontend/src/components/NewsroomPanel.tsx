@@ -133,15 +133,21 @@ interface InfographicRuntime {
   error: string | null;
 }
 
+type DioramaLookChoice = "auto" | "stroked-toon" | "papercraft-cutout" | "tiltshift-clay" | "nocturne-glow";
+
 interface ThreejsPromptResult {
   block: number;
-  look: "serious" | "lighter";
+  look: string;
   filename: string;
   content: string;
   runtime: InfographicRuntime;
   content_kind: string;
   style: { id: string; label: string; source: string };
   motion: { id: string; label: string; source: string; validated: boolean };
+  lighting?: { id: string; label: string };
+  camera?: { id: string; label: string };
+  palette?: { id: string; name: string };
+  currency?: { symbol: string; name: string };
   notes: string[];
 }
 
@@ -863,7 +869,15 @@ export default function NewsroomPanel({ module: _module }: { module: ModuleConfi
   // Built from infSourceText (the text the result came from) so block
   // numbering can't drift if the Script box is edited afterwards.
   const [infSourceText, setInfSourceText] = useState("");
-  const [tjsLook, setTjsLook] = useState<Record<number, "serious" | "lighter">>({});
+  const [tjsLook, setTjsLook] = useState<Record<number, DioramaLookChoice>>({});
+  const [tjsScheme, setTjsScheme] = useState<Record<number, string>>({});
+  const [tjsSchemes, setTjsSchemes] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    fetch("/api/newsroom/infographic/threejs/schemes")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => setTjsSchemes(Array.isArray(d) ? d : []))
+      .catch(() => {});
+  }, []);
   const [tjsResult, setTjsResult] = useState<Record<number, ThreejsPromptResult>>({});
   const [tjsError, setTjsError] = useState<Record<number, string>>({});
   const [tjsBusy, setTjsBusy] = useState<number | null>(null);
@@ -2409,9 +2423,10 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
         body: JSON.stringify({
           text: infSourceText,
           block: idx + 1,
-          look: tjsLook[idx] || "serious",
-          style: "auto",
+          look: tjsLook[idx] || "auto",
+          style: tjsLook[idx] && tjsLook[idx] !== "auto" ? tjsLook[idx] : "auto",
           motion: tjsCustomMotion.trim() || "auto",
+          scheme: tjsScheme[idx] || "auto",
         }),
       });
       const d = await res.json().catch(() => ({ detail: res.statusText }));
@@ -3210,12 +3225,27 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
                                 <select
                                   className="btn btn--compact"
                                   style={{ background: "var(--color-void)", padding: "1px 4px", fontSize: 10 }}
-                                  value={tjsLook[idx] || "serious"}
-                                  onChange={(e) => setTjsLook((m) => ({ ...m, [idx]: e.target.value as "serious" | "lighter" }))}
-                                  title="One look per Three.js prompt"
+                                  value={tjsLook[idx] || "auto"}
+                                  onChange={(e) => setTjsLook((m) => ({ ...m, [idx]: e.target.value as DioramaLookChoice }))}
+                                  title="Living Editorial Diorama look — Auto picks by story cues, or choose one of the 4 3D render looks"
                                 >
-                                  <option value="serious">Serious</option>
-                                  <option value="lighter">Lighter</option>
+                                  <option value="auto">Auto (Diorama)</option>
+                                  <option value="stroked-toon">Stroked-Toon</option>
+                                  <option value="papercraft-cutout">Papercraft</option>
+                                  <option value="tiltshift-clay">Tilt-Shift Clay</option>
+                                  <option value="nocturne-glow">Nocturne Glow</option>
+                                </select>
+                                <select
+                                  className="btn btn--compact"
+                                  style={{ background: "var(--color-void)", padding: "1px 4px", fontSize: 10 }}
+                                  value={tjsScheme[idx] || "auto"}
+                                  onChange={(e) => setTjsScheme((m) => ({ ...m, [idx]: e.target.value }))}
+                                  title="Broadcast colour scheme — Auto picks one per story, or lock a specific scheme"
+                                >
+                                  <option value="auto">Auto colour</option>
+                                  {tjsSchemes.map((c) => (
+                                    <option key={c.id} value={c.id}>{c.name}</option>
+                                  ))}
                                 </select>
                                 <button
                                   className="btn btn--compact"
@@ -3256,13 +3286,20 @@ Set \`"rewritten": true\` on EVERY piece (this is what makes the hub skip its ow
                                   className="mono truncate"
                                   style={{ fontSize: 10, color: "var(--color-muted)" }}
                                   title={[
-                                    `style ${tjsResult[idx].style.id} (${tjsResult[idx].style.source})`,
+                                    `diorama ${tjsResult[idx].style.id} (${tjsResult[idx].style.source})`,
+                                    tjsResult[idx].lighting ? `lighting ${tjsResult[idx].lighting?.label}` : "",
+                                    tjsResult[idx].camera ? `camera ${tjsResult[idx].camera?.label}` : "",
+                                    tjsResult[idx].palette ? `colour ${tjsResult[idx].palette?.name}` : "",
+                                    tjsResult[idx].currency ? `currency ${tjsResult[idx].currency?.symbol}` : "",
                                     `motion ${tjsResult[idx].motion.id} (${tjsResult[idx].motion.source}${tjsResult[idx].motion.validated ? "" : ", UNVALIDATED"})`,
                                     ...tjsResult[idx].notes,
-                                  ].join("\n")}
+                                  ].filter(Boolean).join("\n")}
                                 >
-                                  {tjsResult[idx].look} · {tjsResult[idx].style.label} · {tjsResult[idx].motion.label}
-                                  {tjsResult[idx].motion.validated ? "" : " ⚠ unvalidated"}
+                                  {tjsResult[idx].style.label}
+                                  {tjsResult[idx].lighting ? ` · ${tjsResult[idx].lighting?.label}` : ""}
+                                  {tjsResult[idx].camera ? ` · ${tjsResult[idx].camera?.label}` : ""}
+                                  {tjsResult[idx].palette ? ` · ${tjsResult[idx].palette?.name}` : ""}
+                                  {tjsResult[idx].motion.validated ? "" : " ⚠ custom motion"}
                                 </div>
                               )}
                               {tjsError[idx] && (
