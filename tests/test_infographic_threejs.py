@@ -360,3 +360,10 @@ def test_tour_motion_pairs_stay_inside_holds():
     pairs = [tuple(map(int, m)) for m in re.findall(r"\((\d+), (\d+)\)", line)]
     holds = [(0, 219), (250, 594), (625, 749)]
     assert pairs and all(any(a >= h0 and b <= h1 for h0, h1 in holds) for a, b in pairs), pairs
+
+
+def test_prompt_asks_to_delete_project_folder_at_end():
+    for r in (nr.build_threejs_prompt(TOUR, 1), nr.build_threejs_prompt(TJS, 1)):
+        p = r["content"]
+        assert "9. Cleanup (always, last step)" in p and "**ask the user** whether to delete the project folder" in p
+        assert "never delete the MP4" in p

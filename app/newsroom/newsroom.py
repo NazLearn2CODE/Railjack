@@ -2989,6 +2989,10 @@ This prompt is self-contained: do not look for other files, and fetch nothing fr
    holds more than 55 % — a scene that is one hue (e.g. teal backdrop + teal slab) fails, so tint the slab and props in
    different scheme hues than the backdrop and re-measure; (c) the
    mean of the backdrop's four screen corners is not within 12 luma of white or cream. Report the numbers.
+9. Cleanup (always, last step): once the MP4 is verified, **ask the user** whether to delete the project folder (source,
+   `node_modules`, `frames/`, probes) — print its absolute path and size, e.g. "Delete <path> (1.2 GB)? The MP4 in
+   ~/Downloads is kept." Delete only after an explicit yes; never delete the MP4. If no MP4 was produced, still ask,
+   but recommend keeping the folder so the render can be retried.
 - If headless WebGL, a browser, or ffmpeg/ffprobe is unavailable here, do **not** claim an MP4 exists:
   deliver the project plus the exact commands above and state the blocker honestly.
 
