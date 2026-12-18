@@ -2841,7 +2841,9 @@ def build_threejs_prompt(text: str, block: int, look: str = "auto",
 - **Camera tour rules:** (1) camera position and look-at target are pure functions of `i` built from the shot table in
   section 5: during a HOLD the camera frames that station (subtle ±1° breathing parallax allowed, never drifting off it);
   during a MOVE it travels from station k's framing to station k+1's with smootherstep easing (zero velocity at both
-  ends) on position AND target together; (2) no cuts, no whip pans, no roll, no FOV pumping, never through geometry;
+  ends) on position AND target together, ARCED: pull back ~35 % and rise mid-move (offset ∝ sin(π·s), zero at both ends) so
+  the camera clears foreground props instead of grazing them; (2) no cuts, no whip pans, no roll, no FOV pumping, never
+  through geometry;
   (3) ambient motion (props, particles, shaders, lights) runs continuously across holds and moves as smooth functions of
   `t` — no pops, no teleports, nothing restarts at a station change; a prop that travels out glides back.
 - Every pixel is a pure function of the integer frame index: no `Date.now()`, `performance.now()`, clock deltas,
@@ -2853,12 +2855,13 @@ def build_threejs_prompt(text: str, block: int, look: str = "auto",
   callouts fade out over the first 6 frames of the move; station k+1's fade in over the last 6 frames of the move, once
   the camera has settled. That crossfade is the ONLY text animation. A headline band, if used, stays steady throughout."""
         proof_period = f"""4. Statelessness proof: render frames in shuffled order (`0`, `{frames // 2}`, `0`, `{frames - 1}`, `0`): every repeat of
-   frame 0 must match the first (identical, or mean abs difference ≤ 0.01 and max ≤ 2) — `renderFrame(i)` carries no state."""
+   frame 0 must match the first (identical, or mean abs difference ≤ 0.01 and no more than 50 pixels differ by more than 2 levels — GPUs jitter a few single edge pixels even on back-to-back identical calls; carried state changes whole objects) — `renderFrame(i)` carries no state."""
         proof_samples = ("5. Sample the middle frame of every HOLD ("
                          + ", ".join(f"`{(sh['start'] + he) // 2}`" for k, sh, he, mv in sched) + """) and check:
    (a) lighting, cast shadows and living motion read clearly without clipping/white-out;
    (b) ONLY that station's callouts are visible — crisp, legible, non-overlapping, inside safe areas;
-   (c) zero clipping through the slab, zero flat untextured grey halo rectangles; the station's props fill the frame.""")
+   (c) zero clipping through the slab, zero flat untextured grey halo rectangles; the station's props fill the frame;
+   (d) zero pure-black (0,0,0) pixels in the render — those are NaNs (see shader numeric safety).""")
         proof_seam = """6. Smoothness proof: compute the mean absolute luma difference between every pair of consecutive frames. Inside every
    HOLD window the largest pair must be **≤ 2.5 × that window's median**; inside every MOVE window the largest pair must be
    **≤ 3 × that move's median** (an eased move has no jerk). A bigger value is a pop/teleport/cut — find and fix it.
@@ -2907,13 +2910,14 @@ paragraph's figures/labels verbatim. Station {n_st}'s framing is the final frame
   size and opacity on every frame (no build-in, no fade, no typewriter, no digit roll, no morphing). Motion acts
   only on the 3D diorama world, shaders, lighting, and pronounced camera parallax."""
         proof_period = f"""4. Periodicity proof: render index `{frames}` to a scratch PNG (NOT encoded) and confirm it matches frame 0 (identical,
-   or — GPUs can jitter a few pixels by one level — mean abs difference ≤ 0.01 and max difference ≤ 2); then delete it.
+   or mean abs difference ≤ 0.01 and no more than 50 pixels differ by more than 2 levels — GPUs jitter a few single edge pixels even on back-to-back identical calls; carried state changes whole objects); then delete it.
    Also render frames in shuffled order (`0`, `{frames // 2}`, `0`, `{frames - 1}`, `0`): every repeat of frame 0 must match
-   the first one (proves `renderFrame(i)` carries no state between calls)."""
+   the first one within the same tolerance (proves `renderFrame(i)` carries no state between calls)."""
         proof_samples = f"""5. Sample frames `0`, `{frames // 4}`, `{frames // 2}`, `{(3 * frames) // 4}`, `{frames - 1}` and check:
    (a) diorama lighting, cast shadows, and bold living motion clearly change across frames without clipping/white-out;
    (b) every 3D-anchored callout is identical in position, crisp, legible, non-overlapping, and inside safe areas;
-   (c) zero clipping through the slab, zero flat untextured grey halo rectangles."""
+   (c) zero clipping through the slab, zero flat untextured grey halo rectangles;
+   (d) zero pure-black (0,0,0) pixels in the render — those are NaNs (see shader numeric safety)."""
         proof_seam = f"""6. Seamless-loop proof: compute the mean absolute luma difference between every pair of consecutive frames, *including the wrap
    pair `{frames - 1}` → `0`*. The wrap pair and the largest pair must each be **≤ 2.5 × the median pair**; a bigger value
    is a pop/teleport/sawtooth seam — find the object that jumps (usually a `% 1` wrap on a visible position or a decaying
@@ -2929,6 +2933,16 @@ paragraph's figures/labels verbatim. Station {n_st}'s framing is the final frame
         source_section = f"""{fence}text
 {src}
 {fence}"""
+    if tour:  # pairs strictly inside HOLD windows — a pair across a move measures the camera, not the scene
+        prs = []
+        for _k, sh, he, _mv in sched:
+            gap = min(frames // 8, max(1, (he - sh["start"]) // 2))
+            prs.append((sh["start"], sh["start"] + gap))
+            if he - (sh["start"] + gap) > gap:
+                prs.append((he - gap, he))
+        motion_pairs = ", ".join(f"({a}, {b})" for a, b in prs[:4]) + " (all inside HOLD windows)"
+    else:
+        motion_pairs = f"(0, {frames // 8}), ({frames // 4}, {(3 * frames) // 8}) and ({frames // 2}, {(5 * frames) // 8})"
     lighting_block = f"""- **Lighting rig — {lighting['label']} (`{lighting['id']}`, {lighting_source}):**
 > {_THREE_POINT_BASE}\n>\n> {loc(lighting['spec'])}"""
 
@@ -2966,10 +2980,10 @@ This prompt is self-contained: do not look for other files, and fetch nothing fr
 {proof_period}
 {proof_samples}
 {proof_seam}
-7. Motion-intensity proof: for the pairs (0, {frames // 8}), ({frames // 4}, {(3 * frames) // 8}) and ({frames // 2}, {(5 * frames) // 8}),
+7. Motion-intensity proof: for the pairs {motion_pairs},
    compute the mean absolute difference of 8-bit luma over the diorama area. Each must be **≥ 4.0** (a near-still
    scene fails); if any pair is lower, raise prop travel/tilt/spin amplitudes, particle density and light pulse
-   depth, re-render and re-measure. Report the three numbers.
+   depth, re-render and re-measure. Report every number.
 8. Colour/contrast proof on frames `0`, `{frames // 2}`: (a) luma 5th percentile ≤ 45 and 95th percentile ≥ 200 (real
    shadows and highlights, not a flat grey-beige image); (b) hue spread over saturated pixels (S > 0.25) in the central region x 480–1440, y 270–810 (excludes the backdrop), 8 equal 45° hue bins: at least 5 bins hold ≥ 2 % AND no single bin
    holds more than 55 % — a scene that is one hue (e.g. teal backdrop + teal slab) fails, so tint the slab and props in
@@ -3013,6 +3027,11 @@ This prompt is self-contained: do not look for other files, and fetch nothing fr
      measured checks hold.
   5. Contrast: shadow side must read as deep, saturated tone (no flat even illumination); highlights stay un-clipped.
   6. Contact grounding: soft contact/AO shadow blobs under every prop touching the slab.
+  7. Shader numeric safety: never `pow()` a base that can go negative — MSAA can extrapolate varyings (uv, gradients)
+     slightly outside 0–1, so `clamp()` first or square with `x * x`. One NaN pixel renders black and bloom spreads it
+     into whole black frames.
+  8. No single-frame glints: any metal that spins or flips keeps an effective roughness ≥ 0.25 (roughness × its
+     roughnessMap value) — near-mirror metal flashes on one frame and bloom turns the flash into a frame-wide pop.
 
 - **Geometry craft contract (mandatory — easy on the eyes: simple silhouettes, rich small detail, nothing raw):**
   1. No bare primitives as finished props: never ship a plain `BoxGeometry`/`CylinderGeometry`/`SphereGeometry` as a hero or

@@ -338,3 +338,25 @@ def test_jev_picker_gates_low_confidence(monkeypatch, tmp_path):
     assert picks["lighting"] == {"id": "money-luxe", "confidence": 0.9} and "camera" not in picks
     assert _REAL_PICKS("Budget story", None)["lighting"]["id"] == "money-luxe"  # served from cache
     assert len(calls) == 1
+
+
+def test_prompt_fixes_from_glass_tour_test_run():
+    """2026-12-18 live render of a glass-caustic tour surfaced five prompt gaps."""
+    r = nr.build_threejs_prompt(TOUR, 1)["content"]
+    assert "ARCED: pull back ~35 % and rise mid-move" in r
+    assert "no more than 50 pixels differ by more than 2 levels" in r and "max ≤ 2)" not in r
+    assert "(all inside HOLD windows)" in r
+    assert "never `pow()` a base that can go negative" in r and "zero pure-black (0,0,0) pixels" in r
+    assert "effective roughness ≥ 0.25" in r
+    single = nr.build_threejs_prompt(TJS, 1)["content"]
+    assert "no more than 50 pixels differ" in single and "max difference ≤ 2" not in single
+    assert "(0, 156), (312, 468) and (625, 781)" in single and "zero pure-black" in single
+
+
+def test_tour_motion_pairs_stay_inside_holds():
+    r = nr.build_threejs_prompt(TOUR, 1)
+    p = r["content"]
+    line = next(l for l in p.splitlines() if l.startswith("7. Motion-intensity proof"))
+    pairs = [tuple(map(int, m)) for m in re.findall(r"\((\d+), (\d+)\)", line)]
+    holds = [(0, 219), (250, 594), (625, 749)]
+    assert pairs and all(any(a >= h0 and b <= h1 for h0, h1 in holds) for a, b in pairs), pairs
