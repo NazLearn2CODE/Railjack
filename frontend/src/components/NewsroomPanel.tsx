@@ -128,12 +128,13 @@ interface InfographicRuntime {
   seconds: string | null;
   frames: number | null;
   fps: number;
-  source: "default" | "explicit";
+  source: "default" | "explicit" | "paragraphs";
+  shots?: { seconds: string; frames: number }[];
   marker: string;
   error: string | null;
 }
 
-type DioramaLookChoice = "auto" | "stroked-toon" | "papercraft-cutout" | "tiltshift-clay" | "nocturne-glow";
+type DioramaLookChoice = "auto" | "stroked-toon" | "papercraft-cutout" | "tiltshift-clay" | "nocturne-glow" | "glass-caustic";
 
 interface ThreejsPromptResult {
   block: number;
@@ -144,8 +145,11 @@ interface ThreejsPromptResult {
   content_kind: string;
   style: { id: string; label: string; source: string };
   motion: { id: string; label: string; source: string; validated: boolean };
-  lighting?: { id: string; label: string };
-  camera?: { id: string; label: string };
+  lighting?: { id: string; label: string; source?: string };
+  camera?: { id: string; label: string; source?: string };
+  camera_mode?: "still-loop" | "tour";
+  shots?: { seconds: string; frames: number; start: number; end: number }[];
+  jev?: { used: boolean; model: string | null; skipped: string | null };
   palette?: { id: string; name: string };
   currency?: { symbol: string; name: string };
   notes: string[];
@@ -3307,7 +3311,7 @@ ${piecesBlock}`;
                                   <span style={{ color: "#ef4444" }} title={rt.error}>✕ invalid runtime {rt.marker}</span>
                                 ) : (
                                   <span style={{ color: "var(--color-muted)" }} title={`marker ${rt.marker}`}>
-                                    {rt.seconds}s · {rt.frames}f @{rt.fps}{rt.source === "default" ? " (default)" : ""}
+                                    {rt.seconds}s · {rt.frames}f @{rt.fps}{rt.source === "default" ? " (default)" : ""}{rt.shots && rt.shots.length > 1 ? ` · tour ${rt.shots.length} shots` : ""}
                                   </span>
                                 )}
                                 <select
@@ -3315,13 +3319,14 @@ ${piecesBlock}`;
                                   style={{ background: "var(--color-void)", padding: "1px 4px", fontSize: 10 }}
                                   value={tjsLook[idx] || "auto"}
                                   onChange={(e) => setTjsLook((m) => ({ ...m, [idx]: e.target.value as DioramaLookChoice }))}
-                                  title="Living Editorial Diorama look — Auto picks by story cues, or choose one of the 4 3D render looks"
+                                  title="Living Editorial Diorama look — Auto lets Jev pick from the story (rules if Jev is unavailable), or choose one of the 5 3D render looks"
                                 >
                                   <option value="auto">Auto (Diorama)</option>
                                   <option value="stroked-toon">Stroked-Toon</option>
                                   <option value="papercraft-cutout">Papercraft</option>
                                   <option value="tiltshift-clay">Tilt-Shift Clay</option>
                                   <option value="nocturne-glow">Nocturne Glow</option>
+                                  <option value="glass-caustic">Glass & Caustics</option>
                                 </select>
                                 <select
                                   className="btn btn--compact"
@@ -3375,8 +3380,10 @@ ${piecesBlock}`;
                                   style={{ fontSize: 10, color: "var(--color-muted)" }}
                                   title={[
                                     `diorama ${tjsResult[idx].style.id} (${tjsResult[idx].style.source})`,
-                                    tjsResult[idx].lighting ? `lighting ${tjsResult[idx].lighting?.label}` : "",
-                                    tjsResult[idx].camera ? `camera ${tjsResult[idx].camera?.label}` : "",
+                                    tjsResult[idx].lighting ? `lighting ${tjsResult[idx].lighting?.label} (${tjsResult[idx].lighting?.source ?? "rules"})` : "",
+                                    tjsResult[idx].camera ? `camera ${tjsResult[idx].camera?.label} (${tjsResult[idx].camera?.source ?? "rules"})` : "",
+                                    tjsResult[idx].camera_mode === "tour" ? `camera tour: ${tjsResult[idx].shots?.length ?? 0} stations` : "camera: still loop",
+                                    tjsResult[idx].jev?.used ? `jev ${tjsResult[idx].jev?.model ?? ""}` : "",
                                     tjsResult[idx].palette ? `colour ${tjsResult[idx].palette?.name}` : "",
                                     tjsResult[idx].currency ? `currency ${tjsResult[idx].currency?.symbol}` : "",
                                     `motion ${tjsResult[idx].motion.id} (${tjsResult[idx].motion.source}${tjsResult[idx].motion.validated ? "" : ", UNVALIDATED"})`,
@@ -3386,6 +3393,8 @@ ${piecesBlock}`;
                                   {tjsResult[idx].style.label}
                                   {tjsResult[idx].lighting ? ` · ${tjsResult[idx].lighting?.label}` : ""}
                                   {tjsResult[idx].camera ? ` · ${tjsResult[idx].camera?.label}` : ""}
+                                  {tjsResult[idx].camera_mode === "tour" ? ` · tour ×${tjsResult[idx].shots?.length ?? 0}` : " · loop"}
+                                  {tjsResult[idx].jev?.used ? " · jev" : ""}
                                   {tjsResult[idx].palette ? ` · ${tjsResult[idx].palette?.name}` : ""}
                                   {tjsResult[idx].motion.validated ? "" : " ⚠ custom motion"}
                                 </div>

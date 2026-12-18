@@ -10,6 +10,13 @@ from app.main import app
 from app.newsroom import newsroom as n
 
 nr = n  # Somatic test bodies use `nr`
+_REAL_PICKS = n._jev_diorama_picks  # captured before the autouse no-Jev patch
+
+
+@pytest.fixture(autouse=True)
+def _no_live_jev(monkeypatch):
+    """Never bill Jev from tests — the rules fallback is the tested default."""
+    monkeypatch.setattr(n, "_jev_diorama_picks", lambda src, pool: {"_skipped": "disabled in tests"})
 
 SCRIPT = (
     "EVE20261216X head\n"
@@ -93,7 +100,7 @@ def test_threejs_prompt_contract_invariants():
 
 
 def test_threejs_diorama_four_looks_lighting_and_cues():
-    assert len(nr._DIORAMA_STYLES) == 4
+    assert len(nr._DIORAMA_STYLES) == 5 and "glass-caustic" in nr._DIORAMA_STYLES_BY_ID
     stat = nr.build_threejs_prompt(TJS, 1, look="serious")
     proc = nr.build_threejs_prompt(TJS, 2, look="auto")
     call = nr.build_threejs_prompt(TJS, 3, look="lighter")
@@ -121,7 +128,8 @@ def test_threejs_diorama_four_looks_lighting_and_cues():
         res = nr.build_threejs_prompt(sample, 1, look="auto")
         looks_seen.add(res["style"]["id"])
         cams_seen.add(res["camera"]["id"])
-    assert looks_seen == set(nr._DIORAMA_STYLES_BY_ID.keys())
+    # glass is opt-in (explicit or Jev) — never in the seeded fallback pools
+    assert looks_seen == {st["id"] for st in nr._DIORAMA_FALLBACK_STYLES}
     assert cams_seen == set(nr._DIORAMA_CAMERAS_BY_ID.keys())
 
 
@@ -212,3 +220,121 @@ def test_threejs_schemes_endpoint_lists_all():
     d = TestClient(app).get("/api/newsroom/infographic/threejs/schemes").json()
     assert len(d) == len(nr._DIORAMA_SCHEMES) == 23
     assert {"id", "name", "bg", "accent"} <= set(d[0])
+
+
+# ---- 2026-12-18: per-paragraph read-time tags, camera tour, Jev picks, lighting floor
+
+TOUR = ("EVE2026121801\n[inf]\nRevenue rose 12 percent to 1.2 trillion baht. [10 secs]\n\n"
+        "Arrivals reached 35 million in 2026. [15 secs]\n\nOfficials expect more next year. [5 secs] [inf/]\n")
+
+
+def test_shot_tags_sum_runtime_and_schedule():
+    blocks, _ = nr.parse_inf_blocks_timed(TOUR)
+    b = blocks[0]
+    assert b["runtime"]["source"] == "paragraphs" and b["runtime"]["frames"] == 750
+    assert [(s["start"], s["end"]) for s in b["shots"]] == [(0, 249), (250, 624), (625, 749)]
+    assert "[10 secs]" not in b["text"] and "[15 secs]" not in nr._strip_inf(TOUR)
+
+
+@pytest.mark.parametrize("body,needle", [
+    ("[inf]a [10 secs] b [inf/]", "paragraph 2 has no duration tag"),
+    ("[inf]a [10 secs] b [5 secs][inf/2mins]", "close the block with plain [inf/]"),
+    ("[inf][10 secs] b [5 secs][inf/]", "has no paragraph before it"),
+    ("[inf]a [0.01 secs] b [5 secs][inf/]", "whole number of frames"),
+    ("[inf]a [9 mins] b [5 mins][inf/]", "total must be between"),
+])
+def test_shot_tag_errors_block_only_that_block(body, needle):
+    blocks, _ = nr.parse_inf_blocks_timed("X\n" + body)
+    assert needle in blocks[0]["runtime"]["error"]
+    with pytest.raises(HTTPException) as e:
+        nr.build_threejs_prompt("X\n" + body, 1)
+    assert e.value.status_code == 422
+
+
+def test_tour_prompt_contract():
+    r = nr.build_threejs_prompt(TOUR, 1)
+    p = r["content"]
+    assert r["camera_mode"] == "tour" and len(r["shots"]) == 3
+    assert r["runtime"]["frames"] == 750 and "exactly 30 s = 750 frames" in p
+    for needle in ("Camera tour (NOT a loop)", "ends on\n  station 3", "smootherstep", "Text is **steady per station**",
+                   "| 1 | 10 s | `0`–`249` | `0`–`219` | `220`–`249` → station 2 |",
+                   "| 3 | 5 s | `625`–`749` | `625`–`749` | — (video ends here) |",
+                   "Station 2 figures (verbatim): Arrivals reached 35 million in 2026.",
+                   "Station 3 paragraph (5 s)", "Tour override", "Smoothness proof", "Statelessness proof"):
+        assert needle in p, needle
+    for banned in ("Seamless loop is the top priority", "Seamless-loop proof", "Periodicity proof", "[10 secs]"):
+        assert banned not in p, banned
+
+
+def test_single_paragraph_stays_still_loop():
+    solo = "X\n[inf]\nOne paragraph 5 percent. [12 secs][inf/]\n"
+    r = nr.build_threejs_prompt(solo, 1)
+    assert r["camera_mode"] == "still-loop" and r["shots"] == []
+    assert r["runtime"]["frames"] == 300 and "Seamless loop is the top priority" in r["content"]
+    r2 = nr.build_threejs_prompt(TJS, 1)
+    assert r2["camera_mode"] == "still-loop" and "Seamless-loop proof" in r2["content"]
+
+
+def test_three_point_floor_in_every_prompt_and_rigs_have_best_for():
+    assert len(nr._DIORAMA_LIGHTING) >= 9
+    for lt in nr._DIORAMA_LIGHTING:
+        assert lt["best_for"] and lt["spec"]
+    for c in nr._DIORAMA_CAMERAS:
+        assert c["best_for"]
+    for b in (1, 2, 3):
+        p = nr.build_threejs_prompt(TJS, b)["content"]
+        assert "classic three-point lighting" in p and "KEY" in p and "FILL" in p and "RIM/BACK" in p
+
+
+def test_rules_lighting_is_deterministic_no_coin_flip():
+    for text, rig in [("Three people died in the crash; victims mourned.", "somber-memorial"),
+                      ("Evacuation alert after explosion at plant.", "alarm-emergency"),
+                      ("AI chips and data centres drive the digital boom.", "tech-neon"),
+                      ("The budget adds 2 billion baht.", "money-luxe")]:
+        r = nr.build_threejs_prompt(f"X\n[inf]\n{text}\n[inf/]\n", 1, style="stroked-toon")
+        assert r["lighting"]["id"] == rig and r["lighting"]["source"] == "rules", text
+    g = nr.build_threejs_prompt(TJS, 1, style="glass-caustic")
+    assert g["lighting"]["id"] == "caustic-aquatic" and "MeshPhysicalMaterial" in g["content"]
+    assert any("Jev not used" in x for x in g["notes"])
+
+
+def test_jev_picks_override_rules(monkeypatch):
+    seen = {}
+
+    def fake(src, pool):
+        seen["pool"] = pool
+        return {"_model": "jev-test", "look": {"id": "glass-caustic", "confidence": 0.93},
+                "lighting": {"id": "tech-neon", "confidence": 0.88},
+                "camera": {"id": "low-dramatic", "confidence": 0.71}}
+    monkeypatch.setattr(n, "_jev_diorama_picks", fake)
+    call = "X\n[inf]\n“A historic day,” the minister said.\n[inf/]\n"
+    r = nr.build_threejs_prompt(call, 1, look="auto")
+    assert seen["pool"] == list(nr._DIORAMA_STYLES_BY_ID)
+    assert r["style"] == {"id": "glass-caustic", "label": nr._DIORAMA_STYLES_BY_ID["glass-caustic"]["label"],
+                          "source": "jev 0.93"}
+    assert r["lighting"]["id"] == "tech-neon" and r["lighting"]["source"] == "jev 0.88"
+    assert r["camera"]["id"] == "low-dramatic" and r["jev"]["used"] is True
+    assert "jev 0.88" in r["content"]
+    # a forced look is never sent to Jev; process layout keeps the cutaway camera
+    r2 = nr.build_threejs_prompt(TJS, 2, style="papercraft-cutout")
+    assert seen["pool"] is None and r2["style"]["id"] == "papercraft-cutout"
+    assert r2["camera"]["id"] == "elevated-cutaway"
+
+
+def test_jev_picker_gates_low_confidence(monkeypatch, tmp_path):
+    from app.platform import jev_gates as jg
+    monkeypatch.setattr(jg, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(jg, "METER", tmp_path / "meter.py")
+    (tmp_path / "meter.py").write_text("")
+    calls = []
+
+    def fake_meter(state, qs):
+        calls.append(qs)
+        assert set(qs) == {"lighting", "camera"} and "other" in qs["lighting"]["criteria"]
+        return ({"lighting": {"choice": "money-luxe", "confidence": 0.9},
+                 "camera": {"choice": "hero-three-quarter", "confidence": 0.4}}, "jev-x")
+    monkeypatch.setattr(jg, "metered_questions", fake_meter)
+    picks = _REAL_PICKS("Budget story", None)
+    assert picks["lighting"] == {"id": "money-luxe", "confidence": 0.9} and "camera" not in picks
+    assert _REAL_PICKS("Budget story", None)["lighting"]["id"] == "money-luxe"  # served from cache
+    assert len(calls) == 1
